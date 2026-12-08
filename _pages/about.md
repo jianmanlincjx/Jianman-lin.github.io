@@ -14,13 +14,13 @@ redirect_from:
 
 <div id="about" aria-hidden="true"></div>
 
-<span id="handwave">👋🏻</span> Hi! I'm **Jianman Lin** (林坚满), a Master's student at [South China University of Technology (SCUT)](https://www.scut.edu.cn/en/), advised by Prof. [Chunmei Qing](https://scholar.google.com/citations?user=soX8e10AAAAJ&hl=en) and Prof. [Tianshui Chen](https://scholar.google.com/citations?user=aNvkklMAAAAJ&hl=en).
+<span id="handwave">👋🏻</span> Hi! I'm **Jianman Lin** (林坚满), a Master's student at [South China University of Technology (SCUT)](https://www.scut.edu.cn/en/), advised by Prof. [Chunmei Qing](https://scholar.google.com/citations?user=soX8e10AAAAJ&hl=en) and Prof. [Tianshui Chen](https://scholar.google.com/citations?user=aNvkklMAAAAJ&hl=en). I am currently a **Visiting Student** at the [MAGIC Lab](https://magiclab-nus.github.io/), **National University of Singapore (NUS)**, supervised by Prof. [Jiafei Duan](https://jiafei1224.github.io/).
 
-My research focuses on **Embodied AI**, in particular **generalizable embodied foundation models**: vision-language-action (VLA) models that connect perception, language, and action and transfer robustly to the real world.
+My research focuses on **generalizable robot foundation models**, including **vision-language-action (VLA) models** and **world-action models (WAMs)**. I study how representation learning and model design can make robot policies more robust under distribution shifts.
 
-Before that, I worked on **Generative AI and Controllable Image Synthesis**: speech-preserving facial expression manipulation (**CVPR 2024 Highlight**, **T-PAMI**, **IJCV**) and diffusion-based image editing (**TIP 2025**).
+Previously, I worked on **speech-preserving facial expression manipulation** (CVPR 2024 Highlight, T-PAMI, IJCV) and **controllable image editing** (TIP). This background in representation learning and visual generation informs my current work in robotics.
 
-I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/) & ExpanderaAI Lab, where I train and deploy VLA policies on real robot arms.
+I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/) & ExpanderaAI Lab, where I work on robot learning, from data collection and policy training to real-world deployment.
 
 ## 🔥 News {#news}
 <ul class="home-news__list" id="news-list" data-collapsible-list data-initial-limit="5" data-expand-label="Expand news" data-collapse-label="Collapse news">
@@ -51,11 +51,6 @@ I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/)
 - **CVPR 2024 Highlight** (Top 2.8% of accepted papers), with [ASCCL](https://openaccess.thecvf.com/content/CVPR2024/papers/Chen_Learning_Adaptive_Spatial_Coherent_Correlations_for_Speech-Preserving_Facial_Expression_Manipulation_CVPR_2024_paper.pdf)
 - **First Prize (National)**, China Undergraduate Mathematical Contest in Modeling (CUMCM)
 - **Third Prize (National)**, National Mechanical Engineering Innovation and Creativity Competition
-
-## 📜 Patents {#patents}
-- **Granted (2026)** — Image texture transfer method based on a temporally decoupled diffusion model. Chinese invention patent ZL 2026 1 0201992.7, first inventor.
-- **Granted (2025)** — Deep-learning-based web-supervised fine-grained image recognition method and system. Chinese invention patent CN 115496948 B, first inventor.
-- **Granted (2024)** — Stylized image generation method, apparatus, device and storage medium. Chinese invention patent CN 118014820 B, second inventor.
 
 ## 📖 Academic Service {#service}
 <ul class="resume-section">
@@ -97,6 +92,12 @@ I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/)
 
 ## 🎓 Education {#education}
 <ul class="resume-section">
+  <li class="resume-entry">
+    <p class="resume-entry__heading"><strong>National University of Singapore (NUS)</strong>, <em>Dec. 2026 – Present</em></p>
+    <p class="resume-entry__line"><em>Visiting Student, <a href="https://magiclab-nus.github.io/">MAGIC Lab</a></em></p>
+    <p class="resume-entry__line"><em>Supervised by Prof. <a href="https://jiafei1224.github.io/">Jiafei Duan</a></em></p>
+  </li>
+
   <li class="resume-entry">
     <p class="resume-entry__heading"><strong>South China University of Technology (SCUT)</strong>, <em>Sep. 2024 – Present</em></p>
     <p class="resume-entry__line"><em>M.Eng. in Electronic Information</em></p>
