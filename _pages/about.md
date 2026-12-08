@@ -24,6 +24,7 @@ I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/)
 
 ## 🔥 News {#news}
 <ul class="home-news__list" id="news-list" data-collapsible-list data-initial-limit="5" data-expand-label="Expand news" data-collapse-label="Collapse news">
+  <li><strong>[2026/12]</strong> Joined the <a href="https://magiclab-nus.github.io/">MAGIC Lab</a> at the National University of Singapore (NUS) as a <strong>Visiting Student</strong>, supervised by Prof. <a href="https://jiafei1224.github.io/">Jiafei Duan</a>.</li>
   <li><strong>[2026/10]</strong> <em>E0.5</em>, a world-action model built natively on a 3D foundation model (X-Era AI Lab Team), is released: <a href="{{ site.baseurl }}/files/E05.pdf">paper</a> · <a href="https://www.x-era.com/e05/">project page</a> · <a href="https://github.com/X-EraAI/e05">code</a> · <a href="https://huggingface.co/X-EraAI/e05-robotwin">checkpoints</a>.</li>
   <li><strong>[2026/10]</strong> Awarded the <strong>National Scholarship for Graduate Students</strong> (China’s top-level graduate scholarship).</li>
   <li><strong>[2026/09]</strong> Our preprint <em>LIT: Breaking the Vision-Action Shortcut</em> is out, with <a href="https://magiclab-nus.github.io/LIT/">project page</a> and <a href="https://github.com/MAGICLAB-NUS/LIT">code</a>. Joint work with the <a href="https://magiclab-nus.github.io/">MAGIC Lab</a> at NUS.</li>
