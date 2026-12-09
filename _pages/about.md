@@ -16,11 +16,11 @@ redirect_from:
 
 <span id="handwave">👋🏻</span> Hi! I'm **Jianman Lin** (林坚满), a Master's student at [South China University of Technology (SCUT)](https://www.scut.edu.cn/en/), advised by Prof. [Chunmei Qing](https://scholar.google.com/citations?user=soX8e10AAAAJ&hl=en) and Prof. [Tianshui Chen](https://scholar.google.com/citations?user=aNvkklMAAAAJ&hl=en). I am currently a **Visiting Student** at the [MAGIC Lab](https://magiclab-nus.github.io/), **National University of Singapore (NUS)**, supervised by Prof. [Jiafei Duan](https://jiafei1224.github.io/).
 
-My research focuses on **generalizable robot foundation models**, including **vision-language-action (VLA) models** and **world-action models (WAMs)**. I study how representation learning and model design can make robot policies more robust under distribution shifts.
+My research focuses on **robot foundation models**, with the goal of enabling robots to **generalize across diverse tasks and environments**.
 
-Previously, I worked on **speech-preserving facial expression manipulation** (CVPR 2024 Highlight, T-PAMI, IJCV) and **controllable image editing** (TIP). This background in representation learning and visual generation informs my current work in robotics.
+My earlier work explored **representation learning** and **generative AI** (CVPR 2024 Highlight, T-PAMI, IJCV, TIP), laying the foundation for my current research in robotics.
 
-I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/) & ExpanderaAI Lab, where I work on robot learning, from data collection and policy training to real-world deployment.
+I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/) & ExpanderaAI Lab, where I work on robotics research and its real-world applications.
 
 ## 🔥 News {#news}
 <ul class="home-news__list" id="news-list" data-collapsible-list data-initial-limit="5" data-expand-label="Expand news" data-collapse-label="Collapse news">

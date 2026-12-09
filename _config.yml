@@ -13,7 +13,7 @@ title                    : "Jianman Lin | linjianman"
 title_separator          : "-"
 mast_title               : "About"
 name                     : &name "Jianman Lin"
-description              : &description "Jianman Lin (linjianman) — M.Eng. student at SCUT; research in embodied AI / vision-language-action models, and controllable image synthesis."
+description              : &description "Jianman Lin (linjianman) — Master's student at SCUT and Visiting Student at NUS MAGIC Lab; research in robot foundation models and generalization."
 # Project Pages site: repo jianmanlincjx/Jianman-lin.github.io → https://jianmanlincjx.github.io/Jianman-lin.github.io/
 url                      : "https://jianmanlincjx.github.io"
 baseurl                  : "/Jianman-lin.github.io"
