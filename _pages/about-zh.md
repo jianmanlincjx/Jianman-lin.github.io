@@ -10,7 +10,7 @@ description: "林坚满，华南理工大学硕士研究生、新加坡国立大
 
 <div id="about" aria-hidden="true"></div>
 
-<span id="handwave">👋🏻</span> 你好，我是**林坚满**（Jianman Lin），目前在[华南理工大学（SCUT）](https://www.scut.edu.cn/)攻读电子信息硕士，导师为[青春美教授](https://scholar.google.com/citations?user=soX8e10AAAAJ&hl=en)和[陈天水教授](https://scholar.google.com/citations?user=aNvkklMAAAAJ&hl=en)。同时，我在**新加坡国立大学（NUS）**的 [MAGIC Lab](https://magiclab-nus.github.io/) 担任**访问学生**，在 [Jiafei Duan 教授](https://jiafei1224.github.io/)的指导下开展研究。
+<span id="handwave">👋🏻</span> 你好，我是**林坚满**（Jianman Lin），目前在[华南理工大学（SCUT）](https://www.scut.edu.cn/)攻读电子信息硕士，导师为[青春美教授](https://scholar.google.com/citations?user=soX8e10AAAAJ&hl=en)和[陈添水教授](https://scholar.google.com/citations?user=aNvkklMAAAAJ&hl=en)。同时，我在**新加坡国立大学（NUS）**的 [MAGIC Lab](https://magiclab-nus.github.io/) 担任**访问学生**，在 [Jiafei Duan 教授](https://jiafei1224.github.io/)的指导下开展研究。
 
 我的研究聚焦于**机器人基础模型**，希望让机器人具备更强的**泛化能力**，能够适应多样的任务与环境。
 
@@ -92,7 +92,7 @@ description: "林坚满，华南理工大学硕士研究生、新加坡国立大
   <li class="resume-entry">
     <p class="resume-entry__heading"><strong>华南理工大学（SCUT）</strong>，<em>2024 年 9 月至今</em></p>
     <p class="resume-entry__line"><em>电子信息 · 工程硕士</em></p>
-    <p class="resume-entry__line"><em>导师：<a href="https://scholar.google.com/citations?user=aNvkklMAAAAJ&hl=en">陈天水教授</a>（科研指导）、<a href="https://scholar.google.com/citations?user=soX8e10AAAAJ&hl=en">青春美教授</a>（学业指导）</em></p>
+    <p class="resume-entry__line"><em>导师：<a href="https://scholar.google.com/citations?user=aNvkklMAAAAJ&hl=en">陈添水教授</a>（科研指导）、<a href="https://scholar.google.com/citations?user=soX8e10AAAAJ&hl=en">青春美教授</a>（学业指导）</em></p>
   </li>
   <li class="resume-entry">
     <p class="resume-entry__heading"><strong>广东工业大学（GDUT）</strong>，<em>2020 年 9 月—2024 年 6 月</em></p>
