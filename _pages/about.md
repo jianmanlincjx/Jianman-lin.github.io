@@ -1,6 +1,9 @@
 ---
 permalink: /
 title: "About"
+lang: en
+locale: en-US
+homepage: true
 author_profile: true
 redirect_from:
   - /about/

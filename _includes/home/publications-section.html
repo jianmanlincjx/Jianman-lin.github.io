@@ -1,3 +1,4 @@
+{% assign publication_ui = site.data.homepage_i18n[page.lang] | default: site.data.homepage_i18n.en %}
 {% assign publication_groups = site.data.publication_order.groups %}
 {% assign selected_publication_ids = site.data.publication_order.selected | default: site.data.publication_order.selected_by_preference %}
 {% assign all_publication_ids = site.data.publication_order.by_date_asc | reverse %}
@@ -13,13 +14,13 @@
 
 <div class="home-section__toolbar home-section__toolbar--publications">
   <div class="publication-legend">
-    <span><code>*</code> equal contribution</span>
-    <span><code>†</code> corresponding author</span>
+    <span><code>*</code> {{ publication_ui.equal_contribution }}</span>
+    <span><code>†</code> {{ publication_ui.corresponding_author }}</span>
   </div>
 
-  <div class="publication-switch" role="tablist" aria-label="Publication view">
-    <button class="publication-switch__button is-active" type="button" data-publication-switch="selected" aria-selected="true">Selected</button>
-    <button class="publication-switch__button" type="button" data-publication-switch="all" aria-selected="false">All Publications</button>
+  <div class="publication-switch" role="tablist" aria-label="{{ publication_ui.publication_view }}">
+    <button class="publication-switch__button is-active" type="button" data-publication-switch="selected" aria-selected="true">{{ publication_ui.selected }}</button>
+    <button class="publication-switch__button" type="button" data-publication-switch="all" aria-selected="false">{{ publication_ui.all_publications }}</button>
   </div>
 </div>
 

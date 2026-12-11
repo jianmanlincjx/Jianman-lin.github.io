@@ -1,12 +1,16 @@
 {% include base_path %}
+{% assign home_ui = site.data.homepage_i18n[page.lang] | default: site.data.homepage_i18n.en %}
+{% assign home_path = '/' %}
+{% if page.lang == 'zh' %}{% assign home_path = '/zh/' %}{% endif %}
 
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
+        <a class="language-switch" href="{{ home_ui.switch_path | relative_url }}" hreflang="{% if page.lang == 'zh' %}en{% else %}zh-CN{% endif %}" lang="{% if page.lang == 'zh' %}en{% else %}zh-CN{% endif %}" aria-label="{{ home_ui.switch_language }}" data-language-switch>{{ home_ui.switch_label }}</a>
+        <button aria-label="{{ home_ui.menu }}"><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ base_path }}/#about" data-nav-section="about">{{ site.mast_title }}</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ base_path }}{{ home_path }}#about" data-nav-section="about">{{ home_ui.about }}</a></li>
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
@@ -18,10 +22,12 @@
             {% else %}
               {% assign section_id = nil %}
             {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}"{% if section_id %} data-nav-section="{{ section_id }}"{% endif %}>{{ link.title }}</a></li>
+            {% assign nav_url = link.url %}
+            {% if page.lang == 'zh' and link.url contains '/#' %}{% assign nav_url = link.url | replace: '/#', '/zh/#' %}{% endif %}
+            <li class="masthead__menu-item"><a href="{{ domain }}{{ nav_url }}"{% if section_id %} data-nav-section="{{ section_id }}"{% endif %}>{{ home_ui.nav[section_id] | default: link.title }}</a></li>
           {% endfor %}
           <li id="theme-toggle" class="masthead__menu-item persist tail">
-            <a role="button" aria-labelledby="theme-icon"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></a>
+            <a role="button" aria-label="{{ home_ui.theme }}"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="{{ home_ui.theme }}"></i></a>
           </li>
         </ul>
         <ul class="hidden-links hidden"></ul>

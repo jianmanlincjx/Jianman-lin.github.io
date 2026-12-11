@@ -1,0 +1,60 @@
+/* Compact language link stays visible alongside the existing nav controls. */
+.greedy-nav {
+  min-width: 0;
+  padding-right: calc(var(--controls-w) + 3.5rem);
+}
+
+.greedy-nav a.language-switch {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--controls-w) + 0.25rem);
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--global-border-color);
+  border-radius: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+
+  &::before { display: none; }
+}
+
+// Leave room for the fixed masthead when opening a translated section URL.
+.page__content > h2[id], #about {
+  scroll-margin-top: 80px;
+}
+
+/* Match the reference's Chinese type: WenKai text and a handwritten name. */
+html[lang="zh-CN"] {
+  body, h1, h2, h3, h4, h5, h6,
+  .masthead__inner-wrap, .greedy-nav, .publication-group__title,
+  .publication-switch__button, .publication-chip, .page__footer {
+    font-family: "LXGW WenKai", "Kaiti SC", STKaiti, serif;
+  }
+
+  body { line-height: 1.8; }
+  .page__content { line-height: 1.85; }
+  .page__content p, .home-news__list > li { text-align: left; }
+  .page__content > p { text-wrap: pretty; }
+  .page__content em { font-style: normal; }
+  h1, h2, h3 { letter-spacing: 0; }
+
+  .author__name {
+    font-family: "Zhi Mang Xing", "LXGW WenKai", "Kaiti SC", STKaiti, cursive;
+    font-size: 2.1rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .author__bio { line-height: 1.7; }
+  .publication-group__title { font-size: 0.9rem; letter-spacing: 0.02em; }
+  .publication-card__venue-line { line-height: 1.65; }
+
+  // Preserve familiar typography for official English paper titles and names.
+  .publication-card__title, .publication-card__authors {
+    font-family: $sans-serif;
+  }
+}

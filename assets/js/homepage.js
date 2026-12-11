@@ -2,6 +2,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const siteNav = document.getElementById("site-nav");
   const masthead = document.querySelector(".masthead");
   const root = document.documentElement;
+  // Keep the current section when changing languages; links also work without JS.
+  const languageSwitch = document.querySelector("[data-language-switch]");
+  if (languageSwitch && window.location.hash) {
+    languageSwitch.hash = window.location.hash;
+  }
+  window.addEventListener("hashchange", () => {
+    if (languageSwitch) languageSwitch.hash = window.location.hash;
+  });
+
   const mapMyVisitorsRenderTimers = new WeakMap();
 
   const initializeVisitorCountWidgets = () => {
@@ -366,7 +375,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
           }
           value.textContent = formatCount(stars);
-          metric.setAttribute("aria-label", `${stars} GitHub stars`);
+          metric.setAttribute("aria-label", `${stars} ${metric.dataset.starsLabel || "GitHub stars"}`);
           metric.hidden = false;
         });
     };

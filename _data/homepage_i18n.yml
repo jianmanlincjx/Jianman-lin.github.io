@@ -1,0 +1,75 @@
+# Shared interface copy; publication metadata and assets remain language-independent.
+en:
+  about: About
+  nav:
+    news: News
+    publications: Publications
+    honors: Honors
+    service: Service
+    experience: Experience
+    education: Education
+  menu: Open navigation menu
+  theme: Toggle theme
+  switch_language: 切换为中文
+  switch_label: 中文
+  switch_path: /zh/
+  equal_contribution: equal contribution
+  corresponding_author: corresponding author
+  publication_view: Publication view
+  selected: Selected
+  all_publications: All Publications
+  papers: papers
+  citations: citations
+  github_stars: GitHub stars
+  sitemap: Sitemap
+  powered_by: Powered by
+  fork_of: a fork of
+  updated: Site last updated
+  views: views
+zh:
+  about: 关于我
+  nav:
+    news: 最新动态
+    publications: 研究论文
+    honors: 荣誉奖励
+    service: 学术服务
+    experience: 研究经历
+    education: 教育经历
+  menu: 打开导航菜单
+  theme: 切换主题
+  switch_language: Switch to English
+  switch_label: EN
+  switch_path: /
+  author_name: 林坚满
+  author_bio: 电子信息硕士研究生<br>华南理工大学
+  author_location: 中国 · 广州
+  email: 邮箱
+  cv: 个人简历
+  scholar: 谷歌学术
+  linkedin: 领英
+  equal_contribution: 共同第一作者
+  corresponding_author: 通讯作者
+  publication_view: 论文展示方式
+  selected: 代表论文
+  all_publications: 全部论文
+  papers: 篇论文
+  citations: 次引用
+  github_stars: 个 GitHub 星标
+  groups:
+    Embodied AI: 具身智能
+    Speech-Preserving Facial Expression Manipulation: 保持语音内容的面部表情编辑
+    Controllable Image Editing and Generation: 可控图像编辑与生成
+    AI for Science: AI for Science · 科学智能
+    Other: 其他研究
+  links:
+    Paper: 论文
+    Project: 项目主页
+    Code: 代码
+    Checkpoints: 模型
+    Dataset: 数据集
+    Page: 详情
+  sitemap: 网站地图
+  powered_by: 基于
+  fork_of: 源自
+  updated: 最后更新
+  views: 次访问

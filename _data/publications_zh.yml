@@ -1,0 +1,44 @@
+# Chinese descriptions keyed by the shared publication ids.
+# Keep official paper titles, author names, links and media in publications/*.yml.
+20260910_lit:
+  media_alt: LIT 机器人真实场景演示
+  venue:
+    - text: '预印本，2026'
+      note: 具身智能
+    - text: 'LIT 通过紧凑的、由位姿监督的潜在接口连接视觉与动作，使机器人动作更好地围绕任务目标生成，并在四种机器人基础模型架构上提升泛化能力。'
+20261026_e05:
+  media_alt: E0.5 人形机器人真实场景演示：放置鼠标、收纳充电线与清理垃圾
+  author_tail: 及其他 14 位贡献者（X-Era AI Lab 团队）
+  venue:
+    - text: 'arXiv 预印本 arXiv:2610.36011，2026'
+      note: 具身智能
+      notes:
+        - text: 核心贡献者
+    - text: '以三维基础模型为原生主干，联合预测未来三维几何与机器人动作。通过 Mixture-of-Geometry 扩展至多种三维主干，在 RoboTwin 2.0 上取得领先表现，并部署于真实双臂机器人。'
+20260401_stccl:
+  media_alt: STCCL 方法概览
+20260301_pcecl_tmm:
+  media_alt: PCECL 表情编辑效果对比
+20250801_cdrl:
+  media_alt: CDRL 方法概览
+20240601_asccl:
+  media_alt: ASCCL 方法概览
+  venue:
+    - text: 'IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024'
+      note: 'Highlight · 前 2.8%'
+      note_variant: award
+      notes:
+        - text: CCF-A
+20250901_nsd:
+  media_alt: Neural Scene Designer 图像编辑效果
+20250520_dgad:
+  media_alt: 几何可编辑、外观保持的物体合成方法概览
+  venue:
+    - text: 'International Journal of Computer Vision (IJCV) 在审'
+      note: 预印本
+20250301_aiche_des:
+  media_alt: 低共熔溶剂黏度预测方法概览
+  venue:
+    - text: 'AIChE Journal, vol. 71, no. 10, 2025'
+      note: JCR Q1
+    - text: '科学智能：面向化学工程的机器学习'

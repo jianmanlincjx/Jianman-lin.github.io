@@ -1,4 +1,7 @@
 {% assign publication = include.publication %}
+{% assign localized_publication = nil %}
+{% if page.lang == 'zh' %}{% assign localized_publication = site.data.publications_zh[publication_id] %}{% endif %}
+{% assign publication_venues = localized_publication.venue | default: publication.venue %}
 {% if publication.media and publication.media.src %}
   {% if publication.media.src contains "://" %}
     {% assign media_src = publication.media.src %}
@@ -23,22 +26,22 @@
             disablepictureinpicture
             preload="metadata"
             data-playback-rate="{{ publication.media.playback_rate | default: 1 }}"
-            aria-label="{{ publication.media.alt }}">
+            aria-label="{{ localized_publication.media_alt | default: publication.media.alt }}">
           </video>
         {% else %}
           <img
             class="publication-card__image"
             src="{{ media_src }}"
-            alt="{{ publication.media.alt }}">
+            alt="{{ localized_publication.media_alt | default: publication.media.alt }}">
         {% endif %}
       </div>
     </div>
   {% endif %}
 
   <div class="publication-card__body">
-    <h3 class="publication-card__title">{{ publication.title }}</h3>
+    <h3 class="publication-card__title" lang="en">{{ publication.title }}</h3>
 
-    <p class="publication-card__authors">
+    <p class="publication-card__authors" lang="en">
       {%- for author in publication.authors -%}
         {%- assign inline_marks = "" -%}
         {%- assign superscript_marks = author.marks -%}
@@ -46,12 +49,12 @@
           {%- assign inline_marks = "*" -%}
           {%- assign superscript_marks = author.marks | remove: "*" -%}
         {%- endif -%}
-        <span class="publication-card__author{% if author.highlight %} publication-card__author--self{% endif %}">{{- author.name -}}{{- inline_marks -}}{% if superscript_marks != blank %}<sup>{{ superscript_marks }}</sup>{% endif %}</span>{% unless forloop.last %}, {% endunless %}
+        <span class="publication-card__author{% if author.highlight %} publication-card__author--self{% endif %}">{%- if localized_publication.author_tail and forloop.last -%}{{- localized_publication.author_tail -}}{%- else -%}{{- author.name -}}{%- endif -%}{{- inline_marks -}}{% if superscript_marks != blank %}<sup>{{ superscript_marks }}</sup>{% endif %}</span>{% unless forloop.last %}, {% endunless %}
       {%- endfor -%}
     </p>
 
     <div class="publication-card__venues">
-      {% for venue_line in publication.venue %}
+      {% for venue_line in publication_venues %}
         <p class="publication-card__venue-line{% if forloop.first %} publication-card__venue-line--primary{% endif %}">
           {{ venue_line.text }}
           {% if venue_line.note %}
@@ -103,14 +106,14 @@
                   {% else %}
                     <i class="fa-solid fa-link" aria-hidden="true"></i>
                 {% endcase %}
-                <span>{{ link.label }}</span>
+                <span>{{ publication_ui.links[link.label] | default: link.label }}</span>
                 {% if link.kind == "paper" and link_citations > 0 %}
-                  <span class="publication-chip__metric publication-chip__metric--citations" aria-label="{{ link_citations }} citations">
+                  <span class="publication-chip__metric publication-chip__metric--citations" aria-label="{{ link_citations }} {{ publication_ui.citations }}">
                     <span>{{ link_citations }}</span>
                     <i class="fa-solid fa-quote-right publication-chip__metric-icon publication-chip__metric-icon--citations" aria-hidden="true"></i>
                   </span>
                 {% elsif link.kind == "code" and link_stars > 0 or link_github_repo != "" %}
-                  <span class="publication-chip__metric publication-chip__metric--stars" aria-label="{{ link_stars }} GitHub stars" data-github-stars{% if link_stars == 0 %} hidden{% endif %}>
+                  <span class="publication-chip__metric publication-chip__metric--stars" aria-label="{{ link_stars }} {{ publication_ui.github_stars }}" data-stars-label="{{ publication_ui.github_stars }}" data-github-stars{% if link_stars == 0 %} hidden{% endif %}>
                     <span data-github-stars-value>{% if link_stars > 0 %}{{ link_stars }}{% endif %}</span>
                     <i class="fa-solid fa-star publication-chip__metric-icon publication-chip__metric-icon--stars" aria-hidden="true"></i>
                   </span>
@@ -154,14 +157,14 @@
                 {% else %}
                   <i class="fa-solid fa-link" aria-hidden="true"></i>
               {% endcase %}
-              <span>{{ link.label }}</span>
+              <span>{{ publication_ui.links[link.label] | default: link.label }}</span>
               {% if link.kind == "paper" and link_citations > 0 %}
-                <span class="publication-chip__metric publication-chip__metric--citations" aria-label="{{ link_citations }} citations">
+                <span class="publication-chip__metric publication-chip__metric--citations" aria-label="{{ link_citations }} {{ publication_ui.citations }}">
                   <span>{{ link_citations }}</span>
                   <i class="fa-solid fa-quote-right publication-chip__metric-icon publication-chip__metric-icon--citations" aria-hidden="true"></i>
                 </span>
               {% elsif link.kind == "code" and link_stars > 0 or link_github_repo != "" %}
-                <span class="publication-chip__metric publication-chip__metric--stars" aria-label="{{ link_stars }} GitHub stars" data-github-stars{% if link_stars == 0 %} hidden{% endif %}>
+                <span class="publication-chip__metric publication-chip__metric--stars" aria-label="{{ link_stars }} {{ publication_ui.github_stars }}" data-stars-label="{{ publication_ui.github_stars }}" data-github-stars{% if link_stars == 0 %} hidden{% endif %}>
                   <span data-github-stars-value>{% if link_stars > 0 %}{{ link_stars }}{% endif %}</span>
                   <i class="fa-solid fa-star publication-chip__metric-icon publication-chip__metric-icon--stars" aria-hidden="true"></i>
                 </span>
