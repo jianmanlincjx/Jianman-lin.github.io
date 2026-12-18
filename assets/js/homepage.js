@@ -11,6 +11,49 @@ document.addEventListener("DOMContentLoaded", () => {
     if (languageSwitch) languageSwitch.hash = window.location.hash;
   });
 
+  const packagingDemo = document.getElementById("packaging-demo");
+  if (packagingDemo) {
+    const videos = packagingDemo.querySelectorAll("video");
+    const pauseOthers = (video) => {
+      videos.forEach((other) => {
+        if (other !== video && !other.paused) other.pause();
+      });
+    };
+    videos.forEach((video) => {
+      video.addEventListener("play", () => {
+        if (!video.paused) pauseOthers(video);
+      });
+    });
+
+    const recovery = packagingDemo.querySelector("#packaging-recovery video");
+    const chapters = packagingDemo.querySelector(".packaging-demo__chapters");
+    const fullTask = packagingDemo.querySelector("video");
+    const playSelectedDemo = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const video = window.location.hash === "#packaging-recovery" ? recovery : fullTask;
+      if (!video) return;
+      pauseOthers(video);
+      video.play().catch(() => {});
+    };
+    playSelectedDemo();
+    window.addEventListener("hashchange", () => {
+      if (["#packaging-demo", "#packaging-recovery"].includes(window.location.hash)) {
+        playSelectedDemo();
+      }
+    });
+
+    if (recovery && chapters) {
+      chapters.querySelectorAll("button[data-time]").forEach((button) => {
+        button.addEventListener("click", () => {
+          pauseOthers(recovery);
+          recovery.currentTime = Number(button.dataset.time);
+          recovery.play().catch(() => recovery.focus());
+        });
+      });
+      chapters.hidden = false;
+    }
+  }
+
   const mapMyVisitorsRenderTimers = new WeakMap();
 
   const initializeVisitorCountWidgets = () => {

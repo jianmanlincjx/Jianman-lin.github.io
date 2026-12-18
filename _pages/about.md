@@ -71,27 +71,14 @@ I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/)
     <p class="resume-entry__heading"><strong>X-Era AI</strong> &amp; <strong>ExpanderaAI Lab</strong>, <em>Guangzhou, China</em></p>
     <p class="resume-entry__line"><em>Research Intern: AI &amp; Robotics, Dec. 2023 – Present</em></p>
     <ul class="resume-entry__details">
-      <li><strong>Robotic Flexible Packaging</strong> (2026.03 – present, project lead): led a dual-arm packing system through a ~5-minute long-horizon task to <strong>90% success</strong>, from teleoperation data collection to real-robot deployment. <a href="#packaging-demo">Demo ↓</a></li>
+      <li><strong>Robotic Flexible Packaging</strong> (2026.03 – present, project lead): led a dual-arm packing system through a ~5-minute long-horizon task to <strong>90% success</strong>, from teleoperation data collection to real-robot deployment. <a href="#packaging-demo">Full task</a> · <a href="#packaging-recovery">Error recovery</a></li>
       <li><strong>Intelligent Interior Design &amp; VLM</strong> (2025.01 – 2026.03): brought multimodal large models into a vertical business for the <a href="https://www.flykerai.com" target="_blank" rel="noopener">Feiliu AI interior design product</a>, building a VLM-based floor-plan parser (98% accuracy) and an AI agent for automated furniture layout aligned with user intent.</li>
       <li><strong>Digital Human Live Streaming</strong> (2024.01 – 2024.12): core algorithm lead of a production-grade digital-human system, owning the pipeline from data engineering and model design to deployment.</li>
     </ul>
   </li>
 </ul>
 
-<div id="packaging-demo" style="scroll-margin-top: 80px; width: 100%; max-width: 480px; margin: 1.4rem auto 0.4rem; text-align: center;">
-  <div class="publication-card__media-frame" style="aspect-ratio: 720 / 470;">
-    <video class="publication-card__video" src="{{ site.baseurl }}/files/videos/robot_packaging.mp4" poster="{{ site.baseurl }}/files/videos/robot_packaging_poster.jpg" controls autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="Dual-arm robot packing items into a carton and sealing it with tape"></video>
-  </div>
-  <div style="margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.5; color: var(--global-text-color-light);">
-    <strong style="color: var(--global-text-color);">Robotic Flexible Packaging</strong> · project lead · 3× speed
-    <span style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 0.45rem;">
-      <span class="publication-card__venue-note publication-card__venue-note--award">90% success</span>
-      <span class="publication-card__venue-note">~5-min task</span>
-      <span class="publication-card__venue-note">Subtask reasoning</span>
-      <span class="publication-card__venue-note">Offline RL</span>
-    </span>
-  </div>
-</div>
+{% include home/packaging-demo.html %}
 
 ## 🎓 Education {#education}
 <ul class="resume-section">

@@ -60,27 +60,14 @@ description: "林坚满，华南理工大学硕士研究生、新加坡国立大
     <p class="resume-entry__heading"><strong>X-Era AI</strong> 与 <strong>ExpanderaAI Lab</strong>，<em>中国广州</em></p>
     <p class="resume-entry__line"><em>科研实习生 · 人工智能与机器人，2023 年 12 月至今</em></p>
     <ul class="resume-entry__details">
-      <li><strong>机器人柔性包装</strong>（2026 年 3 月至今，项目负责人）：负责从遥操作数据采集到真实机器人部署的完整流程，使双臂系统在约 5 分钟的长时序包装任务中达到 <strong>90% 成功率</strong>。<a href="#packaging-demo">演示视频 ↓</a></li>
+      <li><strong>机器人柔性包装</strong>（2026 年 3 月至今，项目负责人）：负责从遥操作数据采集到真实机器人部署的完整流程，使双臂系统在约 5 分钟的长时序包装任务中达到 <strong>90% 成功率</strong>。<a href="#packaging-demo">完整流程</a> · <a href="#packaging-recovery">自主纠错</a></li>
       <li><strong>智能室内设计与视觉语言模型</strong>（2025 年 1 月—2026 年 3 月）：面向<a href="https://www.flykerai.com" target="_blank" rel="noopener">飞流 AI 室内设计产品</a>，推动多模态大模型在业务中的应用；构建准确率达 98% 的户型图解析模型，以及能够根据用户意图自动完成家具布局的智能体。</li>
       <li><strong>数字人直播</strong>（2024 年 1 月—12 月）：担任核心算法负责人，负责从数据工程、模型设计到部署的完整流程，推动数字人系统投入实际业务。</li>
     </ul>
   </li>
 </ul>
 
-<div id="packaging-demo" style="scroll-margin-top: 80px; width: 100%; max-width: 480px; margin: 1.4rem auto 0.4rem; text-align: center;">
-  <div class="publication-card__media-frame" style="aspect-ratio: 720 / 470;">
-    <video class="publication-card__video" src="{{ site.baseurl }}/files/videos/robot_packaging.mp4" poster="{{ site.baseurl }}/files/videos/robot_packaging_poster.jpg" controls autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="双臂机器人将物品装箱并用胶带封箱的演示"></video>
-  </div>
-  <div style="margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.5; color: var(--global-text-color-light);">
-    <strong style="color: var(--global-text-color);">机器人柔性包装</strong> · 项目负责人 · 3 倍速播放
-    <span style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 0.45rem;">
-      <span class="publication-card__venue-note publication-card__venue-note--award">90% 成功率</span>
-      <span class="publication-card__venue-note">约 5 分钟任务</span>
-      <span class="publication-card__venue-note">子任务推理</span>
-      <span class="publication-card__venue-note">离线强化学习</span>
-    </span>
-  </div>
-</div>
+{% include home/packaging-demo.html %}
 
 ## 🎓 教育经历 {#education}
 <ul class="resume-section">

@@ -1,0 +1,30 @@
+{% assign packaging_zh = false %}
+{% if page.lang == 'zh' %}{% assign packaging_zh = true %}{% endif %}
+<div id="packaging-demo" class="packaging-demo">
+  <div class="packaging-demo__panel">
+    <div class="publication-card__media-frame">
+      <video class="publication-card__video" src="{{ site.baseurl }}/files/videos/robot_packaging.mp4" poster="{{ site.baseurl }}/files/videos/robot_packaging_poster.jpg" controls muted loop playsinline preload="metadata" aria-labelledby="packaging-task-title" aria-describedby="packaging-task-note"></video>
+    </div>
+    <div class="packaging-demo__title">
+      <strong id="packaging-task-title">{% if packaging_zh %}双臂柔性包装全流程{% else %}Dual-arm packaging{% endif %}</strong>
+      <span class="publication-card__venue-note">{% if packaging_zh %}3 倍速{% else %}3× speed{% endif %}</span>
+    </div>
+    <div id="packaging-task-note">{% if packaging_zh %}双臂协作完成装箱、取胶带与封箱。通过子任务推理分解长程任务，结合离线强化学习迭代策略。{% else %}The arms pack a box, pick up tape and seal it. Subtask reasoning breaks the task into stages, and offline reinforcement learning refines the policy.{% endif %}</div>
+    <div class="packaging-demo__facts">{% if packaging_zh %}<strong>90%</strong> 成功率 · 100 次真机测试 · 单次约 5 分钟{% else %}<strong>90%</strong> success in 100 real-world trials · ~5 min per trial{% endif %}</div>
+  </div>
+  <div id="packaging-recovery" class="packaging-demo__panel">
+    <div class="publication-card__media-frame">
+      <video class="publication-card__video" src="{{ site.baseurl }}/files/videos/robot_packaging_recovery.mp4" poster="{{ site.baseurl }}/files/videos/robot_packaging_recovery_poster.jpg" controls muted playsinline preload="metadata" aria-labelledby="packaging-recovery-title" aria-describedby="packaging-recovery-note"></video>
+    </div>
+    <div class="packaging-demo__title">
+      <strong id="packaging-recovery-title">{% if packaging_zh %}抓取失败后的自主纠错{% else %}Recovery after a missed grasp{% endif %}</strong>
+      <span class="publication-card__venue-note">{% if packaging_zh %}原速{% else %}Real time{% endif %}</span>
+    </div>
+    <div id="packaging-recovery-note">{% if packaging_zh %}人工干预后，左爪未能夹住胶带。双臂自主调整相对位姿，左爪重新夹住胶带自由端。{% else %}A human intervention leaves only the right gripper holding the tape. The arms realign and the left gripper grasps the free end without further assistance.{% endif %}</div>
+    <div class="packaging-demo__chapters" hidden role="group" aria-label="{% if packaging_zh %}跳转至纠错片段中的关键时刻{% else %}Jump to a moment in the recovery clip{% endif %}">
+      <button type="button" data-time="5"><time datetime="PT5S">00:05</time> {% if packaging_zh %}干预{% else %}Intervention{% endif %}</button>
+      <button type="button" data-time="19"><time datetime="PT19S">00:19</time> {% if packaging_zh %}抓取失败{% else %}Miss{% endif %}</button>
+      <button type="button" data-time="24"><time datetime="PT24S">00:24</time> {% if packaging_zh %}重新抓取{% else %}Regrasp{% endif %}</button>
+    </div>
+  </div>
+</div>
