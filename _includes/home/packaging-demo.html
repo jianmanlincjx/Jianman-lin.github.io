@@ -1,30 +1,55 @@
 {% assign packaging_zh = false %}
 {% if page.lang == 'zh' %}{% assign packaging_zh = true %}{% endif %}
-<div id="packaging-demo" class="packaging-demo">
-  <div class="packaging-demo__panel">
-    <div class="publication-card__media-frame">
-      <video class="publication-card__video" src="{{ site.baseurl }}/files/videos/robot_packaging.mp4" poster="{{ site.baseurl }}/files/videos/robot_packaging_poster.jpg" controls muted loop playsinline preload="metadata" aria-labelledby="packaging-task-title" aria-describedby="packaging-task-note"></video>
-    </div>
-    <div class="packaging-demo__title">
-      <strong id="packaging-task-title">{% if packaging_zh %}双臂柔性包装全流程{% else %}Dual-arm packaging{% endif %}</strong>
+<section id="packaging-demo" class="robot-demo robot-demo--packaging" aria-labelledby="packaging-task-title">
+  <div class="publication-card__media-frame">
+    <video class="publication-card__video" src="{{ site.baseurl }}/files/videos/robot_packaging.mp4" poster="{{ site.baseurl }}/files/videos/robot_packaging_poster.jpg" controls muted loop playsinline preload="metadata" aria-labelledby="packaging-task-title" aria-describedby="packaging-task-note"></video>
+  </div>
+  <div class="robot-demo__copy">
+    <div class="robot-demo__title">
+      <strong id="packaging-task-title">{% if packaging_zh %}双臂柔性包装全流程{% else %}Bimanual packaging{% endif %}</strong>
       <span class="publication-card__venue-note">{% if packaging_zh %}3 倍速{% else %}3× speed{% endif %}</span>
     </div>
-    <div id="packaging-task-note">{% if packaging_zh %}双臂协作完成装箱、取胶带与封箱。通过子任务推理分解长程任务，结合离线强化学习迭代策略。{% else %}The arms pack a box, pick up tape and seal it. Subtask reasoning breaks the task into stages, and offline reinforcement learning refines the policy.{% endif %}</div>
-    <div class="packaging-demo__facts">{% if packaging_zh %}<strong>90%</strong> 成功率 · 100 次真机测试 · 单次约 5 分钟{% else %}<strong>90%</strong> success in 100 real-world trials · ~5 min per trial{% endif %}</div>
-  </div>
-  <div id="packaging-recovery" class="packaging-demo__panel">
-    <div class="publication-card__media-frame">
-      <video class="publication-card__video" src="{{ site.baseurl }}/files/videos/robot_packaging_recovery.mp4" poster="{{ site.baseurl }}/files/videos/robot_packaging_recovery_poster.jpg" controls muted playsinline preload="metadata" aria-labelledby="packaging-recovery-title" aria-describedby="packaging-recovery-note"></video>
+    <div id="packaging-task-note">
+      {% if packaging_zh %}
+      双臂机器人撑开纸箱，依次完成封底、装箱和封箱。我基于 <a href="{{ site.baseurl }}/files/E05.pdf">E0.5</a>，用 <strong>15 小时</strong>的遥操作示范训练策略，再通过离线强化学习优化。策略通过子任务推理衔接各步骤，以 25 Hz 控制双臂。
+      {% else %}
+      The robot opens a flat carton, tapes the bottom, packs the contents and seals the top. I trained an <a href="{{ site.baseurl }}/files/E05.pdf">E0.5</a> policy on <strong>15 hours</strong> of teleoperated demonstrations and refined it with offline reinforcement learning. The policy uses subtask reasoning to sequence the steps and controls both arms at 25 Hz.
+      {% endif %}
     </div>
-    <div class="packaging-demo__title">
+    <div class="robot-demo__facts">
+      {% if packaging_zh %}100 次独立真机测试中，全流程成功率为 <strong>90%</strong>，单次约 5 分钟。{% else %}<strong>90%</strong> end-to-end success across 100 independent real-world trials, each lasting about 5 minutes.{% endif %}
+    </div>
+    <div class="robot-demo__chapters" data-chapters-for="packaging-demo" hidden role="group" aria-label="{% if packaging_zh %}跳转至包装步骤{% else %}Jump to a packaging step{% endif %}">
+      <button type="button" data-time="18"><time datetime="PT18S">00:18</time> {% if packaging_zh %}封底{% else %}Tape bottom{% endif %}</button>
+      <button type="button" data-time="49"><time datetime="PT49S">00:49</time> {% if packaging_zh %}装箱{% else %}Pack{% endif %}</button>
+      <button type="button" data-time="64"><time datetime="PT1M4S">01:04</time> {% if packaging_zh %}封箱{% else %}Seal top{% endif %}</button>
+    </div>
+  </div>
+</section>
+
+<section id="packaging-recovery" class="robot-demo robot-demo--packaging" aria-labelledby="packaging-recovery-title">
+  <div class="publication-card__media-frame">
+    <video class="publication-card__video" src="{{ site.baseurl }}/files/videos/robot_packaging_recovery.mp4" poster="{{ site.baseurl }}/files/videos/robot_packaging_recovery_poster.jpg" controls muted playsinline preload="metadata" aria-labelledby="packaging-recovery-title" aria-describedby="packaging-recovery-note"></video>
+  </div>
+  <div class="robot-demo__copy">
+    <div class="robot-demo__title">
       <strong id="packaging-recovery-title">{% if packaging_zh %}抓取失败后的自主纠错{% else %}Recovery after a missed grasp{% endif %}</strong>
       <span class="publication-card__venue-note">{% if packaging_zh %}原速{% else %}Real time{% endif %}</span>
     </div>
-    <div id="packaging-recovery-note">{% if packaging_zh %}人工干预后，左爪未能夹住胶带。双臂自主调整相对位姿，左爪重新夹住胶带自由端。{% else %}A human intervention leaves only the right gripper holding the tape. The arms realign and the left gripper grasps the free end without further assistance.{% endif %}</div>
-    <div class="packaging-demo__chapters" data-chapters-for="packaging-recovery" hidden role="group" aria-label="{% if packaging_zh %}跳转至纠错片段中的关键时刻{% else %}Jump to a moment in the recovery clip{% endif %}">
+    <div id="packaging-recovery-note">
+      {% if packaging_zh %}
+      人工干预后，左爪抓空，只有右爪夹住了胶带。双臂自主调整相对位置和角度，让左爪<strong>重新夹住胶带末端</strong>，随后一起拉开胶带。整个恢复过程无需再次人工干预。
+      {% else %}
+      After a person intervenes, the left gripper misses the tape while the right gripper holds on. The arms realign so the left gripper can <strong>grasp the loose end</strong>. They then pull the tape taut without further assistance.
+      {% endif %}
+    </div>
+    <div class="robot-demo__facts">
+      {% if packaging_zh %}训练时，我用自适应掩码隐藏部分本体状态，让策略更多地依据画面判断胶带与夹爪的相对位置。{% else %}During training, I used adaptive state masking to reduce reliance on proprioception and encourage the policy to locate the tape relative to the grippers using vision.{% endif %}
+    </div>
+    <div class="robot-demo__chapters" data-chapters-for="packaging-recovery" hidden role="group" aria-label="{% if packaging_zh %}跳转至纠错片段中的关键时刻{% else %}Jump to a moment in the recovery clip{% endif %}">
       <button type="button" data-time="5"><time datetime="PT5S">00:05</time> {% if packaging_zh %}干预{% else %}Intervention{% endif %}</button>
       <button type="button" data-time="19"><time datetime="PT19S">00:19</time> {% if packaging_zh %}抓取失败{% else %}Miss{% endif %}</button>
       <button type="button" data-time="24"><time datetime="PT24S">00:24</time> {% if packaging_zh %}重新抓取{% else %}Regrasp{% endif %}</button>
     </div>
   </div>
-</div>
+</section>

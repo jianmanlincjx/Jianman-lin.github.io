@@ -1,11 +1,19 @@
 ---
-permalink: /zh/
+permalink: /
 title: "关于我"
 lang: zh
 locale: zh-CN
 homepage: true
 author_profile: true
 description: "林坚满，华南理工大学硕士研究生、新加坡国立大学 MAGIC Lab 访问学生。研究机器人基础模型，致力于提升机器人在不同任务与环境中的泛化能力。"
+redirect_from:
+  - /about/
+  - /about.html
+  - /cv/
+  - /cv.html
+  - /resume
+  - /linjianman
+  - /linjianman/
 ---
 
 <div id="about" aria-hidden="true"></div>

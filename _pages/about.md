@@ -1,18 +1,10 @@
 ---
-permalink: /
+permalink: /en/
 title: "About"
 lang: en
 locale: en-US
 homepage: true
 author_profile: true
-redirect_from:
-  - /about/
-  - /about.html
-  - /cv/
-  - /cv.html
-  - /resume
-  - /linjianman
-  - /linjianman/
 ---
 
 <div id="about" aria-hidden="true"></div>

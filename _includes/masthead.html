@@ -1,7 +1,7 @@
 {% include base_path %}
 {% assign home_ui = site.data.homepage_i18n[page.lang] | default: site.data.homepage_i18n.en %}
 {% assign home_path = '/' %}
-{% if page.lang == 'zh' %}{% assign home_path = '/zh/' %}{% endif %}
+{% if page.lang != 'zh' %}{% assign home_path = '/en/' %}{% endif %}
 
 <div class="masthead">
   <div class="masthead__inner-wrap">
@@ -23,7 +23,8 @@
               {% assign section_id = nil %}
             {% endif %}
             {% assign nav_url = link.url %}
-            {% if page.lang == 'zh' and link.url contains '/#' %}{% assign nav_url = link.url | replace: '/#', '/zh/#' %}{% endif %}
+            {% assign prefix = link.url | slice: 0, 2 %}
+            {% if prefix == '/#' %}{% assign nav_url = home_path | append: '#' | append: section_id %}{% endif %}
             <li class="masthead__menu-item"><a href="{{ domain }}{{ nav_url }}"{% if section_id %} data-nav-section="{{ section_id }}"{% endif %}>{{ home_ui.nav[section_id] | default: link.title }}</a></li>
           {% endfor %}
           <li id="theme-toggle" class="masthead__menu-item persist tail">
