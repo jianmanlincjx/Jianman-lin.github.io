@@ -13,11 +13,11 @@ author_profile: true
 
 My research focuses on **robot foundation models**, with the goal of enabling robots to **generalize across diverse tasks and environments**. I study how bimanual robots learn new tasks from limited demonstrations and recover from mistakes in the real world.
 
-{% include home/demo-index.html %}
-
 My earlier work explored **representation learning** and **generative AI** (CVPR 2024 Highlight, T-PAMI, IJCV, TIP), laying the foundation for my current research in robotics.
 
 I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/) & ExpanderaAI Lab, where I work on robotics research and its real-world applications.
+
+{% include home/demo-index.html %}
 
 ## 🔥 News {#news}
 <ul class="home-news__list" id="news-list" data-collapsible-list data-initial-limit="5" data-expand-label="Expand news" data-collapse-label="Collapse news">

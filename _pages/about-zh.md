@@ -22,11 +22,11 @@ redirect_from:
 
 我的研究聚焦于**机器人基础模型**，希望让机器人具备更强的**泛化能力**，能够适应多样的任务与环境。我在真机上研究双臂机器人如何从少量示范中学会新任务，并在操作失败后自主纠错。
 
-{% include home/demo-index.html %}
-
 此前，我主要从事**表征学习**与**生成式人工智能**研究，相关成果发表于 CVPR（2024 Highlight）、T-PAMI、IJCV 和 TIP。这些经历也为我目前的机器人研究打下了基础。
 
 此外，我在 [X-Era AI](https://www.x-era.ai/) 与 ExpanderaAI Lab 担任人工智能与机器人方向的科研实习生，探索机器人研究及其在真实场景中的应用。
+
+{% include home/demo-index.html %}
 
 ## 🔥 最新动态 {#news}
 <ul class="home-news__list" id="news-list" data-collapsible-list data-initial-limit="5" data-expand-label="展开更多动态" data-collapse-label="收起动态">
