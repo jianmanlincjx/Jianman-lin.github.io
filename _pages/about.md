@@ -59,7 +59,7 @@ I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/)
   </li>
 </ul>
 
-## 💼 Experience {#experience}
+## 💼 Industry Experience {#experience}
 <ul class="resume-section">
   <li class="resume-entry">
     <p class="resume-entry__heading"><strong>X-Era AI</strong> &amp; <strong>ExpanderaAI Lab</strong>, <em>Guangzhou, China</em></p>
@@ -71,6 +71,8 @@ I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/)
     </ul>
   </li>
 </ul>
+
+<h3 class="demo-heading">Real-World Robot Demos</h3>
 
 {% include home/sorting-demo.html %}
 

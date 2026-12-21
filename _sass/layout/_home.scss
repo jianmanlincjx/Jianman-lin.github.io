@@ -618,6 +618,30 @@ html[data-theme="dark"] {
 }
 
 /* Robot demos */
+.page__content .demo-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 1.8rem 0 1.25rem;
+  color: var(--global-link-color);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.demo-heading::before,
+.demo-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--global-border-color);
+}
+
+.demo-heading + .robot-demo {
+  margin-top: 0;
+}
+
 .robot-demo {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
@@ -634,6 +658,27 @@ html[data-theme="dark"] {
   color: var(--global-text-color);
   font-size: 0.88rem;
   line-height: 1.6;
+}
+
+/* Fit the two columns to the space left by the sidebar. */
+html[lang="en-US"] .robot-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.65rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+}
+
+html[lang="en-US"] .robot-demo .publication-card__media-frame {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+html[lang="en-US"] .robot-demo__copy {
+  flex: 1 1 400px;
+  min-width: 0;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .robot-demo--packaging .publication-card__media-frame {

@@ -64,7 +64,7 @@ redirect_from:
   </li>
 </ul>
 
-## 💼 研究经历 {#experience}
+## 💼 产研经历 {#experience}
 <ul class="resume-section">
   <li class="resume-entry">
     <p class="resume-entry__heading"><strong>X-Era AI</strong> 与 <strong>ExpanderaAI Lab</strong>，<em>中国广州</em></p>
@@ -76,6 +76,8 @@ redirect_from:
     </ul>
   </li>
 </ul>
+
+<h3 class="demo-heading">真机演示</h3>
 
 {% include home/sorting-demo.html %}
 
