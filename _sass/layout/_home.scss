@@ -651,28 +651,25 @@ html[data-theme="dark"] {
   line-height: 1.35;
 }
 
-.robot-demo__facts,
-.robot-demo__chapters:not([hidden]) {
-  margin-top: auto;
-  padding-top: 0.5rem;
-  font-size: 0.8rem;
-  line-height: 1.6;
+.robot-demo__summary > div + div {
+  margin-top: 0.42rem;
 }
 
-.robot-demo__facts {
-  color: var(--global-text-color-light);
-  padding-bottom: 0.25rem;
+.robot-demo__summary b {
+  margin-right: 0.25em;
+  color: var(--global-text-color);
 }
 
-.robot-demo__facts strong {
+.robot-demo__summary strong {
   color: var(--global-link-color);
-  font-size: 0.95rem;
 }
 
 .robot-demo__chapters:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.8rem;
+  padding-top: 0.45rem;
+  font-size: 0.8rem;
 }
 
 .robot-demo__chapters button {

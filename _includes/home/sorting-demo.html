@@ -9,15 +9,16 @@
       <strong id="sorting-title">{% if sorting_zh %}双臂快递分拣{% else %}Bimanual parcel sorting{% endif %}</strong>
       <span class="publication-card__venue-note">{% if sorting_zh %}在线模仿学习{% else %}Online imitation learning{% endif %}</span>
     </div>
-    <div id="sorting-note">
+    <div id="sorting-note" class="robot-demo__summary">
       {% if sorting_zh %}
-      经过<strong>约 20 分钟</strong>的现场适应，双臂机器人学会了逐件分拣传送带上的纸箱和软包。我借鉴 <a href="https://arxiv.org/abs/2612.16126" lang="en">Live Imitation</a>，在机器人运行时混合使用人工纠错片段和原始示范训练策略。系统每 5 分钟导出一版策略，通过校验后不停机更新。
+      <div><b>难题</b> 纸箱和软包混在同一条传送带上，形状、尺寸和软硬度各异。用离线强化学习改进抓取策略，每轮都要采集数据、重新训练再部署，难以及时适应新包裹。</div>
+      <div><b>方法</b> 我们借鉴 <a href="https://arxiv.org/abs/2612.16126" lang="en">Live Imitation</a>，将现场人工纠错片段与原始示范混合训练，让机器人边分拣边学习。系统每 5 分钟导出一版策略，校验后不停机切换。</div>
+      <div><b>效果</b> 机器人用<strong>约 20 分钟</strong>学会了混合包裹分拣。另在五面扫码工位上，纠错续训将成功率从 78.7%（118/150）提升至 <strong>92.0%</strong>（184/200）。</div>
       {% else %}
-      After <strong>~20 minutes</strong> of on-site adaptation, the robot learned to sort boxes and soft parcels on a conveyor. Inspired by <a href="https://arxiv.org/abs/2612.16126">Live Imitation</a>, I trained the policy on human corrections and prior demonstrations while the robot ran. The system exports a checkpoint every 5 minutes and loads it after validation without stopping the robot.
+      <div><b>Challenge</b> Boxes and soft parcels vary in size, shape and stiffness. With offline reinforcement learning, each new failure can require another round of data collection, training and deployment.</div>
+      <div><b>Approach</b> Inspired by <a href="https://arxiv.org/abs/2612.16126" lang="en">Live Imitation</a>, we train on demonstrations and live human corrections while the robot sorts. Every five minutes, we validate and load a new policy without stopping the robot.</div>
+      <div><b>Result</b> The robot learned to sort mixed parcels in <strong>about 20 minutes</strong>. In a separate five-sided scanner test, training on corrections raised success from 78.7% (118/150) to <strong>92.0%</strong> (184/200).</div>
       {% endif %}
-    </div>
-    <div class="robot-demo__facts">
-      {% if sorting_zh %}另在五面扫码工位做真机对照，纠错续训将成功率从 78.7%（118/150）提升至 <strong>92.0%</strong>（184/200）。{% else %}In a separate test at a five-sided scanning station, success rose from 78.7% (118/150) to <strong>92.0%</strong> (184/200) after fine-tuning on corrections.{% endif %}
     </div>
     <div class="robot-demo__chapters" data-chapters-for="sorting-demo" hidden role="group" aria-label="{% if sorting_zh %}跳转至分拣片段{% else %}Jump to a sorting example{% endif %}">
       <button type="button" data-time="9"><time datetime="PT9S">00:09</time> {% if sorting_zh %}抓取软包{% else %}Soft parcel{% endif %}</button>

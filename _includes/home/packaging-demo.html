@@ -9,15 +9,16 @@
       <strong id="packaging-task-title">{% if packaging_zh %}双臂柔性包装全流程{% else %}Bimanual packaging{% endif %}</strong>
       <span class="publication-card__venue-note">{% if packaging_zh %}3 倍速{% else %}3× speed{% endif %}</span>
     </div>
-    <div id="packaging-task-note">
+    <div id="packaging-task-note" class="robot-demo__summary">
       {% if packaging_zh %}
-      双臂机器人撑开纸箱，依次完成封底、装箱和封箱。我基于 <a href="{{ site.baseurl }}/files/E05.pdf">E0.5</a>，用 <strong>15 小时</strong>的遥操作示范训练策略，再通过离线强化学习优化。策略通过子任务推理衔接各步骤，以 25 Hz 控制双臂。
+      <div><b>难题</b> 从撑箱、封底到装箱、封箱，双臂要连续协作约 5 分钟。在这类超长时程、接触密集的任务中，纸箱和胶带不断形变，细小偏差会逐步累积。</div>
+      <div><b>方法</b> 我们用 15 小时遥操作示范训练 <a href="{{ site.baseurl }}/files/E05.pdf">E0.5</a>，再以多轮离线强化学习优化策略。通过<strong>无额外延迟的显式子任务推理</strong>，双臂能在 25 Hz 控制频率下连续切换操作步骤。</div>
+      <div><b>效果</b> 我们用<strong>一个半月</strong>完成整套系统的开发与部署。系统在多个场景中稳定运行，100 次独立真机测试的全流程成功率为 <strong>90%</strong>。</div>
       {% else %}
-      The robot opens a flat carton, tapes the bottom, packs the contents and seals the top. I trained an <a href="{{ site.baseurl }}/files/E05.pdf">E0.5</a> policy on <strong>15 hours</strong> of teleoperated demonstrations and refined it with offline reinforcement learning. The policy uses subtask reasoning to sequence the steps and controls both arms at 25 Hz.
+      <div><b>Challenge</b> In this five-minute, contact-rich task, the arms open, pack and seal a carton. Cardboard and tape deform with each grasp, so small errors can accumulate across steps.</div>
+      <div><b>Approach</b> We trained <a href="{{ site.baseurl }}/files/E05.pdf">E0.5</a> on 15 hours of demonstrations and refined it over multiple rounds of offline RL. <strong>Explicit subtask reasoning</strong> guides both arms at 25 Hz without adding control latency.</div>
+      <div><b>Result</b> In <strong>six weeks</strong>, we built a system that runs reliably across multiple settings, achieving <strong>90%</strong> end-to-end success in 100 independent real-world trials.</div>
       {% endif %}
-    </div>
-    <div class="robot-demo__facts">
-      {% if packaging_zh %}100 次独立真机测试中，全流程成功率为 <strong>90%</strong>，单次约 5 分钟。{% else %}<strong>90%</strong> end-to-end success across 100 independent real-world trials, each lasting about 5 minutes.{% endif %}
     </div>
     <div class="robot-demo__chapters" data-chapters-for="packaging-demo" hidden role="group" aria-label="{% if packaging_zh %}跳转至包装步骤{% else %}Jump to a packaging step{% endif %}">
       <button type="button" data-time="18"><time datetime="PT18S">00:18</time> {% if packaging_zh %}封底{% else %}Tape bottom{% endif %}</button>
@@ -33,18 +34,19 @@
   </div>
   <div class="robot-demo__copy">
     <div class="robot-demo__title">
-      <strong id="packaging-recovery-title">{% if packaging_zh %}抓取失败后的自主纠错{% else %}Recovery after a missed grasp{% endif %}</strong>
+      <strong id="packaging-recovery-title">{% if packaging_zh %}小样本下的自主纠错{% else %}Recovery with limited data{% endif %}</strong>
       <span class="publication-card__venue-note">{% if packaging_zh %}原速{% else %}Real time{% endif %}</span>
     </div>
-    <div id="packaging-recovery-note">
+    <div id="packaging-recovery-note" class="robot-demo__summary">
       {% if packaging_zh %}
-      人工干预后，左爪抓空，只有右爪夹住了胶带。双臂自主调整相对位置和角度，让左爪<strong>重新夹住胶带末端</strong>，随后一起拉开胶带。整个恢复过程无需再次人工干预。
+      <div><b>难题</b> 示范数据有限时，一次抓空就可能让画面落到训练分布之外（OOD）。若机器人仍按成功轨迹拉胶带，后续步骤就可能接连失败。</div>
+      <div><b>方法</b> 我们在训练时用<strong>自适应状态掩码</strong>隐藏部分本体状态，促使策略依靠视觉判断胶带与夹爪的相对位置，提升抓取失败后的自主恢复能力。</div>
+      <div><b>效果</b> 视频中，左爪在人工干预后抓空。双臂自主调整位置和角度，左爪<strong>重新夹住胶带末端</strong>，随后双臂继续拉开胶带，无需再次干预。</div>
       {% else %}
-      After a person intervenes, the left gripper misses the tape while the right gripper holds on. The arms realign so the left gripper can <strong>grasp the loose end</strong>. They then pull the tape taut without further assistance.
+      <div><b>Challenge</b> Small demonstration sets rarely show failed grasps. One miss can put the scene out of distribution (OOD). Pulling as if both grippers held the tape can then trigger cascading failures.</div>
+      <div><b>Approach</b> During training, we use <strong>adaptive state masking</strong> to limit reliance on proprioception. The policy learns to use visual feedback to realign the grippers with the tape.</div>
+      <div><b>Result</b> After a human perturbation, the left gripper misses. The arms realign, the left gripper <strong>regrasps the tape</strong>, and both arms pull it taut without further assistance.</div>
       {% endif %}
-    </div>
-    <div class="robot-demo__facts">
-      {% if packaging_zh %}训练时，我用自适应掩码隐藏部分本体状态，让策略更多地依据画面判断胶带与夹爪的相对位置。{% else %}During training, I used adaptive state masking to reduce reliance on proprioception and encourage the policy to locate the tape relative to the grippers using vision.{% endif %}
     </div>
     <div class="robot-demo__chapters" data-chapters-for="packaging-recovery" hidden role="group" aria-label="{% if packaging_zh %}跳转至纠错片段中的关键时刻{% else %}Jump to a moment in the recovery clip{% endif %}">
       <button type="button" data-time="5"><time datetime="PT5S">00:05</time> {% if packaging_zh %}干预{% else %}Intervention{% endif %}</button>

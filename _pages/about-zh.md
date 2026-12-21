@@ -68,7 +68,7 @@ redirect_from:
     <p class="resume-entry__heading"><strong>X-Era AI</strong> 与 <strong>ExpanderaAI Lab</strong>，<em>中国广州</em></p>
     <p class="resume-entry__line"><em>科研实习生 · 人工智能与机器人，2023 年 12 月至今</em></p>
     <ul class="resume-entry__details">
-      <li><strong>机器人柔性包装</strong>（2026 年 3 月至今，项目负责人）：负责从遥操作数据采集到真实机器人部署的完整流程，使双臂系统在约 5 分钟的长时序包装任务中达到 <strong>90% 成功率</strong>。<a href="#packaging-demo">完整流程</a> · <a href="#packaging-recovery">自主纠错</a></li>
+      <li><strong>机器人柔性包装</strong>（2026 年 3 月至今，项目负责人）：我带领团队完成从遥操作数据采集、策略训练到真机部署的全过程，双臂系统在多场景测试中的全流程成功率达到 <strong>90% 以上</strong>。<a href="#packaging-demo">完整流程</a> · <a href="#packaging-recovery">自主纠错</a></li>
       <li><strong>智能室内设计与视觉语言模型</strong>（2025 年 1 月—2026 年 3 月）：面向<a href="https://www.flykerai.com" target="_blank" rel="noopener">飞流 AI 室内设计产品</a>，推动多模态大模型在业务中的应用；构建准确率达 98% 的户型图解析模型，以及能够根据用户意图自动完成家具布局的智能体。</li>
       <li><strong>数字人直播</strong>（2024 年 1 月—12 月）：担任核心算法负责人，负责从数据工程、模型设计到部署的完整流程，推动数字人系统投入实际业务。</li>
     </ul>
