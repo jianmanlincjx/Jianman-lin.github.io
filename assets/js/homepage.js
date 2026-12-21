@@ -11,48 +11,36 @@ document.addEventListener("DOMContentLoaded", () => {
     if (languageSwitch) languageSwitch.hash = window.location.hash;
   });
 
-  const packagingDemo = document.getElementById("packaging-demo");
-  if (packagingDemo) {
-    const videos = packagingDemo.querySelectorAll("video");
-    const pauseOthers = (video) => {
-      videos.forEach((other) => {
+  const demos = new Map();
+  for (const id of ["packaging-demo", "packaging-recovery", "sorting-demo"]) {
+    const panel = document.getElementById(id);
+    const video = panel?.querySelector("video");
+    if (!video) continue;
+    demos.set("#" + id, video);
+    video.addEventListener("play", () => {
+      if (video.paused) return;
+      demos.forEach((other) => {
         if (other !== video && !other.paused) other.pause();
       });
-    };
-    videos.forEach((video) => {
-      video.addEventListener("play", () => {
-        if (!video.paused) pauseOthers(video);
+    });
+    const chapters = panel.querySelector(`[data-chapters-for="${id}"]`);
+    if (!chapters) continue;
+    chapters.querySelectorAll("button[data-time]").forEach((button) => {
+      button.addEventListener("click", () => {
+        video.currentTime = Number(button.dataset.time);
+        video.play().catch(() => video.focus());
       });
     });
-
-    const recovery = packagingDemo.querySelector("#packaging-recovery video");
-    const chapters = packagingDemo.querySelector(".packaging-demo__chapters");
-    const fullTask = packagingDemo.querySelector("video");
-    const playSelectedDemo = () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const video = window.location.hash === "#packaging-recovery" ? recovery : fullTask;
-      if (!video) return;
-      pauseOthers(video);
-      video.play().catch(() => {});
-    };
-    playSelectedDemo();
-    window.addEventListener("hashchange", () => {
-      if (["#packaging-demo", "#packaging-recovery"].includes(window.location.hash)) {
-        playSelectedDemo();
-      }
-    });
-
-    if (recovery && chapters) {
-      chapters.querySelectorAll("button[data-time]").forEach((button) => {
-        button.addEventListener("click", () => {
-          pauseOthers(recovery);
-          recovery.currentTime = Number(button.dataset.time);
-          recovery.play().catch(() => recovery.focus());
-        });
-      });
-      chapters.hidden = false;
-    }
+    chapters.hidden = false;
   }
+
+  const playDemo = (hash) => {
+    const video = demos.get(hash);
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    video.play().catch(() => {});
+  };
+  playDemo(demos.has(location.hash) ? location.hash : "#packaging-demo");
+  window.addEventListener("hashchange", () => playDemo(location.hash));
 
   const mapMyVisitorsRenderTimers = new WeakMap();
 

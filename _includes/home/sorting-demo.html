@@ -1,0 +1,27 @@
+{% assign sorting_zh = false %}
+{% if page.lang == 'zh' %}{% assign sorting_zh = true %}{% endif %}
+<section class="sorting-demo" id="sorting-demo" aria-labelledby="sorting-title">
+  <div class="publication-card__media-frame">
+    <video class="publication-card__video" src="{{ site.baseurl }}/files/videos/parcel_sorting.mp4" poster="{{ site.baseurl }}/files/videos/parcel_sorting_poster.jpg" controls muted playsinline preload="none" aria-labelledby="sorting-title" aria-describedby="sorting-note"></video>
+  </div>
+  <div class="sorting-demo__copy">
+    <div class="packaging-demo__title">
+      <strong id="sorting-title">{% if sorting_zh %}双臂快递分拣{% else %}Bimanual parcel sorting{% endif %}</strong>
+      <span class="publication-card__venue-note">{% if sorting_zh %}在线模仿学习{% else %}Online imitation learning{% endif %}</span>
+    </div>
+    <div id="sorting-note">
+      {% if sorting_zh %}
+      经过<strong>约 20 分钟</strong>的现场适应，双臂机器人学会了逐件分拣传送带上的纸箱和软包。我借鉴 <a href="https://arxiv.org/abs/2612.16126" lang="en">Live Imitation</a>，在机器人运行时混合使用人工纠错片段和原始示范训练策略。系统每 5 分钟导出一版策略，通过校验后不停机更新。
+      {% else %}
+      After <strong>~20 minutes</strong> of on-site adaptation, the robot learned to sort boxes and soft parcels on a conveyor. Inspired by <a href="https://arxiv.org/abs/2612.16126">Live Imitation</a>, I trained the policy on human corrections and prior demonstrations while the robot ran. The system exports a checkpoint every 5 minutes and loads it after validation without stopping the robot.
+      {% endif %}
+    </div>
+    <div class="packaging-demo__facts">
+      {% if sorting_zh %}另在五面扫码工位做真机对照，纠错续训将成功率从 78.7%（118/150）提升至 <strong>92.0%</strong>（184/200）。{% else %}In a separate test at a five-sided scanning station, success rose from 78.7% (118/150) to <strong>92.0%</strong> (184/200) after fine-tuning on corrections.{% endif %}
+    </div>
+    <div class="packaging-demo__chapters" data-chapters-for="sorting-demo" hidden role="group" aria-label="{% if sorting_zh %}跳转至分拣片段{% else %}Jump to a sorting example{% endif %}">
+      <button type="button" data-time="9"><time datetime="PT9S">00:09</time> {% if sorting_zh %}抓取软包{% else %}Soft parcel{% endif %}</button>
+      <button type="button" data-time="35"><time datetime="PT35S">00:35</time> {% if sorting_zh %}翻转纸箱{% else %}Box reorientation{% endif %}</button>
+    </div>
+  </div>
+</section>

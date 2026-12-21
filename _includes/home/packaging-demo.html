@@ -21,7 +21,7 @@
       <span class="publication-card__venue-note">{% if packaging_zh %}原速{% else %}Real time{% endif %}</span>
     </div>
     <div id="packaging-recovery-note">{% if packaging_zh %}人工干预后，左爪未能夹住胶带。双臂自主调整相对位姿，左爪重新夹住胶带自由端。{% else %}A human intervention leaves only the right gripper holding the tape. The arms realign and the left gripper grasps the free end without further assistance.{% endif %}</div>
-    <div class="packaging-demo__chapters" hidden role="group" aria-label="{% if packaging_zh %}跳转至纠错片段中的关键时刻{% else %}Jump to a moment in the recovery clip{% endif %}">
+    <div class="packaging-demo__chapters" data-chapters-for="packaging-recovery" hidden role="group" aria-label="{% if packaging_zh %}跳转至纠错片段中的关键时刻{% else %}Jump to a moment in the recovery clip{% endif %}">
       <button type="button" data-time="5"><time datetime="PT5S">00:05</time> {% if packaging_zh %}干预{% else %}Intervention{% endif %}</button>
       <button type="button" data-time="19"><time datetime="PT19S">00:19</time> {% if packaging_zh %}抓取失败{% else %}Miss{% endif %}</button>
       <button type="button" data-time="24"><time datetime="PT24S">00:24</time> {% if packaging_zh %}重新抓取{% else %}Regrasp{% endif %}</button>

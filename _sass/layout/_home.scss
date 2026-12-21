@@ -617,6 +617,33 @@ html[data-theme="dark"] {
   }
 }
 
+/* Robot demos */
+.sorting-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  align-items: center;
+  gap: 1rem 1.4rem;
+  scroll-margin-top: 92px;
+  margin: 1.5rem auto;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--global-border-color);
+  text-align: left;
+}
+
+.sorting-demo__copy {
+  color: var(--global-text-color);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.sorting-demo .packaging-demo__title {
+  margin-top: 0;
+}
+
+.sorting-demo .packaging-demo__facts {
+  color: var(--global-text-color-light);
+}
+
 /* Packaging demos */
 .packaging-demo {
   display: flex;

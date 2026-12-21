@@ -67,6 +67,8 @@ description: "林坚满，华南理工大学硕士研究生、新加坡国立大
   </li>
 </ul>
 
+{% include home/sorting-demo.html %}
+
 {% include home/packaging-demo.html %}
 
 ## 🎓 教育经历 {#education}

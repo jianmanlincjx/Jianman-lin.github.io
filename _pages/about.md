@@ -78,6 +78,8 @@ I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/)
   </li>
 </ul>
 
+{% include home/sorting-demo.html %}
+
 {% include home/packaging-demo.html %}
 
 ## 🎓 Education {#education}
