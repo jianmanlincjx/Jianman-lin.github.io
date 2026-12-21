@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     video.play().catch(() => {});
   };
-  playDemo(demos.has(location.hash) ? location.hash : "#packaging-demo");
+  playDemo(location.hash);
   window.addEventListener("hashchange", () => playDemo(location.hash));
 
   const mapMyVisitorsRenderTimers = new WeakMap();

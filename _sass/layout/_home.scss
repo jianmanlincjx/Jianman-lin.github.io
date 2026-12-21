@@ -696,3 +696,67 @@ html[data-theme="dark"] {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.demo-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0.85rem 0 1.25rem;
+}
+
+.page__content .demo-index a {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.55rem;
+  border: 1px solid var(--global-border-color);
+  border-radius: 0.75rem;
+  background: rgba(154, 140, 255, 0.08);
+  text-align: left;
+  text-decoration: none;
+  color: var(--global-text-color);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.demo-index strong {
+  display: block;
+  margin-bottom: 0.12rem;
+  font-size: 0.91rem;
+  color: var(--global-link-color);
+}
+
+.page__content .demo-index a:hover,
+.page__content .demo-index a:focus-visible {
+  background: rgba(154, 140, 255, 0.18);
+  border-color: var(--global-link-color);
+}
+
+.demo-index__preview {
+  position: relative;
+  flex: 0 0 4.25rem;
+  height: 3.2rem;
+}
+
+.demo-index__preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.45rem;
+}
+
+.demo-index__preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.45rem;
+  background: rgba(0, 0, 0, 0.25) center no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='white' d='M5 2l13 8-13 8z'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 56em) {
+  .demo-index {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}

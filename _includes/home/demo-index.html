@@ -1,0 +1,16 @@
+{% assign demos_zh = false %}
+{% if page.lang == 'zh' %}{% assign demos_zh = true %}{% endif %}
+<nav class="demo-index" aria-label="{% if demos_zh %}机器人真机演示{% else %}Real-world robot demos{% endif %}">
+  <a href="#sorting-demo">
+    <span class="demo-index__preview"><img src="{{ site.baseurl }}/files/videos/parcel_sorting_poster.jpg" alt=""></span>
+    <span>{% if demos_zh %}<strong>双臂快递分拣</strong>约 20 分钟学会分拣{% else %}<strong>Parcel sorting</strong>Learned in ~20 min{% endif %}</span>
+  </a>
+  <a href="#packaging-demo">
+    <span class="demo-index__preview"><img src="{{ site.baseurl }}/files/videos/robot_packaging_poster.jpg" alt=""></span>
+    <span>{% if demos_zh %}<strong>双臂柔性包装</strong>全流程成功率 90%{% else %}<strong>Bimanual packing</strong>90% end-to-end success{% endif %}</span>
+  </a>
+  <a href="#packaging-recovery">
+    <span class="demo-index__preview"><img src="{{ site.baseurl }}/files/videos/robot_packaging_recovery_poster.jpg" alt=""></span>
+    <span>{% if demos_zh %}<strong>抓空后自主纠错</strong>重新夹住并拉开胶带{% else %}<strong>Grasp recovery</strong>Regrasping the tape{% endif %}</span>
+  </a>
+</nav>

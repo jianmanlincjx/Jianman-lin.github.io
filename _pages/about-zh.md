@@ -20,7 +20,9 @@ redirect_from:
 
 <span id="handwave">👋🏻</span> 你好，我是**林坚满**（Jianman Lin），目前在[华南理工大学（SCUT）](https://www.scut.edu.cn/)攻读电子信息硕士，导师为[青春美教授](https://scholar.google.com/citations?user=soX8e10AAAAJ&hl=en)和[陈添水教授](https://scholar.google.com/citations?user=aNvkklMAAAAJ&hl=en)。同时，我在**新加坡国立大学（NUS）**的 [MAGIC Lab](https://magiclab-nus.github.io/) 担任**访问学生**，在 [Jiafei Duan 教授](https://jiafei1224.github.io/)的指导下开展研究。
 
-我的研究聚焦于**机器人基础模型**，希望让机器人具备更强的**泛化能力**，能够适应多样的任务与环境。
+我的研究聚焦于**机器人基础模型**，希望让机器人具备更强的**泛化能力**，能够适应多样的任务与环境。我在真机上研究双臂机器人如何从少量示范中学会新任务，并在操作失败后自主纠错。
+
+{% include home/demo-index.html %}
 
 此前，我主要从事**表征学习**与**生成式人工智能**研究，相关成果发表于 CVPR（2024 Highlight）、T-PAMI、IJCV 和 TIP。这些经历也为我目前的机器人研究打下了基础。
 
