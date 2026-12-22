@@ -467,3 +467,42 @@ html[data-theme="dark"] {
     }
   }
 }
+
+.author__urls li.author__cvs {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  margin-bottom: 5px;
+}
+
+.author__cvs a {
+  margin: 0;
+  padding: 2px 0;
+}
+
+.author__cvs span {
+  margin: 0 0.35em;
+}
+
+@media screen and (max-width: #{$sidebar-screen-min-width - 1px}) {
+  .author__urls li.author__cvs {
+    flex-basis: 100%;
+    order: -1;
+    gap: 0.3rem;
+    margin: 0;
+  }
+
+  .author__cvs .icon-pad-right {
+    display: none;
+  }
+
+  .author__urls .author__cvs a {
+    font-size: 0.85rem;
+    padding: 0.3rem 0;
+    color: var(--global-link-color);
+  }
+
+  .author__cvs span {
+    margin: 0;
+  }
+}

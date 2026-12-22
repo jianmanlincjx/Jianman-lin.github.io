@@ -37,7 +37,21 @@
       {% if author.email %}
         <li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope icon-pad-right" aria-hidden="true"></i>{{ author_ui.email | default: "Email" }}</a></li>
       {% endif %}
-      {% if author.cv %}
+      {% if author.cv and author.cv_zh %}
+        {% assign cv_keys = "cv,cv_zh" | split: "," %}
+        {% if page.lang == "zh" %}{% assign cv_keys = cv_keys | reverse %}{% endif %}
+        <li class="author__cvs">
+          <i class="fas fa-fw fa-file-lines icon-pad-right" aria-hidden="true"></i>
+          {% for key in cv_keys %}
+            {% unless forloop.first %}<span aria-hidden="true">·</span>{% endunless %}
+            {% if key == "cv_zh" %}
+              <a lang="zh-CN" hreflang="zh-CN" href="{{ author.cv_zh | relative_url }}">中文简历</a>
+            {% else %}
+              <a lang="en" hreflang="en" href="{{ author.cv | relative_url }}">English CV</a>
+            {% endif %}
+          {% endfor %}
+        </li>
+      {% elsif author.cv %}
         <li><a href="{{ author.cv | relative_url }}"><i class="fas fa-fw fa-file-lines icon-pad-right" aria-hidden="true"></i>{{ author_ui.cv | default: "CV/Resume" }}</a></li>
       {% endif %}
 
