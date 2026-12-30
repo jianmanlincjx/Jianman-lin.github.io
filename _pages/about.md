@@ -97,3 +97,5 @@ I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/)
     <p class="resume-entry__line"><em>B.Eng. in Industrial Engineering</em></p>
   </li>
 </ul>
+
+{% include home/visitor-map.html %}

@@ -1,0 +1,42 @@
+{% assign map_zh = false %}{% if page.lang == "zh" %}{% assign map_zh = true %}{% endif %}
+<h2 id="visitors">🌏 {% if map_zh %}全球访客{% else %}Global visitors{% endif %}</h2>
+<div class="atlas" data-atlas data-site-id="{{ site.visitor_map.feedpulse_id | escape }}" data-home="{{ site.url }}{{ site.baseurl }}/" aria-labelledby="visitors" role="region">
+  <div class="atlas-top">
+    <div class="atlas-numbers" hidden>
+      <span><strong data-total></strong> <span data-total-label></span></span>
+      <span><strong data-regions></strong> <span data-region-label></span></span>
+    </div>
+    <span class="atlas-status" role="status">{% if map_zh %}正在加载地图…{% else %}Loading map…{% endif %}</span>
+    <div class="atlas-mode" role="group" aria-label="{% if map_zh %}地图视图{% else %}Map view{% endif %}">
+      <button type="button" data-view="map" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>
+        {% if map_zh %}地图{% else %}Map{% endif %}
+      </button>
+      <button type="button" data-view="globe" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        {% if map_zh %}地球{% else %}Globe{% endif %}
+      </button>
+    </div>
+  </div>
+  <div class="atlas-stage">
+    <canvas role="img" aria-label="{% if map_zh %}按国家和地区汇总的访问分布{% else %}Visits grouped by country and region{% endif %}"></canvas>
+    <div class="atlas-tip" hidden></div>
+    <button type="button" class="atlas-rotate" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="atlas-stop" d="M9 5v14m6-14v14"/><path class="atlas-play" d="M6 4l13 8-13 8z"/></svg></button>
+  </div>
+  <div class="atlas-bottom">
+    <select aria-label="{% if map_zh %}选择国家或地区{% else %}Choose a country or region{% endif %}"><option value="">{% if map_zh %}选择国家或地区{% else %}Choose a country or region{% endif %}</option></select>
+    <span data-readout aria-live="polite"></span>
+    <div class="atlas-key" hidden><span>{% if map_zh %}少{% else %}Fewer{% endif %}</span><i></i><span>{% if map_zh %}多{% else %}More{% endif %}</span></div>
+  </div>
+  <div class="atlas-rank" hidden></div>
+  <div class="atlas-note">
+    <span data-note></span>
+    <span class="atlas-credit">
+      <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>
+      {% if site.visitor_map.feedpulse_id != blank %}
+      · <a href="https://feed-pulse.com/" target="_blank" rel="noopener noreferrer">Powered by FeedPulse</a>
+      {% endif %}
+    </span>
+  </div>
+  <noscript>{% if map_zh %}请启用 JavaScript 查看访客地图。{% else %}Enable JavaScript to view the visitor map.{% endif %}</noscript>
+</div>

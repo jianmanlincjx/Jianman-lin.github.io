@@ -155,6 +155,10 @@ social:
   links: # An array of links to social media profiles
 
 
+# Public widget ID. Leave blank to disable FeedPulse. See _visitor-map/README.md.
+visitor_map:
+  feedpulse_id: "39e45cd9-65d2-4752-b16e-7fcf85580ce8"
+
 # Analytics
 analytics:
   provider               :  "false" # false (default), "google", "google-universal", "google-analytics-4", "custom"

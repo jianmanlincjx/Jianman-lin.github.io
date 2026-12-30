@@ -100,3 +100,5 @@ redirect_from:
     <p class="resume-entry__line"><em>工业工程 · 工学学士</em></p>
   </li>
 </ul>
+
+{% include home/visitor-map.html %}
