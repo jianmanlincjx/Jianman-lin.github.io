@@ -5,6 +5,8 @@ export const pastTotal = pastViews.root + pastViews.en;
 
 // Rough proportions only. These percentages are never sent to FeedPulse.
 export const estimatedShares = { CN:90, SG:10 };
+const chinaViews=Math.round(pastTotal*estimatedShares.CN/100);
+export const estimatedViews={CN:chinaViews,SG:pastTotal-chinaViews};
 
 // Mirror the existing page-specific counter, without making another request.
 export function mirrorPageViews(target, footer) {

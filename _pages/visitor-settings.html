@@ -1,0 +1,51 @@
+---
+layout: none
+permalink: /visitor-settings/
+sitemap: false
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>访客统计设置 · 林坚满</title>
+  <style>
+    :root { color-scheme:light dark; --paper:#fafaff; --ink:#27243b; --muted:#625e78; --accent:#624bc5; --edge:#dfddee; --on-accent:#fff; }
+    @media (prefers-color-scheme:dark) {
+      :root { --paper:#11131e; --ink:#f4f3ff; --muted:#b9bdd9; --accent:#b4acff; --edge:#303349; --on-accent:#16122e; }
+    }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.8 "LXGW WenKai","PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+    main { max-width:33rem; margin:clamp(2rem,12vh,8rem) auto; padding:0 1.4rem; }
+    header { display:flex; align-items:center; gap:.68rem; font-weight:600; }
+    header img { width:2.4rem; height:2.4rem; border-radius:50%; object-fit:cover; }
+    h1 { font-size:1.7rem; line-height:1.35; margin:1.7rem 0 1.15rem; }
+    section { border-block:1px solid var(--edge); padding:1.35rem 0; }
+    p { margin:.65rem 0; color:var(--muted); }
+    [role=status] { margin:0; font-size:1.15rem; font-weight:600; color:var(--ink); }
+    [role=alert] { font-weight:600; color:var(--accent); }
+    button { font:inherit; font-weight:600; border:0; border-radius:.62rem; margin-top:.5rem; padding:.55rem 1.25rem; background:var(--accent); color:var(--on-accent); cursor:pointer; }
+    button:disabled { opacity:.55; cursor:default; }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    small { display:block; font-size:.92rem; color:var(--muted); margin:1.25rem 0; }
+    a { color:var(--accent); text-underline-offset:.24em; }
+  </style>
+  <script defer src="{{ site.baseurl }}/assets/visitor-map/settings.js" data-site-id="{{ site.visitor_map.feedpulse_id | escape }}"></script>
+</head>
+<body>
+  <main data-visitor-settings>
+    <header><img src="{{ site.baseurl }}/images/{{ site.author.avatar | escape }}" alt="">林坚满 · Jianman Lin</header>
+    <h1>访客统计设置</h1>
+    <section>
+      <p role="status" id="visitor-status">正在读取本浏览器的设置…</p>
+      <p id="visitor-detail"></p>
+      <p role="alert" id="visitor-error" hidden></p>
+      <button type="button" id="visitor-toggle" hidden></button>
+      <noscript>请启用 JavaScript 后再修改设置。</noscript>
+    </section>
+    <small>设置只保存在当前浏览器中。换设备、换浏览器或清除网站数据后，需要重新设置。此页不计入访问量，修改也不会影响历史统计。</small>
+    <a href="{{ site.baseurl }}/?v=3#visitors">← 返回访客地图</a>
+  </main>
+</body>
+</html>

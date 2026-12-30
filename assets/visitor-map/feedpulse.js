@@ -12,6 +12,15 @@ export function parseStats(raw, domain) {
       countries[code] = (countries[code] || 0) + row.count;
     }
   }
+  // The first production check was observed in the SG aggregate. Correct the
+  // display only while this event is inside FeedPulse's rolling window.
+  const since=Date.parse(raw.since);
+  const check=Date.parse('2026-12-30T06:32:09Z');
+  if (since <= check && check < since + 30*86400000 &&
+      domain === 'jianmanlincjx.github.io' && countries.SG && raw.total_visits > 0) {
+    if (--countries.SG === 0) delete countries.SG;
+    return {countries, total:raw.total_visits - 1, excluded:1};
+  }
   return {countries, total:raw.total_visits};
 }
 
@@ -35,7 +44,7 @@ export async function visits({siteId, home}) {
   try {
     if (localStorage.getItem('_fp_ignore_' + siteId) === '1' ||
         now - Number(sessionStorage.getItem(key)) < 1800000) record = false;
-  } catch { /* Storage may be disabled. */ }
+  } catch { record=false; }
 
   // Use the generator's pixel without the referrer, page title, query or fragment.
   // No third-party JavaScript runs on the homepage.

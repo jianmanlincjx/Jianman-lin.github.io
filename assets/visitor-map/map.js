@@ -1,6 +1,6 @@
 // Country-level totals only. No geolocation, map tile, or external script is needed for rendering.
-import {visits} from './feedpulse.js';
-import {pastTotal, estimatedShares, mirrorPageViews} from './history.js';
+import {visits} from './feedpulse.js?v=3';
+import {pastTotal, estimatedShares, estimatedViews, mirrorPageViews} from './history.js?v=3';
 
 (() => {
   'use strict';
@@ -25,10 +25,12 @@ import {pastTotal, estimatedShares, mirrorPageViews} from './history.js';
   let lon = 105 * Math.PI/180, lat = 18 * Math.PI/180, selected, hovered;
   let estimating=false, recent=null;
   const periods=[...root.querySelectorAll('[data-period]')];
+  const pins=[...root.querySelectorAll('[data-place]')];
+  const approxViews=iso=>t('约 '+estimatedViews[iso]+' 次','~'+estimatedViews[iso]+' views');
   const canvasLabel=canvas.getAttribute('aria-label');
   const estimateLabel=share=>t('约 '+share+'%','~'+share+'%');
   function description(place){
-    if(estimating)return place.name+(place.count?' · '+estimateLabel(place.count)+t('（估算）',' (estimate)'):'');
+    if(estimating)return place.name+(place.count?' · '+approxViews(place.iso)+t('（估算）',' (estimate)'):'');
     return place.name+(hasStats||place.count?' · '+fmt.format(place.count)+t(' 次访问',place.count===1?' visit':' visits'):'');
   }
   const circle = (g,x,y,r) => {g.beginPath();g.arc(x,y,r,0,tau);g.fill();};
@@ -49,6 +51,14 @@ import {pastTotal, estimatedShares, mirrorPageViews} from './history.js';
       brush.fill(path,'evenodd');
       return {...p,iso,name:names.of(iso)||iso,path,count:0,level:0,unit:spherical(p.x,p.y)};
     });
+    for(const pin of pins){
+      const place=data.find(p=>p.iso===pin.dataset.place);
+      const count=document.createElement('strong');
+      count.textContent=approxViews(place.iso);
+      pin.append(place.name,' ',count);
+      pin.setAttribute('aria-label',place.name+' · '+count.textContent+t('（历史估算）',' (historical estimate)'));
+      pin.onclick=()=>choose(place);
+    }
     index = brush.getImageData(0,0,2000,880).data;
     for(let y=3; y<440; y+=4.65){
       for(let x=2.5; x<1000; x+=4.65){
@@ -151,6 +161,17 @@ import {pastTotal, estimatedShares, mirrorPageViews} from './history.js';
       ctx.fillStyle=colors.accent;circle(ctx,x,y,r);
     }
     ctx.restore();
+    for(const pin of pins){
+      const hit=estimating&&visited.find(p=>p.iso===pin.dataset.place)?.hit;
+      pin.hidden=!hit;
+      if(!hit)continue;
+      const x=W/2+hit.x,y=H/2+hit.y;
+      const above=pin.dataset.place==='CN'?y>40:y>H-40;
+      pin.classList.toggle('is-above',above);
+      pin.style.left=x+'px';
+      pin.style.top=y+'px';
+      pin.style.setProperty('--offset', (limit(x,67,W-67)-x)+'px');
+    }
   }
   function pick(x,y){
     // Markers on the far side of the globe should never receive clicks.
@@ -173,7 +194,7 @@ import {pastTotal, estimatedShares, mirrorPageViews} from './history.js';
   }
   function message(){
     if(estimating&&selected){
-      readout.textContent=selected.count?t('历史占比估算','Estimated historical share'):t('无历史地区数据','No historical data');
+      readout.textContent=selected.count?t('估计占比 '+estimateLabel(selected.count),'Estimated share '+estimateLabel(selected.count)):t('无历史地区数据','No historical data');
       return;
     }
     if(selected&&selected.count&&visitTotal){
@@ -322,6 +343,7 @@ import {pastTotal, estimatedShares, mirrorPageViews} from './history.js';
       note.append(a);
     };
     add('https://feed-pulse.com/site/'+new URL(root.dataset.home).hostname,t('近 30 天统计','Last 30 days'));
+    if(recent?.excluded)note.append(t('（地图已扣除上线测试）',' (launch test excluded on map)'));
     note.append(' · ');
     add('https://feed-pulse.com/privacy',t('FeedPulse 根据 IP 估算地区，不保存原始 IP。','FeedPulse estimates regions from IP addresses and discards the raw IP.'));
   }
@@ -338,13 +360,15 @@ import {pastTotal, estimatedShares, mirrorPageViews} from './history.js';
     mirrorPageViews($('.atlas-page-views'),document.getElementById('vercount_value_page_pv'));
     $('.atlas-period').hidden=false;
     periods.forEach(button=>button.onclick=()=>showPeriod(button.dataset.period==='estimate'));
+    showPeriod(true);
     try{
       recent=await visits(root.dataset);
       if(!recent){
         status.textContent=t('地图预览','Map preview');
         note.textContent=t('此页面不记录访问。','Visits on this page are not recorded.');return;
       }
-      status.textContent=t('等待首次访问','Waiting for the first visit');
+      $('[data-recent-total]').textContent=' · '+fmt.format(recent.total);
+      status.textContent=t('近 30 天暂无访问记录','No visits recorded in the last 30 days');
     }catch{
       status.textContent=t('访客统计暂时不可用','Visitor stats unavailable');
     }

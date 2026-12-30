@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {isHomepage, parseStats, visits} from '../assets/visitor-map/feedpulse.js';
 
-import {pastViews, pastTotal, estimatedShares, mirrorPageViews} from '../assets/visitor-map/history.js';
+import {pastViews, pastTotal, estimatedShares, estimatedViews, mirrorPageViews} from '../assets/visitor-map/history.js';
 
 const domain='jianmanlincjx.github.io';
 const home='https://'+domain+'/Jianman-lin.github.io/';
@@ -69,6 +69,8 @@ test('No preview traffic, redacted pixel and deduplication across languages',asy
 test('Historical estimates describe the snapshot, never live counts',()=>{
   assert.equal(pastTotal,pastViews.root+pastViews.en);
   assert.equal(pastTotal,689);
+  assert.deepEqual(estimatedViews,{CN:620,SG:69});
+  assert.equal(estimatedViews.CN+estimatedViews.SG,pastTotal);
   assert.equal(Object.values(estimatedShares).reduce((a,b)=>a+b,0),100);
   assert.deepEqual(parseStats(raw,domain),{total:0,countries:{}});
   assert.deepEqual(parseStats({...raw,total_visits:1,countries:[{country_code:'SG',count:1}]},domain),
@@ -91,4 +93,28 @@ test('Footer totals appear only when ready, without a second counter call',t=>{
   assert.equal(label.textContent,'674');
   assert.equal(target.hidden,false);
   assert.equal(requests.mock.callCount(),0);
+});
+
+test('Remove the confirmed launch check once, only inside the rolling window',()=>{
+  const feed={domain,total_visits:3,countries:[{country_code:'SG',count:3}],since:'2026-11-30T06:50:00Z'};
+  assert.deepEqual(parseStats(feed,domain),{total:2,countries:{SG:2},excluded:1});
+  assert.equal(feed.countries[0].count,3);
+  assert.deepEqual(parseStats({...feed,since:'2026-12-30T06:32:10Z'},domain),{total:3,countries:{SG:3}});
+  assert.deepEqual(parseStats({...feed,countries:[{country_code:'CN',count:3}]},domain),{total:3,countries:{CN:3}});
+  assert.deepEqual(parseStats({...feed,total_visits:1,countries:[{country_code:'SG',count:1}]},domain),{total:0,countries:{},excluded:1});
+});
+
+test('Excluded browser reads public statistics without sending a tracking pixel',async t=>{
+  const requests=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    requests.push(String(url));return {ok:true,json:async()=>raw};
+  });
+  globalThis.window={location:new URL(home)};
+  globalThis.document={prerendering:false};
+  globalThis.localStorage={getItem:k=>k==='_fp_ignore_'+siteId?'1':null};
+  globalThis.sessionStorage={getItem:()=>null};
+  await visits({home,siteId});
+  window.location=new URL(home+'en/');
+  await visits({home,siteId});
+  assert.deepEqual(requests,Array(2).fill('https://feed-pulse.com/api/public/site/'+domain));
 });

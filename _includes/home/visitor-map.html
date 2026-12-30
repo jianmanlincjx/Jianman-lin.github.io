@@ -3,9 +3,10 @@
 <div class="atlas" data-atlas data-site-id="{{ site.visitor_map.feedpulse_id | escape }}" data-home="{{ site.url }}{{ site.baseurl }}/" aria-labelledby="visitors" role="region">
   <div class="atlas-period" hidden>
     <div role="group" aria-label="{% if map_zh %}统计范围{% else %}Statistics period{% endif %}">
-      <button type="button" data-period="recent" aria-pressed="true">{% if map_zh %}近 30 天实测{% else %}Last 30 days{% endif %}</button>
-      <button type="button" data-period="estimate" aria-pressed="false">{% if map_zh %}历史估算{% else %}Historical estimate{% endif %}</button>
+      <button type="button" data-period="estimate" aria-pressed="true">{% if map_zh %}历史估算{% else %}Historical estimate{% endif %}</button>
+      <button type="button" data-period="recent" aria-pressed="false">{% if map_zh %}近 30 天实测{% else %}Last 30 days{% endif %}<span data-recent-total></span></button>
     </div>
+    <a data-ignored hidden href="{{ site.baseurl }}/visitor-settings/">{% if map_zh %}本浏览器已排除{% else %}This browser is excluded{% endif %}</a>
     <span class="atlas-page-views" hidden>{% if map_zh %}本页累计浏览{% else %}All-time views of this page{% endif %} <strong></strong>{% if map_zh %} 次{% endif %}</span>
   </div>
   <div class="atlas-top">
@@ -26,10 +27,12 @@
     </div>
   </div>
   <div class="atlas-history" hidden>
-    {% if map_zh %}2026 年 12 月 30 日的中英文首页浏览量合计。此前未记录地区，图中占比为估算。{% else %}Both homepage URLs combined as of Dec 30, 2026. Regional shares are estimates because locations were not recorded.{% endif %}
+    {% if map_zh %}截至 2026 年 12 月 30 日的中英文首页浏览量合计。历史地区未记录，地图上的次数为估算。{% else %}Both homepage URLs combined as of Dec 30, 2026. Counts on the map are estimates. Historical locations were not recorded.{% endif %}
   </div>
   <div class="atlas-stage">
     <canvas role="img" aria-label="{% if map_zh %}按国家和地区汇总的访问分布{% else %}Visits grouped by country and region{% endif %}"></canvas>
+    <button type="button" class="atlas-pin" data-place="CN" hidden></button>
+    <button type="button" class="atlas-pin" data-place="SG" hidden></button>
     <div class="atlas-tip" hidden></div>
     <button type="button" class="atlas-rotate" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="atlas-stop" d="M9 5v14m6-14v14"/><path class="atlas-play" d="M6 4l13 8-13 8z"/></svg></button>
   </div>
