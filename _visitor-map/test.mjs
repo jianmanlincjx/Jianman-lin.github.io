@@ -2,6 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {isHomepage, parseStats, visits} from '../assets/visitor-map/feedpulse.js';
 
+import {pastViews, pastTotal, estimatedShares, mirrorPageViews} from '../assets/visitor-map/history.js';
+
 const domain='jianmanlincjx.github.io';
 const home='https://'+domain+'/Jianman-lin.github.io/';
 const siteId='test-only';
@@ -61,4 +63,32 @@ test('No preview traffic, redacted pixel and deduplication across languages',asy
   }
   assert.equal(requests.length,5);
   assert.ok(requests.slice(3).every(r=>r.url.pathname==='/api/public/site/'+domain));
+});
+
+
+test('Historical estimates describe the snapshot, never live counts',()=>{
+  assert.equal(pastTotal,pastViews.root+pastViews.en);
+  assert.equal(pastTotal,689);
+  assert.equal(Object.values(estimatedShares).reduce((a,b)=>a+b,0),100);
+  assert.deepEqual(parseStats(raw,domain),{total:0,countries:{}});
+  assert.deepEqual(parseStats({...raw,total_visits:1,countries:[{country_code:'SG',count:1}]},domain),
+    {total:1,countries:{SG:1}});
+});
+
+test('Footer totals appear only when ready, without a second counter call',t=>{
+  let update;
+  const footer={textContent:'–'}, label={};
+  const target={hidden:true,querySelector:()=>label};
+  globalThis.MutationObserver=class {
+    constructor(fn){update=fn}
+    observe(source){assert.equal(source,footer)}
+  };
+  t.after(()=>delete globalThis.MutationObserver);
+  const requests=t.mock.method(globalThis,'fetch',()=>{throw Error('Unexpected counter request')});
+  mirrorPageViews(target,footer);
+  assert.equal(target.hidden,true);
+  footer.textContent='674';update();
+  assert.equal(label.textContent,'674');
+  assert.equal(target.hidden,false);
+  assert.equal(requests.mock.callCount(),0);
 });

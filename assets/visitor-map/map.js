@@ -1,5 +1,6 @@
 // Country-level totals only. No geolocation, map tile, or external script is needed for rendering.
 import {visits} from './feedpulse.js';
+import {pastTotal, estimatedShares, mirrorPageViews} from './history.js';
 
 (() => {
   'use strict';
@@ -22,7 +23,14 @@ import {visits} from './feedpulse.js';
   let data = [], points = [], globePoints = [], visited = [], index, ready = false, hasStats = false;
   let globe = false, rotating = !reduce.matches, visible = false, frame, last, drag;
   let lon = 105 * Math.PI/180, lat = 18 * Math.PI/180, selected, hovered;
-  const description = place => place.name + (hasStats || place.count ? ' · ' + fmt.format(place.count) + t(' 次访问',place.count===1?' visit':' visits') : '');
+  let estimating=false, recent=null;
+  const periods=[...root.querySelectorAll('[data-period]')];
+  const canvasLabel=canvas.getAttribute('aria-label');
+  const estimateLabel=share=>t('约 '+share+'%','~'+share+'%');
+  function description(place){
+    if(estimating)return place.name+(place.count?' · '+estimateLabel(place.count)+t('（估算）',' (estimate)'):'');
+    return place.name+(hasStats||place.count?' · '+fmt.format(place.count)+t(' 次访问',place.count===1?' visit':' visits'):'');
+  }
   const circle = (g,x,y,r) => {g.beginPath();g.arc(x,y,r,0,tau);g.fill();};
   const spherical = (x,y) => {
     const az = (x-500)*rad, el = (88/360*1000-y)*rad;
@@ -164,6 +172,10 @@ import {visits} from './feedpulse.js';
     return at(px,py);
   }
   function message(){
+    if(estimating&&selected){
+      readout.textContent=selected.count?t('历史占比估算','Estimated historical share'):t('无历史地区数据','No historical data');
+      return;
+    }
     if(selected&&selected.count&&visitTotal){
       const percent=new Intl.NumberFormat(document.documentElement.lang,{style:'percent',maximumFractionDigits:1}).format(selected.count/visitTotal);
       readout.textContent=t('占总访问量的 '+percent,percent+' of visits');
@@ -256,40 +268,52 @@ import {visits} from './feedpulse.js';
     document.addEventListener('visibilitychange',sync);
     reduce.addEventListener('change',()=>{rotating=!reduce.matches;sync();});
   }
-  function showCounts({countries:counts,total}){
-    if(!counts||typeof counts!=='object'||Array.isArray(counts))throw Error('Invalid country totals');
+  function showPeriod(estimate){
+    estimating=estimate;
+    root.classList.toggle('is-estimate',estimate);
+    periods.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.period==='estimate')===estimate)));
+    $('.atlas-history').hidden=!estimate;
+    $('[data-history-note]').hidden=!estimate;
+    note.hidden=estimate;
+    $('[data-coverage]').hidden=estimate;
+    canvas.setAttribute('aria-label',estimate?t('历史浏览地区分布估算','Estimated historical distribution of views'):canvasLabel);
+    const counts=estimate?estimatedShares:recent?.countries;
+    const total=estimate?pastTotal:recent?.total;
     for(const p of data){
-      const count=counts[p.iso];
-      if(Number.isSafeInteger(count)&&count>0)p.count=count;
+      p.count=counts?.[p.iso]||0;
+      p.level=0;
     }
     visited=data.filter(p=>p.count).sort((a,b)=>b.count-a.count);
-    const mapped=visited.reduce((total,p)=>total+p.count,0);
-    hasStats=total===mapped;visitTotal=total;
-    if(!total){
-      status.textContent=t('等待首次访问','Waiting for the first visit');return;
+    visitTotal=estimate?0:total;
+    hasStats=!estimate&&total===visited.reduce((sum,p)=>sum+p.count,0);
+    for(const p of visited)p.level=estimate?Math.sqrt(p.count/100):Math.log1p(p.count)/Math.log1p(visited[0].count);
+    status.hidden=Boolean(total);
+    $('.atlas-numbers').hidden=!total;
+    if(total){
+      $('[data-total]').textContent=fmt.format(total);
+      $('[data-total-label]').textContent=estimate?t('次历史浏览','historical page views'):t('次访问',total===1?'visit':'visits');
+      $('[data-regions]').textContent=fmt.format(visited.length);
+      $('[data-region-label]').textContent=hasStats?
+        t('个国家和地区',visited.length===1?'country or region':'countries & regions'):
+        t('个地区已标注',visited.length===1?'region mapped':'regions mapped');
     }
-    for(const p of visited)p.level=Math.log1p(p.count)/Math.log1p(visited[0].count);
-    status.hidden=true;$('.atlas-numbers').hidden=false;
-    $('[data-total]').textContent=fmt.format(total);
-    $('[data-total-label]').textContent=t('次访问',total===1?'visit':'visits');
-    $('[data-regions]').textContent=fmt.format(visited.length);
-    $('[data-region-label]').textContent=t('个国家和地区',visited.length===1?'country or region':'countries & regions');
-    if(!hasStats){
-      $('[data-region-label]').textContent=t('个地区已标注',visited.length===1?'region mapped':'regions mapped');
-    }
-    $('.atlas-key').hidden=visited.length<2;
+    $('.atlas-key').hidden=estimate||visited.length<2;
     const top=$('.atlas-rank');
+    top.replaceChildren();
     for(const p of visited.slice(0,5)){
-      const item=document.createElement('button'),label=document.createElement('span'),total=document.createElement('strong');
-      item.type='button';label.textContent=p.name;total.textContent=fmt.format(p.count);
-      item.style.setProperty('--share',100*p.count/visited[0].count+'%');
-      item.title=description(p);item.append(label,total);item.onclick=()=>choose(p);top.append(item);
+      const item=document.createElement('button'),label=document.createElement('span'),value=document.createElement('strong');
+      item.type='button';label.textContent=p.name;
+      value.textContent=estimate?estimateLabel(p.count):fmt.format(p.count);
+      item.style.setProperty('--share',(estimate?p.count:100*p.count/visited[0].count)+'%');
+      item.title=description(p);item.append(label,value);item.onclick=()=>choose(p);top.append(item);
     }
     top.hidden=!visited.length;
-    select.querySelectorAll('option').forEach(o=>{
-      const p=visited.find(r=>r.iso===o.value);if(p)o.textContent=description(p);
-    });
-    message();draw();
+    const places=new Map(data.map(p=>[p.iso,p]));
+    for(const option of select.options){
+      const p=places.get(option.value);
+      if(p)option.textContent=p.count?description(p):p.name;
+    }
+    choose(null);
   }
   function credit(){
     const add=(href,text)=>{
@@ -311,18 +335,21 @@ import {visits} from './feedpulse.js';
       status.textContent=t('地图暂时无法加载','Map unavailable');stage.hidden=true;
       $('.atlas-mode').hidden=$('.atlas-bottom').hidden=true;return;
     }
+    mirrorPageViews($('.atlas-page-views'),document.getElementById('vercount_value_page_pv'));
+    $('.atlas-period').hidden=false;
+    periods.forEach(button=>button.onclick=()=>showPeriod(button.dataset.period==='estimate'));
     try{
-      const result=await visits(root.dataset);
-      if(!result){
+      recent=await visits(root.dataset);
+      if(!recent){
         status.textContent=t('地图预览','Map preview');
         note.textContent=t('此页面不记录访问。','Visits on this page are not recorded.');return;
       }
-      showCounts(result);
-      credit();
+      status.textContent=t('等待首次访问','Waiting for the first visit');
     }catch{
       status.textContent=t('访客统计暂时不可用','Visitor stats unavailable');
-      credit();
     }
+    if(!estimating)showPeriod(false);
+    credit();
   }
   load();
 })();

@@ -88,3 +88,17 @@ html[data-theme=dark] .atlas {
 .atlas-rank button:only-child {padding:0 .72rem;border-radius:16px;background:color-mix(in srgb,var(--highlight) 9%,var(--paper));color:var(--highlight)}
 .atlas-rank button:only-child::after {display:none}
 .atlas-rank button:only-child strong {margin-left:.2rem}
+.atlas-period,.atlas-period [role="group"] {display:flex;align-items:center;gap:1rem}
+.atlas-period {justify-content:space-between;flex-wrap:wrap;row-gap:.35rem;margin-bottom:.65rem}
+.atlas-period button {padding:0 .04rem;border-bottom:2px solid transparent;color:var(--muted);font-size:.84rem}
+.atlas-period button[aria-pressed="true"] {font-weight:600;color:var(--highlight);border-color:currentColor}
+.atlas-page-views,.atlas-history {font-size:.79rem;color:var(--muted)}
+.atlas-page-views strong {font-variant-numeric:tabular-nums;color:var(--ink)}
+.atlas-history {line-height:1.6;margin:.48rem 0 .6rem}
+.atlas.is-estimate .atlas-rank {grid-template-columns:repeat(2,minmax(0,1fr))}
+.atlas.is-estimate .atlas-rank strong {white-space:nowrap}
+@media(max-width:680px) {
+  .atlas-period {gap:.25rem .8rem}
+  .atlas-period [role="group"] {gap:.75rem}
+  .atlas-history {font-size:.77rem}
+}

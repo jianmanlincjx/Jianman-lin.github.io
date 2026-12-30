@@ -1,10 +1,17 @@
 {% assign map_zh = false %}{% if page.lang == "zh" %}{% assign map_zh = true %}{% endif %}
 <h2 id="visitors">🌏 {% if map_zh %}全球访客{% else %}Global visitors{% endif %}</h2>
 <div class="atlas" data-atlas data-site-id="{{ site.visitor_map.feedpulse_id | escape }}" data-home="{{ site.url }}{{ site.baseurl }}/" aria-labelledby="visitors" role="region">
+  <div class="atlas-period" hidden>
+    <div role="group" aria-label="{% if map_zh %}统计范围{% else %}Statistics period{% endif %}">
+      <button type="button" data-period="recent" aria-pressed="true">{% if map_zh %}近 30 天实测{% else %}Last 30 days{% endif %}</button>
+      <button type="button" data-period="estimate" aria-pressed="false">{% if map_zh %}历史估算{% else %}Historical estimate{% endif %}</button>
+    </div>
+    <span class="atlas-page-views" hidden>{% if map_zh %}本页累计浏览{% else %}All-time views of this page{% endif %} <strong></strong>{% if map_zh %} 次{% endif %}</span>
+  </div>
   <div class="atlas-top">
     <div class="atlas-numbers" hidden>
       <span><strong data-total></strong> <span data-total-label></span></span>
-      <span><strong data-regions></strong> <span data-region-label></span></span>
+      <span data-coverage><strong data-regions></strong> <span data-region-label></span></span>
     </div>
     <span class="atlas-status" role="status">{% if map_zh %}正在加载地图…{% else %}Loading map…{% endif %}</span>
     <div class="atlas-mode" role="group" aria-label="{% if map_zh %}地图视图{% else %}Map view{% endif %}">
@@ -17,6 +24,9 @@
         {% if map_zh %}地球{% else %}Globe{% endif %}
       </button>
     </div>
+  </div>
+  <div class="atlas-history" hidden>
+    {% if map_zh %}2026 年 12 月 30 日的中英文首页浏览量合计。此前未记录地区，图中占比为估算。{% else %}Both homepage URLs combined as of Dec 30, 2026. Regional shares are estimates because locations were not recorded.{% endif %}
   </div>
   <div class="atlas-stage">
     <canvas role="img" aria-label="{% if map_zh %}按国家和地区汇总的访问分布{% else %}Visits grouped by country and region{% endif %}"></canvas>
@@ -31,6 +41,7 @@
   <div class="atlas-rank" hidden></div>
   <div class="atlas-note">
     <span data-note></span>
+    <span data-history-note hidden>{% if map_zh %}浏览量来源{% else %}Page views from{% endif %} <a href="https://www.vercount.one/" target="_blank" rel="noopener noreferrer">Vercount</a> · {% if map_zh %}地区估算不计入实测{% else %}Estimates excluded from live statistics{% endif %}</span>
     <span class="atlas-credit">
       <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>
       {% if site.visitor_map.feedpulse_id != blank %}

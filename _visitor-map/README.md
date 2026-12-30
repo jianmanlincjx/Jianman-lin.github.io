@@ -6,6 +6,10 @@ The homepage shows visits over the last 30 days. Counts differ from the historic
 
 The pixel is restricted to the home path and its English version at the configured HTTPS origin. It carries only the hostname and path. It omits credentials, query strings, fragments and referrers. A timestamp in session storage suppresses repeats for 30 minutes per tab when storage is available. Do Not Track, Global Privacy Control and FeedPulse's ignore flag suppress the tracking pixel. The public summary still requires a request to FeedPulse. See its [privacy policy](https://feed-pulse.com/privacy) for IP handling. No FeedPulse script runs on the site.
 
+## Historical views
+
+The header mirrors the existing Vercount footer value for the current URL. The separate historical view uses two page counters observed on Dec 30, 2026, with 674 views on the root page and 15 on the English page. The snapshot overlaps the launch of FeedPulse. Do not add it to FeedPulse visits. No historical location data was available. The approximate 90% China and 10% Singapore split illustrates the owner's description and is kept separate from observed regional traffic. Changing the view never records a visit.
+
 ## Verification
 
 Run `node --test _visitor-map/test.mjs` with Node 22 or newer. The tests use mock requests. On a local development origin the production code draws the base map without sending visit data. After publishing, verify that a regular visit to the homepage appears on the dashboard and that visiting the English homepage in the same tab does not increment it again.
