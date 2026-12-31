@@ -143,20 +143,20 @@
     pointer-events: none;
   }
 
+  /* The mounted archer shares the title's whitespace on both homepages. */
+  .page__title { position: relative; }
+  .page__title::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -.95rem;
+    width: min(110px, 43%);
+    aspect-ratio: 216 / 136;
+    background: url("home-light-sagittarius.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
   @media (max-width: 1023px), (max-height: 689px) {
     .zodiac__sunrise { display: none; }
-    .page__title { position: relative; }
-    .page__title::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      bottom: -.95rem;
-      width: min(110px, 43%);
-      aspect-ratio: 520 / 320;
-      background: url("home-light-horse.svg") center / contain no-repeat,
-        radial-gradient(closest-side, #ffc96145, transparent);
-      pointer-events: none;
-    }
   }
   @media (max-width: 1023px) {
     .zodiac { opacity: .58; }

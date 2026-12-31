@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 136">
+  <defs>
+    <linearGradient id="coat" x1=".4" y1="0" x2=".55" y2="1">
+      <stop stop-color="#ffe687"/><stop offset=".29" stop-color="#ffae32"/>
+      <stop offset=".62" stop-color="#f0541e"/><stop offset="1" stop-color="#971634"/>
+    </linearGradient>
+    <linearGradient id="silk" x1="0" x2="1" y1=".6" y2=".3">
+      <stop stop-color="#ae1e29"/><stop offset=".53" stop-color="#ff5d1c"/>
+      <stop offset="1" stop-color="#ffc03b"/>
+    </linearGradient>
+    <linearGradient id="armor" x1="0" x2=".8" y1=".9" y2=".1">
+      <stop stop-color="#58132c"/><stop offset=".62" stop-color="#b52426"/>
+      <stop offset="1" stop-color="#f5721b"/>
+    </linearGradient>
+    <path id="star" d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z"/>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .scarf { transform-origin: 105px 37px; animation: breeze 2.4s ease-in-out infinite alternate }
+      .tail { transform-origin: 149px 81px; animation: breeze 2.8s ease-in-out -1s infinite alternate-reverse }
+      .glint { transform-origin: 12px 17px; animation: twinkle 3s ease-in-out infinite }
+    }
+    @keyframes breeze { from { transform: rotate(-5deg) } to { transform: rotate(6deg) } }
+    @keyframes twinkle { 0%, 100% { opacity: .68; transform: scale(.72) } 45% { opacity: 1; transform: scale(1.18) } }
+  </style>
+  <g fill="#ffb127">
+    <use class="glint" href="#star" x="12" y="17"/>
+    <use href="#star" transform="translate(186 40) scale(.73)"/>
+    <use href="#star" transform="translate(34 81) scale(.58)"/>
+    <circle cx="23" cy="34" r="1.9"/><circle cx="171" cy="49" r="1.7"/>
+  </g>
+  <!-- A drawn recurve bow. The string meets the arrow at the rider's jaw. -->
+  <g transform="rotate(17 54 32)" stroke-linejoin="round">
+    <path d="M71 1L96 30 71 63" stroke="#cc7225" stroke-width="1.7" fill="none"/>
+    <path d="M71 1C71 10 54 7 54 32S71 54 71 63" fill="none"
+          stroke="#e6691c" stroke-width="4.3" stroke-linecap="round"/>
+    <path d="M70 1C68 10 52 8 52 32S68 54 70 63" fill="none" stroke="#ffca47" stroke-width="1.9"/>
+    <path d="M22 29H98" stroke="#b8321b" stroke-width="2.6"/>
+    <path d="M19 29L35 23 31 29 35 35Z" fill="#df461d"/>
+    <path d="M19 29L35 23 31 29Z" fill="#ffbd32"/>
+  </g>
+  <g class="scarf" fill="url(#silk)">
+    <path d="M101 36C130 14 142 45 174 15Q166 36 141 36Q151 40 163 36C144 53 123 29 103 42Z"/>
+    <path d="M111 34C128 21 144 42 167 22C147 44 128 25 111 34" fill="#ffd568"/>
+  </g>
+  <!-- Far legs, lifted tail and the horse's silhouette. -->
+  <g stroke="#ffda77" stroke-width="1.5" stroke-linejoin="round">
+    <path fill="url(#armor)" d="M99 92L70 87Q64 86 60 89L38 99 32 106 43 105 47 100 67 94 92 102Z
+      M133 86L137 108 119 119 114 128 124 126 127 121 147 112 151 91Z"/>
+    <g class="tail">
+      <path fill="url(#silk)" d="M147 83C163 59 191 87 211 52Q209 80 176 79Q190 83 204 77
+        Q195 91 167 84Q179 95 190 93C172 102 162 85 147 83Z"/>
+      <path fill="#ffdf71" stroke="none" d="M156 79C177 65 194 85 211 52Q202 79 179 76Q164 74 156 79"/>
+    </g>
+    <path fill="url(#coat)" d="M54 76L65 64Q66 58 71 56L69 47 78 54 84 47 84 57
+      C96 60 99 74 113 74C127 76 138 67 150 74Q159 78 158 91
+      Q158 96 165 99L172 101 181 116 187 120 189 127 180 124 177 117 168 107
+      Q144 108 135 94Q117 104 99 98L76 93 82 107 79 115 73 108 73 102 63 90
+      Q62 84 70 84L82 83 79 73Q73 77 68 76L61 83 54 82Z"/>
+    <path fill="url(#silk)" d="M79 56C96 47 105 66 120 58Q116 66 106 67L119 70
+      C96 78 95 57 79 56Z"/>
+  </g>
+  <path fill="#ffeb94" d="M84 62Q88 76 105 80Q86 80 84 62M130 78Q148 68 155 86Q144 75 130 78
+    M67 64L56 77 60 76 71 64Z"/>
+  <path fill="#791832" d="M53 77L61 77 61 83 54 82Z M68 63Q75 61 71 66Q68 67 68 63
+    M74 108L82 107 79 116Z M180 117L187 120 190 127 181 124Z"/>
+  <path d="M61 74Q81 91 112 72M65 66L73 77" fill="none" stroke="#9b3022" stroke-width="1.8"/>
+  <!-- Saddle, rider, and a separate bent leg on the near side. -->
+  <g stroke="#ffd77a" stroke-width="1.6" stroke-linejoin="round">
+    <path fill="#aa202a" d="M99 70Q117 76 132 68L139 85 121 95 104 86Z"/>
+    <path fill="url(#armor)" d="M99 36L111 36 120 52 117 59 132 72 105 76 108 62 99 48
+      76 43 57 38Q48 39 50 32Q53 28 60 33L79 35Z"/>
+    <path fill="#671634" d="M110 66Q125 64 124 74L108 82 114 100 99 100 105 95 97 80Q97 76 110 66Z"/>
+    <path fill="url(#armor)" d="M110 37L133 44Q137 48 132 52L105 48 94 48 90 43 94 40 106 42 118 44Z"/>
+    <path fill="#781830" d="M99 34L95 34 94 29 90 28 94 23Q94 15 104 15Q115 16 112 28L108 32
+      110 38 98 39Z"/>
+  </g>
+  <path fill="#aa2620" d="M108 18Q116 9 124 14L135 13Q126 22 113 21Q126 24 129 29Q118 25 109 26Z"/>
+  <path fill="#ffac28" d="M92 22Q104 17 113 23L111 26Q102 21 92 24Z
+    M106 58L119 55 118 61 108 64Z M95 35L114 33 111 40 97 38Z"/>
+  <path d="M141 56L159 54M149 62L168 58" fill="none" stroke="#f9a82b" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
