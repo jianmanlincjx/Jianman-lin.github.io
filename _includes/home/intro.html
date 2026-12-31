@@ -1,0 +1,52 @@
+<button hidden type="button" class="dawn" id="home-intro" aria-label="{% if page.lang == 'zh' %}跳过开场动画{% else %}Skip introduction{% endif %}">
+  <img alt="" class="dawn__sky" data-art="{{ base_path }}/assets/css/home-intro-sky.svg">
+  <span class="dawn__sun" aria-hidden="true"></span>
+  <img alt="" class="dawn__mountains" data-art="{{ base_path }}/assets/css/home-intro-mountains.svg">
+  <img alt="" class="dawn__plain" data-art="{{ base_path }}/assets/css/home-intro-plain.svg">
+  <span class="dawn__runner" aria-hidden="true">
+    <img alt="" data-art="{{ base_path }}/assets/css/home-intro-horse.svg">
+  </span>
+  <span class="dawn__light" aria-hidden="true"></span>
+  <span class="dawn__signature" aria-hidden="true">林坚满</span>
+  <span class="dawn__skip">{% if page.lang == 'zh' %}跳过{% else %}Skip{% endif %} <span aria-hidden="true">⟶</span></span>
+</button>
+<script>
+(function () {
+  const intro = document.getElementById("home-intro");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const key = "jianman.dawn";
+  const replay = new URLSearchParams(location.search).get("intro") === "1";
+  if (location.hash || !motion.matches || matchMedia("(forced-colors: active)").matches) return intro.remove();
+  try {
+    if (!replay && sessionStorage.getItem(key)) return intro.remove();
+    sessionStorage.setItem(key, "1");
+  } catch (_) {
+    if (!replay) return intro.remove();
+  }
+  const events = ["keydown", "wheel", "touchmove", "pagehide", "scroll"];
+  function dismiss() {
+    intro.remove();
+    clearTimeout(timer);
+    events.forEach(event => window.removeEventListener(event, dismiss));
+    motion.removeEventListener("change", dismiss);
+  }
+  let timer = setTimeout(dismiss, 850);
+  intro.onclick = dismiss;
+  intro.onanimationend = event => {
+    if (event.target === intro && event.animationName === "dawn-reveal") dismiss();
+  };
+  events.forEach(event => window.addEventListener(event, dismiss, {passive: true}));
+  motion.addEventListener("change", dismiss);
+  intro.hidden = false;
+  const artwork = Array.from(intro.querySelectorAll("img"), image => {
+    image.src = image.dataset.art;
+    return image.decode();
+  });
+  Promise.all(artwork).then(() => {
+    if (!intro.isConnected) return;
+    clearTimeout(timer);
+    timer = setTimeout(dismiss, 5500);
+    intro.classList.add("is-ready");
+  }).catch(dismiss);
+})();
+</script>

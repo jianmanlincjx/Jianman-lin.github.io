@@ -1,0 +1,178 @@
+/* The opening scene shares the homepage's horse, seal and gold threads. */
+.dawn[hidden] { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .dawn {
+    --mist: radial-gradient(ellipse at 69% 53%, #fff0d9, #f5ded2 51%, #e9cdd0 100%);
+    --afterglow: #ffdfb9b3;
+    --halo: #f6b4a457;
+    position: fixed;
+    isolation: isolate;
+    z-index: 10000;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    appearance: none;
+    color: #fff6d5;
+    background: linear-gradient(#421b31, #ffac54 49%, #561836);
+    overflow: hidden;
+    cursor: pointer;
+  }
+  html[data-theme="dark"] .dawn {
+    --mist: radial-gradient(ellipse at 69% 53%, #503141, #301f30 51%, #1f1625 100%);
+    --afterglow: #fcb5857a;
+    --halo: #b2677a4d;
+  }
+  /* Let the ridges take on the page's undertones before the content appears. */
+  .dawn.is-ready { animation: dawn-reveal 2.25s cubic-bezier(.43,0,.39,1) 2.78s both; }
+  .dawn.is-ready::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--mist);
+    animation: dawn-mist 2.45s cubic-bezier(.36,0,.51,1) 1.9s both;
+  }
+  .dawn:not(.is-ready) > :not(.dawn__skip, .dawn__signature) { display: none; }
+  .dawn:focus-visible { outline: 3px solid #ffeaae; outline-offset: -6px; }
+  .dawn > * { position: absolute; display: block; pointer-events: none; transition: none; }
+  .dawn img { width: 100%; height: 100%; }
+  .dawn__sky, .dawn__mountains, .dawn__plain {
+    inset: 0;
+    transform-origin: 69% 53%;
+  }
+  .dawn__sky { animation: dawn-horizon 4.1s linear both; }
+  .dawn__mountains {
+    animation: dawn-horizon 4.1s linear both;
+    --depth: 1.095;
+  }
+  .dawn__sun {
+    top: 53%;
+    left: 69%;
+    width: min(42vw, 29vh);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(#fff8d7, #fffaaf 63%, #fff3a9 84%, #ffd071);
+    box-shadow: 0 0 4vmin #ffec77, 0 0 14vmin #ffbc47;
+    animation: dawn-sun 3.3s ease-out both;
+  }
+  .dawn__sun::before, .dawn__sun::after {
+    content: "";
+    position: absolute;
+    inset: -8%;
+    border-radius: 50%;
+    border: 1px solid #fff9c0d6;
+  }
+  .dawn__sun::after {
+    inset: -13%;
+    border: 2px dotted #fff9bbac;
+    animation: dawn-orbit 4s linear both;
+  }
+  .dawn__runner {
+    top: 53%;
+    left: 69%;
+    width: min(46vw, 69vh);
+    aspect-ratio: 520 / 320;
+    translate: -48% -83%;
+    transform-origin: 48% 83%;
+    animation: dawn-ride 2.88s linear both;
+  }
+  .dawn__runner img {
+    transform: rotate(-3deg);
+    transform-origin: 50% 90%;
+  }
+  .dawn__runner::before {
+    content: "";
+    position: absolute;
+    inset: 84% 23% 5% 16%;
+    transform: rotate(-19deg);
+    background: radial-gradient(closest-side, #ab282882, transparent);
+  }
+  .dawn__runner::after {
+    content: "";
+    position: absolute;
+    background: url("home-light-wake.svg") center / contain no-repeat;
+    inset: 2% 59% -2% -81%;
+    transform: rotate(-14deg);
+    transform-origin: right 90%;
+  }
+  .dawn__light {
+    /* Centre the whole ellipse on the sun so no edge clips the moving glow. */
+    left: 69%;
+    top: 53%;
+    width: 140%;
+    height: 108%;
+    translate: -50% -50%;
+    background: radial-gradient(ellipse closest-side, var(--afterglow), var(--halo) 42%, transparent);
+    animation: dawn-glow 2.25s ease-in-out 1.95s both;
+  }
+  .dawn__signature {
+    left: 5vw;
+    top: max(28px, 6vh);
+    font: 400 clamp(27px, 2.8vw, 46px)/1 "Zhi Mang Xing", "Kaiti SC", STKaiti, KaiTi, serif;
+    letter-spacing: .03em;
+  }
+  .dawn__signature::after {
+    content: "";
+    display: inline-block;
+    margin-left: .24em;
+    width: .48em;
+    height: .85em;
+    vertical-align: middle;
+    background: url("home-light-seal.svg") center / contain no-repeat;
+    transform: rotate(4deg);
+  }
+  .dawn__skip {
+    right: 5vw;
+    top: max(28px, 6vh);
+    font-size: 15px;
+    letter-spacing: .1em;
+    line-height: clamp(27px, 2.8vw, 46px);
+  }
+  .dawn__skip span { margin-left: .24em; }
+  .dawn.is-ready :is(.dawn__skip, .dawn__signature) { animation: dawn-reveal .85s ease-out 2.35s both; }
+  @media (max-aspect-ratio: 6/5) {
+    .dawn__runner {
+      width: min(65vw, 66vh);
+      translate: -40% -84%;
+      transform-origin: 40% 84%;
+    }
+    .dawn__runner img { transform: rotate(-10deg); }
+    .dawn__runner::before { transform: rotate(-40deg); }
+  }
+}
+@media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .dawn { display: none; }
+}
+
+@keyframes dawn-orbit { to { transform: rotate(42deg); } }
+@keyframes dawn-horizon { to { transform: scale(var(--depth, 1.04)); } }
+@keyframes dawn-sun {
+  from { transform: translate(-50%, -72%) scale(.94); }
+  to { transform: translate(-50%, -86%) scale(1.04); }
+}
+/* Project the hoof line onto the curved ridge ending at 69% × 53%. */
+@keyframes dawn-ride {
+    0% { transform: translate(-43.5vw, 30.56vh) scale(1); }
+   12% { transform: translate(-37.73vw, 27vh) scale(.91); }
+   24% { transform: translate(-31.95vw, 22.22vh) scale(.78); }
+   36% { transform: translate(-26.75vw, 17.13vh) scale(.63); }
+   48% { transform: translate(-21.29vw, 11.71vh) scale(.48); }
+   60% { transform: translate(-15.82vw, 7.07vh) scale(.34); }
+   72% { transform: translate(-10.23vw, 3.55vh) scale(.21); }
+   82% { transform: translate(-5.43vw, 1.48vh) scale(.13); opacity: 1; }
+   90% { transform: translate(-2.27vw, .52vh) scale(.077); }
+   96% { transform: translate(-.81vw, .17vh) scale(.05); }
+  100% { transform: translate(0, 0) scale(.025); opacity: 0; }
+}
+@keyframes dawn-glow {
+  from { transform: scale(.18); opacity: 0; }
+  48% { transform: scale(.93); opacity: .75; }
+  to { transform: scale(1.8); opacity: 0; }
+}
+@keyframes dawn-mist { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dawn-reveal {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}

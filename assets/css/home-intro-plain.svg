@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="land" x2=".06" y2="1">
+      <stop stop-color="#ffb44b"/><stop offset=".17" stop-color="#eb6041"/>
+      <stop offset=".42" stop-color="#9a283c"/><stop offset="1" stop-color="#381331"/>
+    </linearGradient>
+    <linearGradient id="silk" x1=".98" x2=".11" y1=".25" y2=".77">
+      <stop stop-color="#ffffda"/><stop offset=".17" stop-color="#fff49f"/>
+      <stop offset=".41" stop-color="#ff9a2d"/><stop offset=".8" stop-color="#fd552a"/>
+      <stop offset="1" stop-color="#ad2140"/>
+    </linearGradient>
+    <linearGradient id="foil">
+      <stop stop-color="#f79538"/><stop offset=".33" stop-color="#fff8a8"/>
+      <stop offset=".73" stop-color="#ff9e34"/><stop offset="1" stop-color="#fff9b9"/>
+    </linearGradient>
+    <linearGradient id="umber" x2=".2" y2="1">
+      <stop stop-color="#7b2340"/><stop offset="1" stop-color="#220f29"/>
+    </linearGradient>
+    <radialGradient id="horizon">
+      <stop stop-color="#fffac7"/><stop offset=".4" stop-color="#ffce61" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#ffa248" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dust" width="234" height="131" patternUnits="userSpaceOnUse">
+      <path stroke="#ffdc81" stroke-linecap="round" stroke-width="2" d="M43 7h.1M173 42h.1M5 29h.1M155 22h.1M125 76h.1M211 96h.1M84 117h.1"/>
+      <path fill="#ffb849" d="M72 35l9 -3 -7 5ZM185 86l14 -4 -6 4ZM24 118l6 -3 -3 4Z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#land)" d="M0 396C249 426 298 603 645 537S933 486 1104 477C1365 501 1384 397 1600 390V900H0Z"/>
+  <path fill="#ffb641" opacity=".45" d="M0 407Q204 469 287 525T742 519Q469 599 289 542T0 407M1600 409Q1465 410 1302 502Q1455 437 1600 437Z"/>
+  <path fill="#631936" d="M0 513C197 521 337 723 702 644L274 898H0Z"/>
+  <path fill="#c03339" d="M0 592C222 583 295 721 650 658Q360 745 0 661Z"/>
+  <path fill="#861430" d="M1600 461Q1492 451 1337 530T1028 608Q1242 667 1369 599T1600 514Z"/>
+  <path fill="url(#umber)" d="M1600 495C1499 481 1413 594 1281 612C1134 630 1017 591 866 676C758 736 564 742 441 900H1600Z"/>
+  <path fill="#a72633" d="M1600 571C1391 547 1426 740 1040 714C708 692 781 861 305 900H1600Z"/>
+  <path fill="url(#umber)" d="M1600 676C1331 778 1194 619 812 814Q673 885 435 900H1600Z"/>
+  <path fill="#c5392f" d="M1600 739C1275 788 1283 692 869 870Q1128 776 1252 810T1600 803Z"/>
+  <g fill="none" stroke="url(#foil)">
+    <path opacity=".69" d="M0 397C249 426 298 603 645 537S933 486 1104 477 M0 518C197 526 337 741 702 644 M0 523C197 537 337 754 702 644 M1600 397Q1437 415 1336 470Q1208 516 1087 488"/>
+    <path d="M1600 495C1499 481 1413 594 1281 612C1134 630 1017 591 866 676C758 736 564 742 441 900 M0 609C222 583 236 737 616 662" stroke-width="2"/>
+    <path d="M1600 539C1411 516 1448 658 1192 628Q953 608 810 726 M1600 562C1322 531 1516 732 920 655 M1600 570C1391 547 1426 740 1040 714C708 692 781 861 305 900"/>
+    <path stroke-width="4" d="M1600 676C1331 778 1194 619 812 814Q673 885 435 900"/>
+    <path d="M1600 685C1331 793 1185 634 810 826Q676 895 514 900 M1600 705C1331 818 1202 630 759 870 M1600 745C1275 797 1283 692 869 870 M1600 805C1297 894 1312 686 891 900" stroke-width="1.3"/>
+  </g>
+  <path fill="url(#silk)" d="M0 838C174 784 259 795 408 752C686 671 767 515 1104 477C771 532 684 766 511 903H0Z"/>
+  <path fill="url(#foil)" opacity=".76" d="M0 838C174 784 259 795 408 752C686 671 767 515 1104 477C767 513 660 718 390 788C260 822 179 794 0 868Z"/>
+  <path fill="url(#foil)" opacity=".45" d="M214 900C616 800 687 549 1104 477C728 547 633 800 393 900Z"/>
+  <g stroke="url(#foil)" fill="none">
+    <path stroke-width="3" d="M0 838C174 784 259 795 408 752C686 671 767 515 1104 477 M511 900C684 766 771 532 1104 477"/>
+    <path d="M0 806C179 763 308 783 447 727S796 522 1104 477 M0 866C281 795 390 881 760 601 M0 883C298 803 347 901 701 646 M181 900C571 788 702 539 1104 477 M383 900C673 734 760 534 1104 477 M463 900C735 680 778 514 1104 477 M598 900C780 681 924 521 1104 477"/>
+  </g>
+  <path fill="url(#dust)" d="M0 674Q435 789 834 512L940 900H0Z M1111 900Q1427 617 1600 552V900Z"/>
+  <ellipse fill="url(#horizon)" cx="1104" cy="477" rx="438" ry="145"/>
+</svg>

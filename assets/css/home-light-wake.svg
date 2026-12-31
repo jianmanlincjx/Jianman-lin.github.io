@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 635 320">
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="#fa5b12" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#ff9630" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#ffdc55"/>
+    </linearGradient>
+    <path id="star" d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z"/>
+    <g id="embers" fill="#ffab22">
+      <use href="#star" x="520" y="284"/>
+      <use href="#star" transform="translate(500 259) scale(.7)"/>
+      <use href="#star" transform="translate(463 301) scale(.9)"/>
+      <path d="M474 263l29 8 -10 2ZM440 282l29 6 -7 2ZM525 276l11 5 -3 2Z"/>
+      <circle cx="452" cy="253" r="3"/>
+      <circle cx="498" cy="296" r="4"/>
+    </g>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      use.dust { animation: sparks .52s ease-out infinite }
+      use.dust.echo { animation-delay: -.28s }
+      .stream { animation: wave .52s ease-in-out infinite alternate; transform-origin: 479px 151px }
+    }
+    @keyframes wave { from { transform: rotate(4deg) } to { transform: rotate(-6deg) } }
+    @keyframes sparks {
+      0% { transform: translate(50px, 4px); opacity: 0 }
+      14% { opacity: 1 }
+      60% { transform: translate(-262px, -54px); opacity: .9 }
+      100% { transform: translate(-520px, 20px); opacity: 0 }
+    }
+  </style>
+  <g class="stream" fill="url(#light)">
+    <path d="M8 123C153 63 330 207 487 124C327 228 178 67 8 123"/>
+    <path d="M87 177C211 100 359 260 501 160C393 269 206 111 87 177"/>
+    <path d="M185 94Q360 176 452 117Q347 186 185 94"/>
+  </g>
+  <path fill="url(#light)" d="M112 302Q318 277 610 297Q393 288 112 302M26 287Q314 291 463 260Q371 292 26 287"/>
+  <use class="dust" href="#embers"/>
+  <use class="dust echo" href="#embers"/>
+</svg>

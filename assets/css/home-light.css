@@ -100,19 +100,52 @@
   .zodiac__embers::after { right: -1%; scale: -1 1; }
 
   /* The illustrated horizon occupies the free space under the desktop profile. */
-  .zodiac__sunrise {
-    position: absolute;
+  .zodiac__sunrise, .zodiac-run {
     bottom: 0;
     left: 0;
     width: min(max(266px, 50vw - 310px), (100vh - 591px) * 1.7, 580px);
     aspect-ratio: 520 / 320;
-    background: url("home-light-hills.svg") center / contain no-repeat;
   }
-  .zodiac__sunrise::after {
-    content: "";
+  .zodiac__sunrise {
+    position: absolute;
+    background: url("home-light-hills.svg?v=2") center / contain no-repeat;
+  }
+  .zodiac-run {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    padding: 0;
+    border: 0;
+    appearance: none;
+    background: transparent;
+    clip-path: polygon(1% 32%, 66% 4%, 80% 29%, 97% 52%, 65% 72%, 26% 90%, 6% 85%);
+  }
+  .zodiac-run:focus-visible {
+    clip-path: inset(4% 3% round 20px);
+    outline: 2px solid var(--global-link-color);
+    outline-offset: -18px;
+  }
+  .zodiac__horse, .zodiac__horse::before {
     position: absolute;
     inset: 0;
-    background: url("home-light-horse.svg") center / contain no-repeat;
+  }
+  .zodiac__horse { transform-origin: left bottom; }
+  .zodiac__horse::before {
+    content: "";
+    background: url("home-light-horse.svg?v=2") center / contain no-repeat;
+  }
+  .is-running .zodiac__horse::before {
+    background-image: url("home-light-horse.svg?v=2#gallop");
+    animation: none;
+  }
+  .is-running .zodiac__horse::after {
+    content: "";
+    position: absolute;
+    inset: 0 64% 0 -86%;
+    background: url("home-light-wake.svg") center / 100% 100% no-repeat;
+  }
+  @media (min-width: 1024px) and (min-height: 690px) and (prefers-reduced-motion: no-preference) {
+    .zodiac-run { display: block; }
   }
 
   .author__name::after {
@@ -143,20 +176,46 @@
     pointer-events: none;
   }
 
-  /* The mounted archer shares the title's whitespace on both homepages. */
-  .page__title { position: relative; }
-  .page__title::after {
-    content: "";
+  /* Only the archer takes input. Effects follow the header when it scrolls. */
+  .page__inner-wrap > header { position: relative; }
+  .zodiac-archer {
     position: absolute;
     right: 0;
     bottom: -.95rem;
     width: min(110px, 43%);
     aspect-ratio: 216 / 136;
-    background: url("home-light-sagittarius.svg") center / contain no-repeat;
+    padding: 0;
+    border: 0;
+    background: none;
+    appearance: none;
+    touch-action: manipulation;
+  }
+  .zodiac-archer:disabled { cursor: default; }
+  .zodiac-archer:focus-visible {
+    outline: 2px solid var(--global-link-color);
+    outline-offset: 1px;
+    border-radius: .6rem;
+  }
+  .zodiac-archer svg { display: block; width: 100%; pointer-events: none; }
+  .zodiac-flight {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 6rem;
+    transform: translateY(-50%);
     pointer-events: none;
+    --fade: linear-gradient(transparent, black 14% 75%, transparent 88%);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
   }
   @media (max-width: 1023px), (max-height: 689px) {
     .zodiac__sunrise { display: none; }
+    .zodiac__sunrise.is-running {
+      display: block;
+      width: clamp(142px, 27vw, 205px);
+      background: none;
+    }
   }
   @media (max-width: 1023px) {
     .zodiac { opacity: .58; }
@@ -198,14 +257,39 @@
     .zodiac__silk--right { animation: silk 21s ease-in-out -12s infinite reverse; }
     .zodiac__embers::before { animation: kindle 9s ease-in-out -4s infinite; }
     .zodiac__embers::after { animation: kindle 12s ease-in-out -1s infinite; }
-    .zodiac__sunrise::after, .page__title::after {
-      animation: soar 6s ease-in-out -1s infinite alternate;
+    .zodiac-archer svg { animation: soar 6s ease-in-out -1s infinite alternate; }
+    .zodiac-archer .scarf {
+      transform-origin: 105px 37px;
+      animation: breeze 2.4s ease-in-out infinite alternate;
+    }
+    .zodiac-archer .tail {
+      transform-origin: 149px 81px;
+      animation: breeze 2.8s ease-in-out -1s infinite alternate-reverse;
+    }
+    .zodiac-archer .glint {
+      transform-origin: 12px 17px;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    .zodiac-archer.is-firing .bowstring {
+      transform-origin: 71px 30px;
+      animation: release-string .85s ease-out;
+    }
+    .zodiac-archer.is-firing :is(.nocked-arrow, .glint) {
+      animation: reload-arrow 1s ease-out;
+    }
+    .zodiac__horse::before { animation: gallop 3.2s ease-in-out infinite; }
+    .zodiac__sunrise.is-running::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(closest-side at 47% 52%, #ffcf4699, #ff892c77 60%, transparent);
+      animation: sunrise-flare 1.1s ease-out both;
     }
     div.author__avatar::before { animation: orbit 14s linear infinite; }
   }
 }
-@media (forced-colors: active) {
-  .zodiac, .page__title::after, .author__name::after, div.author__avatar::before { display: none; }
+@media print, (forced-colors: active) {
+  .zodiac, .zodiac-run, .zodiac-archer, .zodiac-flight, .author__name::after, div.author__avatar::before { display: none; }
 }
 @keyframes silk {
   0%, 100% { transform: translate(-6%, -5%) skewY(-5deg) scaleX(1.05); }
@@ -222,6 +306,30 @@
 @keyframes soar {
   from { transform: translate(-1%, 2%) rotate(1.5deg); }
   to { transform: translate(1%, -3%) rotate(-2deg); }
+}
+@keyframes breeze { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes twinkle {
+  0%, 100% { opacity: .68; transform: scale(.72); }
+  45% { opacity: 1; transform: scale(1.18); }
+}
+@keyframes release-string {
+  8% { transform: scaleX(-.14); }
+  15% { transform: scaleX(.1); }
+  24%, 65% { transform: scaleX(.03); }
+}
+@keyframes reload-arrow {
+  0%, 70% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes gallop {
+  0%, 100% { transform: translate(-1%, -1%) rotate(-1deg); }
+  30% { transform: translate(.5%, -4%) rotate(-3deg); }
+  78% { transform: translate(0, 1.5%) rotate(1.5deg); }
+}
+@keyframes sunrise-flare {
+  from { opacity: 0; transform: scale(.45); }
+  30% { opacity: 1; }
+  to { opacity: 0; transform: scale(1.25); }
 }
 @keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes gold-burst {

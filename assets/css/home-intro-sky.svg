@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="dawn" x2="0" y2="1">
+      <stop stop-color="#321830"/>
+      <stop offset=".135" stop-color="#71304a"/>
+      <stop offset=".285" stop-color="#d85648"/>
+      <stop offset=".43" stop-color="#ffad59"/>
+      <stop offset=".54" stop-color="#ffe098"/>
+      <stop offset="1" stop-color="#fd8440"/>
+    </linearGradient>
+    <radialGradient id="apricot">
+      <stop stop-color="#fffac1"/>
+      <stop offset=".23" stop-color="#ffe287"/>
+      <stop offset=".48" stop-color="#ffaf5b" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ff755c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="streak">
+      <stop stop-color="#ffcf8b" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#fff6ad"/>
+      <stop offset="1" stop-color="#ffd378" stop-opacity="0"/>
+    </linearGradient>
+    <path id="star" d="M0 -8Q.6 -.6 6 0Q.6 .6 0 8Q-.6 .6 -6 0Q-.6 -.6 0 -8" fill="#fff5c9"/>
+    <pattern id="sparkle" width="439" height="239" patternUnits="userSpaceOnUse">
+      <path stroke="#ffedb5" stroke-width="1.5" stroke-linecap="round" d="M15 19h.1M332 56h.1M47 144h.1M284 31h.1M87 81h.1M345 212h.1M343 85h.1M98 144h.1M230 199h.1M180 97h.1M148 43h.1M418 128h.1"/>
+      <path stroke="#fff8b8" stroke-linecap="round" d="M23 101h.1M317 67h.1M103 229h.1M264 140h.1M117 87h.1M369 167h.1M201 156h.1M149 153h.1M251 21h.1M130 68h.1M47 212h.1M358 107h.1M291 67h.1M38 9h.1M13 192h.1M366 215h.1M110 15h.1M1 155h.1M124 101h.1M201 17h.1M282 225h.1M149 140h.1"/>
+      <circle cx="235" cy="103" r="1.6" fill="#fff7c1"/>
+    </pattern>
+    <g id="wisp">
+      <path fill="url(#streak)" d="M0 40C140 43 178 36 215 36Q245 17 298 20Q342 -5 423 7Q480 15 546 13Q485 18 451 17Q483 19 497 28L688 32Q508 32 396 37L642 42Z"/>
+      <path fill="none" stroke="url(#streak)" stroke-width="2.5" stroke-linecap="round" d="M-58 48H375 M370 56H573M549 49H641M56 33H155"/>
+    </g>
+  </defs>
+  <path fill="url(#dawn)" d="M0 0H1600V900H0Z"/>
+  <ellipse fill="url(#apricot)" cx="1104" cy="418" rx="860" ry="535"/>
+  <path fill="url(#sparkle)" opacity=".74" d="M0 0H1600V394H0Z"/>
+  <g fill="none" stroke="url(#streak)">
+    <path d="M104 335Q642 -52 1155 49T1744 142 M143 314Q597 -52 1110 44T1680 124" opacity=".33"/>
+    <path d="M-96 232Q579 -134 1052 42 T1700 175" opacity=".36" stroke-dasharray="1 11" stroke-width="3"/>
+    <path d="M-23 216Q491 -89 974 27T1745 175" stroke-width="1.7" opacity=".65"/>
+  </g>
+  <g fill="#ffe79c" opacity=".54">
+    <path d="M-140 328Q414 -96 1126 60Q476 -74 -140 328M247 202Q708 -49 1404 100Q710 -34 247 202" opacity=".24"/>
+    <path d="M505 184Q576 142 751 87Q602 139 505 184"/>
+    <path d="M1161 99Q1293 128 1507 137Q1299 134 1161 99"/>
+  </g>
+  <use href="#star" transform="translate(503 185) scale(1.5)"/>
+  <use href="#star" x="850" y="39"/>
+  <use href="#star" x="1159" y="99"/>
+  <use href="#star" x="1397" y="220"/>
+  <use href="#star" x="322" y="121"/>
+  <use href="#star" transform="translate(579 73) scale(.62)"/>
+  <use href="#star" transform="translate(823 235) scale(.85)"/>
+  <use href="#star" transform="translate(61 234) scale(.62)"/>
+  <g opacity=".42">
+    <use href="#wisp" transform="translate(-212 255) scale(1.14 .78)"/>
+    <use href="#wisp" transform="translate(380 323) scale(.91 .57)"/>
+    <use href="#wisp" transform="translate(1142 267) scale(.89 .7)"/>
+    <use href="#wisp" transform="translate(781 382) scale(.65 .32)"/>
+  </g>
+</svg>

@@ -1,11 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320">
+<svg id="gallop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320">
   <defs>
-    <linearGradient id="coat" x1=".28" y1="0" x2=".58" y2="1">
+    <linearGradient id="coat" gradientUnits="userSpaceOnUse" x1="157" y1="25" x2="211" y2="276">
       <stop stop-color="#ffe57e"/><stop offset=".32" stop-color="#ffac27"/>
       <stop offset=".56" stop-color="#f66121"/><stop offset=".8" stop-color="#d62b24"/><stop offset="1" stop-color="#881531"/>
     </linearGradient>
+    <linearGradient id="chest" x1=".42" x2=".65" y2="1">
+      <stop stop-color="#ffca46"/><stop offset=".5" stop-color="#fa6720"/><stop offset="1" stop-color="#b41631"/>
+    </linearGradient>
     <linearGradient id="shade" x2=".55" y2="1">
       <stop stop-color="#f8651d"/><stop offset=".7" stop-color="#9f1726"/><stop offset="1" stop-color="#571433"/>
+    </linearGradient>
+    <linearGradient id="shank" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="179" y2="274">
+      <stop stop-color="#be241e"/><stop offset=".4" stop-color="#931934"/><stop offset=".57" stop-color="#931934"/>
+      <stop offset="1" stop-color="#54112d"/>
     </linearGradient>
     <linearGradient id="gold" x2=".35" y2="1">
       <stop stop-color="#fffbe2"/><stop offset=".48" stop-color="#ffed92"/><stop offset="1" stop-color="#ffac2a"/>
@@ -14,82 +21,339 @@
       <stop stop-color="#ffe359"/><stop offset=".38" stop-color="#ff8822"/>
       <stop offset=".68" stop-color="#eb3f1e"/><stop offset="1" stop-color="#b72127"/>
     </linearGradient>
+    <linearGradient id="silk" x2="1" y2="0">
+      <stop stop-color="#ffc233" stop-opacity="0"/><stop offset=".4" stop-color="#ff9320"/>
+      <stop offset=".78" stop-color="#ffe476"/><stop offset="1" stop-color="#fff7c0"/>
+    </linearGradient>
+    <radialGradient id="shine">
+      <stop stop-color="#fffec1" stop-opacity=".88"/><stop offset="1" stop-color="#ffcb45" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Gallop joints are drawn pointing down, with pivots at the local origin. -->
+    <g id="thigh">
+      <path d="M-27 -8C-35 21 -29 39 -12 53Q3 64 15 51Q25 32 23 14Q20 -14 -9 -20Q-22 -20 -27 -8" stroke="none"/>
+      <path fill="none" d="M-29 9Q-30 43 -9 55Q4 62 15 51Q23 38 23 24"/>
+      <path stroke="none" fill="#a71926" d="M-23 1Q-20 20 -2 29Q-21 24 -25 13Q-20 40 0 49Q-12 31 7 15Q-11 24 -23 1"/>
+      <path stroke="none" fill="url(#gold)" d="M-22 -7Q-5 -16 10 3Q17 13 14 29Q24 13 16 2Q-1 -21 -22 -7"/>
+    </g>
+    <g id="gaskin">
+      <path d="M-17 -9Q-17 11 -11 32L-10 55Q-4 66 9 57L16 10Q18 -9 9 -14"/>
+      <path stroke="none" fill="#98172c" d="M-12 5L-7 51Q-2 28 7 9Q0 16 -5 29Z"/>
+    </g>
+    <g id="arm">
+      <path d="M-20 -8Q-27 9 -14 39L-11 69Q-5 83 10 73L16 33Q24 0 13 -8Q-4 -24 -20 -8" stroke="none"/>
+      <path fill="none" d="M-20 -8Q-27 9 -14 39L-11 69Q-5 83 10 73L16 33Q24 0 13 -8"/>
+      <path stroke="none" fill="#a71a29" d="M-16 0Q-20 15 -9 38L-5 65Q-1 42 4 32Q-8 40 -16 0"/>
+      <path stroke="none" fill="url(#gold)" d="M8 -4Q15 21 6 45Q26 6 8 -4"/>
+    </g>
+    <g id="cannon">
+      <path d="M-10 -4Q-10 13 -6 25L-7 52Q-11 58 -6 65L-4 77 12 78 7 61Q10 57 6 50L7 21Q16 -8 3 -9Z"/>
+      <path stroke="none" fill="url(#gold)" d="M3 12L1 49Q6 37 3 12"/>
+      <path fill="#581331" d="M-6 67L7 65 16 80 -5 80Z"/>
+      <path stroke="none" fill="#ffb850" d="M-3 69L6 68 11 76 5 70Z"/>
+    </g>
   </defs>
   <style>
+    .running {display:none}
     @media (prefers-reduced-motion: no-preference) {
-      .tail {transform-origin: 154px 148px; animation: toss 2.7s ease-in-out infinite alternate}
-      .mane {transform-origin: 328px 54px; animation: toss 2.1s ease-in-out -.75s infinite alternate}
-      .fore {transform-origin: 313px 153px; animation: reach 3.2s ease-in-out -1s infinite alternate}
-      .hind {transform-origin: 171px 160px; animation: toss 3.1s ease-in-out -1.6s infinite alternate}
+      .near-front, .far-front, .near-back, .far-back, .knee, .hock, .tail, .mane, .locks {
+        animation: stride 3.2s cubic-bezier(.42,0,.5,1) -2.24s infinite;
+      }
+      .near-front {transform-origin: 302px 161px; --open: -8deg; --fold: 9deg}
+      .knee {transform-origin: 378px 151px; --open: -12deg; --fold: 16deg; animation-delay: -2.08s}
+      .far-front {transform-origin: 312px 156px; --open: -4deg; --fold: 9deg; animation-delay: -2.62s}
+      .near-back {transform-origin: 128px 206px; --open: 12deg; --fold: -14deg; animation-delay: -2.36s}
+      .far-back {transform-origin: 174px 179px; --open: 9deg; --fold: -13deg; animation-delay: -2.02s}
+      .hock {transform-origin: 177px 222px; --open: 11deg; --fold: -12deg; animation-delay: -1.92s}
+      .tail {transform-origin: 152px 147px; --open: 6deg; --fold: -6deg; animation-delay: -1.94s}
+      .mane {transform-origin: 340px 52px; --open: 3deg; --fold: -3deg; animation-delay: -1.99s}
+      .locks {transform-origin: 310px 60px; --open: 3deg; --fold: -2deg; animation-delay: -1.66s}
+      .tail .locks {transform-origin: 142px 139px; --open: 6deg; --fold: -5deg}
+      .glint {animation: kindle 3.2s ease-in-out infinite}
+      .thread {stroke-dasharray: 36 260; animation: run 3.2s linear infinite}
+      .tail .thread {animation-delay: -1.6s}
+      .spark {animation: drift 3.2s ease-out infinite}
+      .spark.alt {animation-delay: -1.7s}
+
+      /* The four landing phases are 0%, 16%, 45%, and 61%. */
+      svg:target .rest, svg:target .far-back, svg:target .near-back,
+      svg:target .far-front, svg:target .near-front {display:none}
+      svg:target .running {display:inline}
+      svg:target .riderless {transform-origin:244px 160px; animation: galloping .52s linear infinite}
+      svg:target .mane, svg:target .tail, svg:target .locks,
+      svg:target .spark, svg:target .thread {animation-duration:.52s}
+      svg:target .tail {--open:10deg; --fold:0deg; animation-delay:-.09s}
+      svg:target .mane {--open:5deg; --fold:-2deg; animation-delay:-.14s}
+      svg:target .locks {animation-delay:-.03s}
+      svg:target .tail .locks {--open:4deg; --fold:-5deg; animation-delay:0s}
+      svg:target .thigh, svg:target .gaskin, svg:target .ankle,
+      svg:target .arm, svg:target .wrist {
+        transform-origin:0 0;
+        animation: var(--joint) .52s linear var(--phase) infinite;
+      }
+      .thigh {--joint: hip}
+      .gaskin {--joint: stifle}
+      .ankle {--joint: heel}
+      .arm {--joint: shoulder}
+      .wrist {--joint: carpus}
     }
-    @keyframes toss {from {transform:rotate(-4deg)} to {transform:rotate(5deg)}}
-    @keyframes reach {from {transform:rotate(4deg)} to {transform:rotate(-5deg)}}
+    @keyframes galloping {
+      0%,100% {transform:translateY(0px) rotate(-3deg) scale(.98)}
+      19% {transform:translateY(4px) rotate(-1deg) scale(.98)}
+      38% {transform:translateY(-1px) rotate(2deg) scale(.98)}
+      58% {transform:translateY(4px) rotate(3deg) scale(.98)}
+      76% {transform:translateY(1px) rotate(-1deg) scale(.98)}
+      90% {transform:translateY(-7px) rotate(-3deg) scale(.98)}
+    }
+    @keyframes hip {
+      0%,100% {transform:rotate(-56deg)}
+      10% {transform:rotate(-49deg)}
+      20% {transform:rotate(-24deg)}
+      30% {transform:rotate(20deg)}
+      40% {transform:rotate(42deg)}
+      50% {transform:rotate(48deg)}
+      60% {transform:rotate(23deg)}
+      70% {transform:rotate(-18deg)}
+      80% {transform:rotate(-70deg)}
+      90% {transform:rotate(-82deg)}
+    }
+    @keyframes stifle {
+      0%,100% {transform:rotate(80deg)}
+      10% {transform:rotate(92deg)}
+      20% {transform:rotate(84deg)}
+      30% {transform:rotate(44deg)}
+      40% {transform:rotate(30deg)}
+      50% {transform:rotate(35deg)}
+      60% {transform:rotate(72deg)}
+      70% {transform:rotate(111deg)}
+      80% {transform:rotate(135deg)}
+      90% {transform:rotate(107deg)}
+    }
+    @keyframes heel {
+      0%,100% {transform:rotate(-52deg)}
+      10% {transform:rotate(-29deg)}
+      20% {transform:rotate(-22deg)}
+      30% {transform:rotate(-11deg)}
+      40% {transform:rotate(-10deg)}
+      50% {transform:rotate(-14deg)}
+      60% {transform:rotate(-35deg)}
+      70% {transform:rotate(-63deg)}
+      80% {transform:rotate(-66deg)}
+      90% {transform:rotate(-65deg)}
+    }
+    @keyframes shoulder {
+      0%,100% {transform:rotate(-37deg) scaleY(1)}
+      10% {transform:rotate(-21deg) scaleY(.966)}
+      20% {transform:rotate(10deg)}
+      30% {transform:rotate(23deg)}
+      40% {transform:rotate(13deg)}
+      50% {transform:rotate(-26deg)}
+      60% {transform:rotate(-65deg)}
+      70% {transform:rotate(-86deg)}
+      80% {transform:rotate(-85deg)}
+      90% {transform:rotate(-66deg)}
+    }
+    @keyframes carpus {
+      0%,100% {transform:rotate(27deg)}
+      10% {transform:rotate(39deg)}
+      20% {transform:rotate(25deg)}
+      30% {transform:rotate(33deg)}
+      40% {transform:rotate(72deg)}
+      50% {transform:rotate(108deg)}
+      60% {transform:rotate(115deg)}
+      70% {transform:rotate(73deg)}
+      80% {transform:rotate(19deg)}
+      90% {transform:rotate(18deg)}
+    }
+    @keyframes stride {
+      0%,100% {transform: rotate(var(--open))}
+      48% {transform: rotate(var(--fold))}
+    }
+    @keyframes kindle {0%,100% {opacity:.12} 36% {opacity:1} 72% {opacity:.27}}
+    @keyframes run {
+      0% {stroke-dashoffset: 40; opacity:0}
+      15%,54% {opacity:.95}
+      77%,100% {stroke-dashoffset:-240; opacity:0}
+    }
+    @keyframes drift {
+      0% {opacity:0; transform:translate(18px,9px)}
+      25% {opacity:1}
+      84%,100% {opacity:0; transform:translate(-27px,-12px)}
+    }
   </style>
-  <!-- The distant legs counterbalance the extended near hind leg. -->
-  <g class="hind" stroke="#ffdf88" stroke-width="2.5" stroke-linejoin="round">
-    <path fill="url(#shade)" d="M147 161Q140 186 160 201L161 219Q176 225 164 243L150 263
-      140 268 137 283 154 278 159 265 189 229 Q195 221 190 212L208 163Z"/>
-    <path fill="#521537" d="M141 268L156 269 154 279 136 284Z"/>
+
+  <g class="riderless">
+  <g class="running" stroke="#ffe99d" stroke-linejoin="round" stroke-width="2.4" fill="url(#shade)">
+    <g transform="translate(171 162)" style="--phase:0s">
+      <g class="thigh">
+        <g transform="translate(0 44)">
+          <g class="gaskin">
+            <g transform="translate(0 54)">
+              <g class="ankle"><use href="#cannon" transform="scale(1 .775)"/></g>
+            </g>
+            <use href="#gaskin"/>
+          </g>
+        </g>
+        <use href="#thigh"/>
+      </g>
+    </g>
+    <g transform="translate(307 152)" style="--phase:-.286s">
+      <g class="arm">
+        <g transform="translate(0 68)">
+          <g class="wrist"><use href="#cannon"/></g>
+        </g>
+        <use href="#arm"/>
+      </g>
+    </g>
   </g>
-  <g class="fore" stroke="#ffe69c" stroke-width="2.5" stroke-linejoin="round">
-    <path fill="url(#shade)" d="M289 166Q320 190 362 165L405 152 444 165 452 173 471 171 478 164 462 155 451 155
-      409 135Q399 131 384 137L310 135Z"/>
-    <path fill="#701534" d="M456 154L468 153 483 166 462 169Z"/>
+  <!-- The far legs cut behind the barrel. Each joint overlaps its pivot. -->
+  <g stroke-linejoin="round" stroke-width="2.5" stroke="#ffe7a0">
+    <g class="far-back">
+      <g class="hock">
+        <path fill="url(#shank)" d="M163 222Q172 230 161 245L150 260 140 266 136 283 153 279 158 269
+          Q161 260 183 236Q194 226 187 216"/>
+        <path fill="#521537" d="M141 267L155 270 153 279 136 283Z"/>
+        <path fill="#ffab36" stroke="none" d="M150 264Q169 244 173 232Q173 245 150 264"/>
+      </g>
+      <path fill="url(#shank)" stroke="none" d="M147 161Q141 185 159 201Q157 219 166 225
+        Q173 232 187 227Q193 222 190 212L208 163Z"/>
+      <path fill="none" d="M147 161Q141 185 159 201Q157 219 166 225M189 226Q193 222 190 212L208 163"/>
+    </g>
+    <g class="far-front">
+      <path fill="url(#shade)" d="M289 166Q320 191 362 165Q389 157 401 153Q415 153 442 166
+        L451 174 462 171 464 153 452 155 Q429 143 411 135Q401 131 384 137L310 135Z"/>
+      <path fill="#591333" d="M452 155L464 153 481 165 462 171Z"/>
+      <path stroke="none" fill="#ffbb48" d="M364 146Q395 132 409 138L447 157Q410 142 402 143Z"/>
+    </g>
   </g>
-  <!-- Ribbons of tail hair, anchored at the dock. -->
+
+  <!-- The outer locks trail the main sweep by a fraction of a beat. -->
   <g class="tail">
+    <g class="locks">
+      <path fill="url(#flame)" d="M155 159C104 136 118 203 39 178C90 184 92 136 133 146
+        C85 128 57 194 9 141C63 176 101 100 155 159"/>
+      <path fill="url(#silk)" d="M22 177C77 215 103 161 133 160C97 166 83 222 22 177
+        M9 141C49 181 82 132 122 139C86 138 52 189 9 141"/>
+      <path fill="url(#gold)" d="M49 180Q91 182 109 155Q88 187 49 180"/>
+    </g>
     <path fill="url(#flame)" stroke="#ffeb9b" stroke-width="2" d="M168 139
-      C122 73 71 159 12 99 C28 148 97 133 107 131 Q77 155 18 144
-      C61 176 97 136 126 148 C80 145 98 178 40 178 Q80 199 115 166 Q144 158 152 168Z"/>
+      C120 71 69 163 12 99 C28 148 98 132 107 131Q77 155 18 144
+      C61 176 97 136 126 148Q138 151 152 168Z"/>
     <path fill="url(#gold)" d="M16 107C63 144 123 78 160 144C114 94 64 161 16 107
-      M27 148Q80 159 119 134Q85 167 27 148 M53 180Q98 179 104 158 Q93 181 53 180"/>
-    <path d="M8 117C59 182 117 93 154 144M54 108C89 119 112 86 142 113"
-      fill="none" stroke="#ffa51f" stroke-width="2.6" stroke-linecap="round"/>
+      M27 148Q80 159 119 134Q85 167 27 148"/>
+    <path fill="url(#silk)" d="M5 87C61 146 103 68 151 123C110 79 60 149 5 87
+      M5 117C42 171 106 103 148 137C100 112 41 175 5 117"/>
+    <path class="thread" d="M155 138C107 88 65 158 14 103" fill="none" stroke="#fffbd5" stroke-width="3" stroke-linecap="round"/>
+    <path class="spark" fill="#ff9c23" d="M43 94Q46 86 56 89Q50 89 43 94M72 97l8 -3 -5 5Z"/>
+    <path class="spark alt" fill="#fff2a0" d="M62 166l12 -5 -5 5ZM34 155l5 1 -4 2Z"/>
+  </g>
+
+  <!-- Extended near hind leg, turning under the edge of the thigh. -->
+  <g class="near-back">
+    <path fill="url(#coat)" stroke="#fff2b6" stroke-width="3" stroke-linejoin="round"
+      d="M140 195L113 198Q106 199 102 206Q88 230 76 242L66 251 60 266 81 260 88 245Q107 224 119 217L143 214"/>
+    <path fill="#a21c28" d="M70 254L108 206 139 202 138 210 116 213Q103 222 81 251Z"/>
+    <path fill="#ffab39" d="M78 244Q100 213 107 204L125 199Q108 205 104 216Z"/>
+    <path fill="#561330" d="M67 251L84 249 80 259 62 264Z"/>
+    <path fill="#ffcf6b" d="M64 263L82 255 80 258Z"/>
+    <path fill="url(#silk)" d="M6 272Q20 266 62 258Q22 272 6 272M30 281Q43 271 58 267Q46 275 30 281"/>
+    <path class="spark" fill="#fff2a6" d="M38 268l9 -2 -6 5ZM48 278l7 -4 -3 5Z"/>
   </g>
   <!-- Withers, barrel, arched neck and face -->
-  <path fill="url(#coat)" stroke="#fff2b6" stroke-width="3" stroke-linejoin="round" d="M135 151
-    C147 116 174 114 211 126 Q235 132 262 110 C286 90 298 42 342 49
-    Q339 34 343 25 Q354 37 357 49 L369 30 Q373 48 367 55
-    Q382 61 383 75 L404 98 Q411 105 403 117 L391 122 Q383 115 379 114L360 103
-    Q347 108 343 99 Q339 113 341 126 C351 174 313 191 285 186 Q247 205 197 185
-    Q187 203 147 213L118 217 88 245 82 259 61 266 66 252 76 243
-    102 206Q107 198 122 197Q137 195 135 178Z"/>
-  <!-- Hindquarters, flank and the sheen along the back -->
-  <path fill="url(#gold)" d="M136 155 Q147 114 199 128 Q237 141 266 110
-    Q243 148 201 138 C177 133 155 134 136 155 M136 182 C155 128 198 144 203 169 Q173 142 136 182
-    M207 148Q252 158 279 126Q254 165 207 148"/>
-  <path fill="url(#shade)" d="M72 253L109 206 Q153 203 179 171 Q176 186 150 198
-    Q171 194 183 183 Q170 204 117 213L83 249Z
-    M193 169C217 191 260 187 285 168 Q274 184 251 190 Q223 197 193 169
+  <path class="rest" fill="url(#coat)" stroke="#fff2b6" stroke-width="3" stroke-linejoin="round" d="M125 197
+    Q137 195 135 178L135 151C147 116 174 114 211 126Q235 132 262 110C286 90 298 42 342 49
+    Q339 34 343 25Q354 37 357 49L369 30Q373 48 367 55Q382 61 383 75
+    L404 98Q411 105 403 117L391 122Q383 115 379 114L360 103Q347 108 343 99Q339 113 341 126
+    C351 174 313 191 285 186Q247 205 197 185Q187 203 147 213L125 216"/>
+  <path class="running" fill="url(#coat)" stroke="#fff2b6" stroke-width="3" stroke-linejoin="round" d="M135 151C147 116 174 114 211 126Q235 132 262 110C286 90 298 42 342 49
+    Q339 34 343 25Q354 37 357 49L369 30Q373 48 367 55Q382 61 383 75
+    L404 98Q411 105 403 117L391 122Q383 115 379 114L360 103Q347 108 343 99Q339 113 341 126
+    C351 174 313 191 285 186Q247 205 197 185Q172 207 149 196Q126 183 135 151Z"/>
+  <path fill="url(#gold)" d="M136 155Q147 114 199 128Q237 141 266 110Q243 148 201 138C177 133 155 134 136 155
+    M136 182C155 128 198 144 203 169Q173 142 136 182M207 148Q252 158 279 126Q254 165 207 148"/>
+  <path class="rest" fill="#a21c28" d="M116 205Q153 203 179 171Q176 186 150 198Q171 194 183 183Q170 204 116 213Z"/>
+  <path fill="url(#shade)" d="M193 169C217 191 260 187 285 168Q274 184 251 190Q223 197 193 169
     M154 169Q167 151 184 164Q170 161 154 169"/>
-  <path fill="#6d1430" d="M67 251L83 249 81 259 60 266Z"/>
-  <!-- Lifted foreleg and tapered knee -->
-  <path fill="url(#coat)" stroke="#ffefa9" stroke-width="2.7" stroke-linejoin="round" d="M283 155
-    Q299 163 321 151 L370 138 Q389 136 392 151L381 169 358 199 357 212
-    334 221 339 206 349 197 367 162 318 179Q279 194 283 155Z"/>
-  <path fill="url(#shade)" d="M293 166Q311 172 359 158L376 155 353 192 368 160
-    Q300 199 293 166 M354 201L340 207 333 222 355 214Z"/>
-  <!-- Chest and neck -->
-  <path fill="#e3471c" d="M329 74 Q304 120 272 128 Q305 121 319 102 Q314 135 280 143 Q325 143 337 99Z"/>
-  <path fill="url(#gold)" d="M335 99 Q329 132 305 143 Q331 134 337 123 Q340 134 335 146
-    L366 138 Q342 141 341 127Z M275 162 Q265 143 288 137 Q268 154 288 170Z"/>
-  <!-- Long forelock, ear, cheekbone and muzzle -->
-  <path fill="url(#shade)" d="M344 32 L352 51 346 50Z M363 53L368 37 367 51Z
-    M336 66 C332 88 338 103 355 100 L383 111 395 119 399 113 382 97 360 91 Q344 94 336 66"/>
-  <path fill="url(#gold)" d="M356 57 Q373 57 379 72 L403 101 Q391 99 375 81 Q358 77 356 57
-    M349 87 Q355 92 369 88 Q362 99 349 87"/>
-  <path fill="#521430" d="M359 70 L375 71 Q366 81 359 70M391 99L402 100Q410 107 401 116 L392 120 385 113 399 113 388 110Z"/>
-  <circle cx="369" cy="72" r="1.7" fill="#fff6bd"/>
+  <path fill="url(#gold)" d="M139 194Q156 191 164 173Q156 196 139 194
+    M204 164Q234 181 263 163Q240 185 204 164"/>
+  <g class="glint" fill="url(#shine)">
+    <ellipse cx="186" cy="139" rx="36" ry="14"/>
+    <ellipse cx="243" cy="146" rx="34" ry="15"/>
+    <ellipse cx="317" cy="120" rx="20" ry="30"/>
+  </g>
+
+  <!-- Model the neck into the shoulder behind the lifted knee. -->
+  <path fill="#e3471c" d="M329 74Q304 120 272 128Q305 121 319 102Q314 135 280 143Q325 143 337 99Z"/>
+  <path fill="url(#gold)" d="M335 99Q329 132 305 143Q331 134 337 123Q340 134 335 146
+    L349 140Q342 141 341 127ZM291 174C258 155 291 141 307 127Q254 149 291 174"/>
+  <g class="near-front">
+    <g class="knee">
+      <path fill="url(#chest)" stroke="#ffefa9" stroke-width="2.7" stroke-linejoin="round"
+        d="M370 146Q381 136 391 150Q391 157 381 169L361 195Q357 200 357 211L334 221
+        339 206 349 197Q363 172 366 158Z"/>
+      <path fill="url(#shade)" d="M350 201Q369 168 370 155L382 153Q366 183 350 201"/>
+      <path fill="#64142f" d="M356 201L340 207 336 219 356 211Z"/>
+      <path fill="#ffc04e" d="M337 217L354 207 355 210Z"/>
+    </g>
+    <path fill="url(#chest)" stroke="#ffefa9" stroke-width="2.7" stroke-linejoin="round" d="M361 164
+      L318 179Q279 194 283 155Q299 163 321 151L370 138Q389 136 392 151"/>
+    <path fill="#fb8b24" d="M359 163L389 150Q382 160 371 162L366 165Z"/>
+    <path fill="url(#shade)" d="M289 164Q311 172 355 157L382 151Q303 198 289 164"/>
+    <path fill="url(#gold)" d="M301 161C323 161 361 137 380 142Q342 148 323 159Z"/>
+  </g>
+
+
+  <g class="running" stroke="#ffe99d" stroke-linejoin="round" stroke-width="2.4" fill="url(#chest)">
+    <g transform="translate(171 162)" style="--phase:-.4368s">
+      <g class="thigh">
+        <g transform="translate(0 44)">
+          <g class="gaskin">
+            <g transform="translate(0 54)">
+              <g class="ankle"><use href="#cannon" transform="scale(1 .775)"/></g>
+            </g>
+            <use href="#gaskin"/>
+          </g>
+        </g>
+        <use href="#thigh"/>
+      </g>
+    </g>
+    <g transform="translate(307 152)" style="--phase:-.2028s">
+      <g class="arm">
+        <g transform="translate(0 68)">
+          <g class="wrist"><use href="#cannon"/></g>
+        </g>
+        <use href="#arm"/>
+      </g>
+    </g>
+  </g>
+  <!-- Bridle-free face with a fine blaze and a pinpoint catchlight. -->
+  <path fill="url(#shade)" d="M344 32L352 51 346 50ZM363 53L368 37 367 51Z
+    M336 66C332 88 338 103 355 100L383 111 395 119 399 113 382 97 360 91Q344 94 336 66"/>
+  <path fill="url(#gold)" d="M356 57Q373 57 379 72L403 101Q391 99 375 81Q358 77 356 57
+    M349 87Q355 92 369 88Q362 99 349 87"/>
+  <path fill="#521430" d="M357 68Q367 71 376 70Q368 82 357 68
+    M391 99L402 100Q410 107 401 116L392 120 385 113 399 113 388 110Z"/>
+  <circle cx="369" cy="72" r="1.8" fill="#fffde7"/>
   <ellipse cx="398" cy="105" rx="3" ry="2.6" fill="#ffb548"/>
   <g class="mane">
-    <path fill="url(#flame)" d="M350 52
-      C298 0 235 100 176 55 Q192 77 229 75 Q193 93 149 78 Q188 113 242 89
-      Q219 111 190 108 Q224 130 279 100 Q269 114 249 124 C307 118 309 56 350 52"/>
+    <g class="locks">
+      <path fill="url(#flame)" d="M344 52C282 -6 207 124 137 70C204 137 286 10 344 52
+        M331 55C261 129 198 97 181 105Q219 130 279 100Q269 114 249 124C307 118 309 56 331 55"/>
+      <path fill="url(#silk)" d="M161 43C227 100 288 -8 341 47C290 0 226 106 161 43
+        M140 84Q191 135 270 79Q188 141 140 84"/>
+      <path fill="url(#gold)" d="M198 109Q234 117 270 89Q235 126 198 109
+        M249 124Q278 114 296 81Q277 120 249 124"/>
+      <path class="spark" fill="#ffa626" d="M175 46Q180 39 190 47Q184 45 175 46M216 28l9 2 -6 2Z"/>
+    </g>
+    <path fill="url(#flame)" d="M350 52C298 0 235 100 176 55Q192 77 229 75Q193 93 149 78
+      Q188 113 242 89Q218 108 193 109C272 128 293 47 350 52"/>
     <path fill="url(#gold)" d="M177 57C239 99 293 9 343 49C283 19 226 122 177 57
-      M161 84C226 119 256 55 306 55 C261 61 222 127 161 84
-      M198 109Q234 117 270 89Q235 126 198 109 M249 124Q278 114 296 81 Q277 120 249 124"/>
-    <path d="M219 47C260 58 288 9 335 41 M212 60C246 63 253 44 279 46"
-      stroke="#ffaa2e" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+      M161 84C226 119 256 55 306 55C261 61 222 127 161 84
+      M220 111C263 102 274 67 316 58C279 70 267 108 220 111"/>
+    <path fill="url(#silk)" d="M204 38C250 73 284 -6 340 43C279 0 248 78 204 38"/>
+    <path class="thread" d="M338 47C281 21 228 104 177 57" stroke="#fffade" fill="none" stroke-width="3.3" stroke-linecap="round"/>
   </g>
   <path fill="#cb3a22" d="M350 53Q386 37 397 71Q382 56 371 61Q384 64 387 77Q377 62 350 53"/>
+  <path fill="url(#gold)" d="M347 53Q379 40 391 60Q378 47 347 53"/>
+  </g>
 </svg>
