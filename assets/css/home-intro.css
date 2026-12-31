@@ -16,7 +16,7 @@
     border-radius: 0;
     appearance: none;
     color: #fff6d5;
-    background: linear-gradient(#421b31, #ffac54 49%, #561836);
+    background: transparent;
     overflow: hidden;
     cursor: pointer;
   }
@@ -26,17 +26,22 @@
     --halo: #b2677a4d;
   }
   /* Let the ridges take on the page's undertones before the content appears. */
-  .dawn.is-ready { animation: dawn-reveal 2.25s cubic-bezier(.43,0,.39,1) 2.78s both; }
-  .dawn.is-ready::after {
+  .dawn__scene {
+    inset: 0;
+    background: linear-gradient(#421b31, #ffac54 49%, #561836);
+    overflow: hidden;
+  }
+  .dawn.is-ready .dawn__scene { animation: dawn-dissolve 2.25s cubic-bezier(.48,0,.39,1) 3.6s both; }
+  .dawn.is-ready .dawn__scene::after {
     content: "";
     position: absolute;
     inset: 0;
     background: var(--mist);
     animation: dawn-mist 2.45s cubic-bezier(.36,0,.51,1) 1.9s both;
   }
-  .dawn:not(.is-ready) > :not(.dawn__skip, .dawn__signature) { display: none; }
+  .dawn:not(.is-ready) :is(.dawn__scene > *, .dawn__signature) { display: none; }
   .dawn:focus-visible { outline: 3px solid #ffeaae; outline-offset: -6px; }
-  .dawn > * { position: absolute; display: block; pointer-events: none; transition: none; }
+  .dawn > *, .dawn__scene > * { position: absolute; display: block; pointer-events: none; transition: none; }
   .dawn img { width: 100%; height: 100%; }
   .dawn__sky, .dawn__mountains, .dawn__plain {
     inset: 0;
@@ -108,20 +113,58 @@
     animation: dawn-glow 2.25s ease-in-out 1.95s both;
   }
   .dawn__signature {
-    left: 5vw;
-    top: max(28px, 6vh);
-    font: 400 clamp(27px, 2.8vw, 46px)/1 "Zhi Mang Xing", "Kaiti SC", STKaiti, KaiTi, serif;
-    letter-spacing: .03em;
+    left: 50%;
+    top: 46%;
+    translate: -50% -50%;
+    transform-origin: left center;
+    width: max-content;
+    white-space: nowrap;
+    color: var(--global-text-color);
+    font: 400 clamp(42px, min(17vw, 14vh), 126px)/1.2 "Zhi Mang Xing", "LXGW WenKai", "Kaiti SC", STKaiti, cursive;
+    animation: dawn-mist .8s ease-in-out 3.72s both reverse;
   }
-  .dawn__signature::after {
+  .dawn__name {
+    display: block;
+    mask-image: linear-gradient(to right, black 42%, transparent 58%);
+    mask-size: 250% 100%;
+    animation: dawn-sign .94s ease-in-out 2.54s both;
+  }
+  .dawn__name::after {
     content: "";
     display: inline-block;
-    margin-left: .24em;
+    margin-left: .286em;
     width: .48em;
-    height: .85em;
+    height: .84em;
     vertical-align: middle;
     background: url("home-light-seal.svg") center / contain no-repeat;
-    transform: rotate(4deg);
+    transform: rotate(5deg);
+  }
+  .dawn__roman {
+    position: absolute;
+    top: 108%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    font: 400 max(11px, .155em)/1.2 Georgia, "Times New Roman", serif;
+    text-transform: uppercase;
+    letter-spacing: .32em;
+    color: var(--global-link-color);
+    animation: dawn-mist .52s ease-out 3s both, dawn-reveal .44s ease-in 3.62s forwards;
+  }
+  .dawn__roman::before, .dawn__roman::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #d68b40);
+  }
+  .dawn__roman::after { transform: scaleX(-1); }
+  /* Only hand off to a matching, visible sidebar signature. */
+  .dawn.is-landing .dawn__signature {
+    animation: dawn-land 1.52s cubic-bezier(.4,0,.22,1) both, dawn-reveal .28s ease 1.62s forwards;
+  }
+  .dawn.is-landing ~ * .author__name {
+    animation: dawn-mist .26s ease 1.43s both;
   }
   .dawn__skip {
     right: 5vw;
@@ -131,7 +174,10 @@
     line-height: clamp(27px, 2.8vw, 46px);
   }
   .dawn__skip span { margin-left: .24em; }
-  .dawn.is-ready :is(.dawn__skip, .dawn__signature) { animation: dawn-reveal .85s ease-out 2.35s both; }
+  .dawn.is-ready .dawn__skip { animation: dawn-reveal .85s ease-out 2.35s both; }
+  @media (max-width: 1023px) {
+    .dawn__name::after { width: .42em; height: .73em; margin-left: .19em; }
+  }
   @media (max-aspect-ratio: 6/5) {
     .dawn__runner {
       width: min(65vw, 66vh);
@@ -172,6 +218,18 @@
   to { transform: scale(1.8); opacity: 0; }
 }
 @keyframes dawn-mist { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dawn-sign {
+  from { mask-position: 100% 0; opacity: 0; }
+  to { mask-position: 0 0; opacity: 1; }
+}
+@keyframes dawn-land {
+  to { transform: translate(var(--dx), var(--dy)) scale(var(--scale)); }
+}
+/* Keep the body copy behind the mist until the signature clears it. */
+@keyframes dawn-dissolve {
+  0%, 27% { opacity: 1; }
+  to { opacity: 0; }
+}
 @keyframes dawn-reveal {
   from { opacity: 1; }
   to { opacity: 0; visibility: hidden; }

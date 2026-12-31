@@ -1,13 +1,18 @@
 <button hidden type="button" class="dawn" id="home-intro" aria-label="{% if page.lang == 'zh' %}跳过开场动画{% else %}Skip introduction{% endif %}">
-  <img alt="" class="dawn__sky" data-art="{{ base_path }}/assets/css/home-intro-sky.svg">
-  <span class="dawn__sun" aria-hidden="true"></span>
-  <img alt="" class="dawn__mountains" data-art="{{ base_path }}/assets/css/home-intro-mountains.svg">
-  <img alt="" class="dawn__plain" data-art="{{ base_path }}/assets/css/home-intro-plain.svg">
-  <span class="dawn__runner" aria-hidden="true">
-    <img alt="" data-art="{{ base_path }}/assets/css/home-intro-horse.svg">
+  <span class="dawn__scene" aria-hidden="true">
+    <img alt="" class="dawn__sky" data-art="{{ base_path }}/assets/css/home-intro-sky.svg">
+    <span class="dawn__sun"></span>
+    <img alt="" class="dawn__mountains" data-art="{{ base_path }}/assets/css/home-intro-mountains.svg">
+    <img alt="" class="dawn__plain" data-art="{{ base_path }}/assets/css/home-intro-plain.svg">
+    <span class="dawn__runner">
+      <img alt="" data-art="{{ base_path }}/assets/css/home-intro-horse.svg">
+    </span>
+    <span class="dawn__light"></span>
   </span>
-  <span class="dawn__light" aria-hidden="true"></span>
-  <span class="dawn__signature" aria-hidden="true">林坚满</span>
+  <span class="dawn__signature" aria-hidden="true">
+    <span class="dawn__name" lang="zh-CN">林坚满</span>
+    <span class="dawn__roman" lang="en">Jianman Lin</span>
+  </span>
   <span class="dawn__skip">{% if page.lang == 'zh' %}跳过{% else %}Skip{% endif %} <span aria-hidden="true">⟶</span></span>
 </button>
 <script>
@@ -27,13 +32,29 @@
   function dismiss() {
     intro.remove();
     clearTimeout(timer);
+    window.removeEventListener("resize", dismiss);
     events.forEach(event => window.removeEventListener(event, dismiss));
     motion.removeEventListener("change", dismiss);
   }
   let timer = setTimeout(dismiss, 850);
   intro.onclick = dismiss;
+  const scene = intro.querySelector(".dawn__scene");
+  intro.onanimationstart = event => {
+    if (event.target !== scene || event.animationName !== "dawn-dissolve") return;
+    const target = document.querySelector(".sidebar .author__name");
+    if (!target || target.textContent.trim() !== intro.querySelector(".dawn__name").textContent) return;
+    const signature = intro.querySelector(".dawn__signature");
+    const from = signature.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    if (!to.width || to.top < 0 || to.bottom > innerHeight) return;
+    signature.style.setProperty("--dx", (to.left - from.left) + "px");
+    signature.style.setProperty("--dy", (to.top - from.top + (to.height - from.height) / 2) + "px");
+    signature.style.setProperty("--scale", parseFloat(getComputedStyle(target).fontSize) / parseFloat(getComputedStyle(signature).fontSize));
+    intro.classList.add("is-landing");
+    window.addEventListener("resize", dismiss, {once: true});
+  };
   intro.onanimationend = event => {
-    if (event.target === intro && event.animationName === "dawn-reveal") dismiss();
+    if (event.target === scene && event.animationName === "dawn-dissolve") dismiss();
   };
   events.forEach(event => window.addEventListener(event, dismiss, {passive: true}));
   motion.addEventListener("change", dismiss);
@@ -45,7 +66,7 @@
   Promise.all(artwork).then(() => {
     if (!intro.isConnected) return;
     clearTimeout(timer);
-    timer = setTimeout(dismiss, 5500);
+    timer = setTimeout(dismiss, 6300);
     intro.classList.add("is-ready");
   }).catch(dismiss);
 })();
