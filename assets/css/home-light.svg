@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="silk" x1="0" y1="0" x2="0.18" y2="1">
+      <stop stop-color="#ef5c1a" stop-opacity="0"/><stop offset=".17" stop-color="#f94031"/>
+      <stop offset=".38" stop-color="#f99c30"/><stop offset=".57" stop-color="#d6213c"/>
+      <stop offset=".82" stop-color="#b33f81"/><stop offset="1" stop-color="#6d386c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gilt" x2="0" y2="1">
+      <stop stop-color="#ffb300" stop-opacity="0"/><stop offset=".16" stop-color="#ec7f10"/>
+      <stop offset=".24" stop-color="#fffacd"/><stop offset=".34" stop-color="#f9ab23"/>
+      <stop offset=".5" stop-color="#fff1a1"/><stop offset=".67" stop-color="#ff9718"/>
+      <stop offset=".82" stop-color="#fff1ae"/><stop offset="1" stop-color="#ffbd1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade"><stop offset=".22" stop-color="#fff"/><stop offset=".82" stop-color="#000"/></linearGradient>
+    <mask id="edge"><rect width="440" height="1000" fill="url(#fade)"/></mask>
+    <path id="trail" d="M323 -20C-138 246 334 420 -20 629 C-160 761 280 792 290 1020" fill="none"/>
+    <path id="slip" d="M-68 -14C-38 221 365 247 16 532 C-95 640 330 710 355 980" fill="none"/>
+  </defs>
+  <g mask="url(#edge)">
+    <path fill="url(#silk)" opacity=".25" d="M323 -20C-138 246 334 420 -20 629 C-160 761 280 792 290 1020
+      C230 849 -193 713 -72 601 C150 392 -184 154 323 -20"/>
+    <path fill="url(#silk)" opacity=".32" d="M6 -20 C325 324 -78 406 55 664 S7 878 -9 1020H-76V-20Z"/>
+    <path fill="url(#silk)" opacity=".22" d="M-68 -14C-38 221 365 247 16 532 C-95 640 330 710 355 980
+      C318 791 -207 651 1 466 C240 292 -125 205 -68 -14"/>
+    <g stroke="url(#gilt)">
+      <use href="#trail" stroke-width="2.5"/>
+      <use href="#trail" x="6"/>
+      <use href="#trail" x="14"/>
+      <use href="#trail" x="26" opacity=".72"/>
+      <use href="#trail" x="43" opacity=".53"/>
+      <use href="#trail" x="64" opacity=".46"/>
+      <use href="#trail" x="89" opacity=".4"/>
+      <use href="#slip" stroke-width="2"/>
+      <use href="#slip" x="-9"/><use href="#slip" x="-22"/>
+      <use href="#slip" x="-37" opacity=".75"/>
+      <use href="#slip" x="-55" opacity=".6"/>
+      <path d="M-10 80 C360 310 -187 611 75 910" stroke-dasharray="2 9" stroke-width="4" fill="none"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320">
+  <defs>
+    <linearGradient id="coat" x1=".28" y1="0" x2=".58" y2="1">
+      <stop stop-color="#ffe57e"/><stop offset=".32" stop-color="#ffac27"/>
+      <stop offset=".56" stop-color="#f66121"/><stop offset=".8" stop-color="#d62b24"/><stop offset="1" stop-color="#881531"/>
+    </linearGradient>
+    <linearGradient id="shade" x2=".55" y2="1">
+      <stop stop-color="#f8651d"/><stop offset=".7" stop-color="#9f1726"/><stop offset="1" stop-color="#571433"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".35" y2="1">
+      <stop stop-color="#fffbe2"/><stop offset=".48" stop-color="#ffed92"/><stop offset="1" stop-color="#ffac2a"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1=".3" x2=".9" y2=".75">
+      <stop stop-color="#ffe359"/><stop offset=".38" stop-color="#ff8822"/>
+      <stop offset=".68" stop-color="#eb3f1e"/><stop offset="1" stop-color="#b72127"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .tail {transform-origin: 154px 148px; animation: toss 2.7s ease-in-out infinite alternate}
+      .mane {transform-origin: 328px 54px; animation: toss 2.1s ease-in-out -.75s infinite alternate}
+      .fore {transform-origin: 313px 153px; animation: reach 3.2s ease-in-out -1s infinite alternate}
+      .hind {transform-origin: 171px 160px; animation: toss 3.1s ease-in-out -1.6s infinite alternate}
+    }
+    @keyframes toss {from {transform:rotate(-4deg)} to {transform:rotate(5deg)}}
+    @keyframes reach {from {transform:rotate(4deg)} to {transform:rotate(-5deg)}}
+  </style>
+  <!-- The distant legs counterbalance the extended near hind leg. -->
+  <g class="hind" stroke="#ffdf88" stroke-width="2.5" stroke-linejoin="round">
+    <path fill="url(#shade)" d="M147 161Q140 186 160 201L161 219Q176 225 164 243L150 263
+      140 268 137 283 154 278 159 265 189 229 Q195 221 190 212L208 163Z"/>
+    <path fill="#521537" d="M141 268L156 269 154 279 136 284Z"/>
+  </g>
+  <g class="fore" stroke="#ffe69c" stroke-width="2.5" stroke-linejoin="round">
+    <path fill="url(#shade)" d="M289 166Q320 190 362 165L405 152 444 165 452 173 471 171 478 164 462 155 451 155
+      409 135Q399 131 384 137L310 135Z"/>
+    <path fill="#701534" d="M456 154L468 153 483 166 462 169Z"/>
+  </g>
+  <!-- Ribbons of tail hair, anchored at the dock. -->
+  <g class="tail">
+    <path fill="url(#flame)" stroke="#ffeb9b" stroke-width="2" d="M168 139
+      C122 73 71 159 12 99 C28 148 97 133 107 131 Q77 155 18 144
+      C61 176 97 136 126 148 C80 145 98 178 40 178 Q80 199 115 166 Q144 158 152 168Z"/>
+    <path fill="url(#gold)" d="M16 107C63 144 123 78 160 144C114 94 64 161 16 107
+      M27 148Q80 159 119 134Q85 167 27 148 M53 180Q98 179 104 158 Q93 181 53 180"/>
+    <path d="M8 117C59 182 117 93 154 144M54 108C89 119 112 86 142 113"
+      fill="none" stroke="#ffa51f" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <!-- Withers, barrel, arched neck and face -->
+  <path fill="url(#coat)" stroke="#fff2b6" stroke-width="3" stroke-linejoin="round" d="M135 151
+    C147 116 174 114 211 126 Q235 132 262 110 C286 90 298 42 342 49
+    Q339 34 343 25 Q354 37 357 49 L369 30 Q373 48 367 55
+    Q382 61 383 75 L404 98 Q411 105 403 117 L391 122 Q383 115 379 114L360 103
+    Q347 108 343 99 Q339 113 341 126 C351 174 313 191 285 186 Q247 205 197 185
+    Q187 203 147 213L118 217 88 245 82 259 61 266 66 252 76 243
+    102 206Q107 198 122 197Q137 195 135 178Z"/>
+  <!-- Hindquarters, flank and the sheen along the back -->
+  <path fill="url(#gold)" d="M136 155 Q147 114 199 128 Q237 141 266 110
+    Q243 148 201 138 C177 133 155 134 136 155 M136 182 C155 128 198 144 203 169 Q173 142 136 182
+    M207 148Q252 158 279 126Q254 165 207 148"/>
+  <path fill="url(#shade)" d="M72 253L109 206 Q153 203 179 171 Q176 186 150 198
+    Q171 194 183 183 Q170 204 117 213L83 249Z
+    M193 169C217 191 260 187 285 168 Q274 184 251 190 Q223 197 193 169
+    M154 169Q167 151 184 164Q170 161 154 169"/>
+  <path fill="#6d1430" d="M67 251L83 249 81 259 60 266Z"/>
+  <!-- Lifted foreleg and tapered knee -->
+  <path fill="url(#coat)" stroke="#ffefa9" stroke-width="2.7" stroke-linejoin="round" d="M283 155
+    Q299 163 321 151 L370 138 Q389 136 392 151L381 169 358 199 357 212
+    334 221 339 206 349 197 367 162 318 179Q279 194 283 155Z"/>
+  <path fill="url(#shade)" d="M293 166Q311 172 359 158L376 155 353 192 368 160
+    Q300 199 293 166 M354 201L340 207 333 222 355 214Z"/>
+  <!-- Chest and neck -->
+  <path fill="#e3471c" d="M329 74 Q304 120 272 128 Q305 121 319 102 Q314 135 280 143 Q325 143 337 99Z"/>
+  <path fill="url(#gold)" d="M335 99 Q329 132 305 143 Q331 134 337 123 Q340 134 335 146
+    L366 138 Q342 141 341 127Z M275 162 Q265 143 288 137 Q268 154 288 170Z"/>
+  <!-- Long forelock, ear, cheekbone and muzzle -->
+  <path fill="url(#shade)" d="M344 32 L352 51 346 50Z M363 53L368 37 367 51Z
+    M336 66 C332 88 338 103 355 100 L383 111 395 119 399 113 382 97 360 91 Q344 94 336 66"/>
+  <path fill="url(#gold)" d="M356 57 Q373 57 379 72 L403 101 Q391 99 375 81 Q358 77 356 57
+    M349 87 Q355 92 369 88 Q362 99 349 87"/>
+  <path fill="#521430" d="M359 70 L375 71 Q366 81 359 70M391 99L402 100Q410 107 401 116 L392 120 385 113 399 113 388 110Z"/>
+  <circle cx="369" cy="72" r="1.7" fill="#fff6bd"/>
+  <ellipse cx="398" cy="105" rx="3" ry="2.6" fill="#ffb548"/>
+  <g class="mane">
+    <path fill="url(#flame)" d="M350 52
+      C298 0 235 100 176 55 Q192 77 229 75 Q193 93 149 78 Q188 113 242 89
+      Q219 111 190 108 Q224 130 279 100 Q269 114 249 124 C307 118 309 56 350 52"/>
+    <path fill="url(#gold)" d="M177 57C239 99 293 9 343 49C283 19 226 122 177 57
+      M161 84C226 119 256 55 306 55 C261 61 222 127 161 84
+      M198 109Q234 117 270 89Q235 126 198 109 M249 124Q278 114 296 81 Q277 120 249 124"/>
+    <path d="M219 47C260 58 288 9 335 41 M212 60C246 63 253 44 279 46"
+      stroke="#ffaa2e" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+  <path fill="#cb3a22" d="M350 53Q386 37 397 71Q382 56 371 61Q384 64 387 77Q377 62 350 53"/>
+</svg>

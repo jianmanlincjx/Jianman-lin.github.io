@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320">
+  <defs>
+    <linearGradient id="jade" x2="0" y2="1">
+      <stop stop-color="#eb815e"/><stop offset="1" stop-color="#8d2b4d"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#f8a27c"/><stop offset="1" stop-color="#febda8" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".1" x2=".9" y2=".22">
+      <stop stop-color="#ffaf29"/><stop offset=".35" stop-color="#ffef9b"/>
+      <stop offset=".7" stop-color="#f6a035"/><stop offset="1" stop-color="#ffd875"/>
+    </linearGradient>
+    <linearGradient id="sky" x2=".45" y2="1">
+      <stop stop-color="#ffd093" stop-opacity=".18"/><stop offset=".56" stop-color="#ffb144" stop-opacity=".57"/>
+      <stop offset="1" stop-color="#ff7047" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop offset=".47" stop-color="white"/><stop offset="1" stop-color="black"/>
+    </linearGradient>
+    <mask id="soft"><rect width="520" height="320" fill="url(#fade)"/></mask>
+    <g id="cloud" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-width="2.2">
+      <path d="M0 20H52Q67 -4 89 7C117 -48 203 -3 156 27Q118 43 115 17C115 3 146 1 141 16
+               M-12 29H47Q68 29 77 14 M89 30H110 M162 32H240 M185 22H258 M222 10H280"/>
+    </g>
+    <path id="star" d="M0 -12 Q1 -1 9 0 Q1 1 0 12 Q-1 1 -9 0 Q-1 -1 0 -12" fill="#ffbf38"/>
+  </defs>
+  <circle fill="url(#sky)" cx="243" cy="166" r="105"/>
+  <g fill="none" stroke="url(#gold)">
+    <circle cx="243" cy="166" r="112" stroke-opacity=".8"/>
+    <circle cx="243" cy="166" r="119" stroke-width="2.8" stroke-dasharray="1 10"/>
+    <path d="M120 170A123 123 0 0 1 200 50 M355 106 A124 124 0 0 1 284 282" stroke-width="1.8"/>
+  </g>
+  <use href="#star" x="144" y="95"/><use href="#star" x="386" y="180"/>
+  <use href="#star" transform="translate(188,77) scale(.5)"/>
+  <use href="#star" transform="translate(411,148) scale(.6)"/>
+  <use href="#cloud" transform="translate(-42,99) scale(.79)"/>
+  <use href="#cloud" transform="translate(261,203) scale(.65)"/>
+  <g mask="url(#soft)">
+    <path fill="url(#mist)" d="M0 158L29 172 42 170 68 194 77 193 102 214 154 248 202 265 289 248 340 221
+      355 223 416 183 447 192 495 156 520 157V320H0Z"/>
+    <path fill="#ff974c" fill-opacity=".6" d="M0 170L52 197 96 246 130 268 190 280 238 273 278 243 316 235
+      345 227 364 238 399 218 411 221 466 183 520 219V320H0Z"/>
+    <path fill="url(#jade)" d="M0 195 Q33 200 93 258 T220 288 Q299 247 352 253 T520 202V320H0Z"/>
+    <path fill="#cc3435" d="M0 267Q76 239 192 290C324 341 402 222 520 252V320H0Z"/>
+    <path fill="#8a1640" d="M0 275C91 206 250 382 520 260V320H0Z"/>
+    <g fill="none" stroke="url(#gold)" stroke-width="2">
+      <path d="M-10 190 Q33 200 93 258 T220 288 Q299 247 352 253 T520 202"/>
+      <path d="M-10 276 Q76 239 192 290C324 341 402 222 520 252"/>
+      <path stroke-width="4" d="M-10 283C91 206 250 382 520 260"/>
+      <path d="M-10 290C91 214 250 400 520 267 M-10 297C95 224 250 405 520 289"/>
+      <path d="M118 283C177 359 265 226 408 233 Q497 241 520 210"/>
+    </g>
+    <use href="#cloud" transform="translate(-36,218) scale(.55)"/>
+    <use href="#cloud" transform="translate(137,258) scale(.53)"/>
+  </g>
+</svg>
