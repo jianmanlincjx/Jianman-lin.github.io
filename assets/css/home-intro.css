@@ -11,14 +11,10 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    appearance: none;
-    color: #fff6d5;
-    background: transparent;
     overflow: hidden;
-    cursor: pointer;
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
   }
   html[data-theme="dark"] .dawn {
     --mist: radial-gradient(ellipse at 69% 53%, #503141, #301f30 51%, #1f1625 100%);
@@ -40,7 +36,7 @@
     animation: dawn-mist 2.45s cubic-bezier(.36,0,.51,1) 1.9s both;
   }
   .dawn:not(.is-ready) :is(.dawn__scene > *, .dawn__signature) { display: none; }
-  .dawn:focus-visible { outline: 3px solid #ffeaae; outline-offset: -6px; }
+  /* Keep the overlay itself in the hit test so taps cannot reach links underneath. */
   .dawn > *, .dawn__scene > * { position: absolute; display: block; pointer-events: none; transition: none; }
   .dawn img { width: 100%; height: 100%; }
   .dawn__sky, .dawn__mountains, .dawn__plain {
@@ -166,15 +162,6 @@
   .dawn.is-landing ~ * .author__name {
     animation: dawn-mist .26s ease 1.43s both;
   }
-  .dawn__skip {
-    right: 5vw;
-    top: max(28px, 6vh);
-    font-size: 15px;
-    letter-spacing: .1em;
-    line-height: clamp(27px, 2.8vw, 46px);
-  }
-  .dawn__skip span { margin-left: .24em; }
-  .dawn.is-ready .dawn__skip { animation: dawn-reveal .85s ease-out 2.35s both; }
   @media (max-width: 1023px) {
     .dawn__name::after { width: .42em; height: .73em; margin-left: .19em; }
   }

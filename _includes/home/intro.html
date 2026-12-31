@@ -1,5 +1,5 @@
-<button hidden type="button" class="dawn" id="home-intro" aria-label="{% if page.lang == 'zh' %}跳过开场动画{% else %}Skip introduction{% endif %}">
-  <span class="dawn__scene" aria-hidden="true">
+<div hidden class="dawn" id="home-intro" aria-hidden="true">
+  <span class="dawn__scene">
     <img alt="" class="dawn__sky" data-art="{{ base_path }}/assets/css/home-intro-sky.svg">
     <span class="dawn__sun"></span>
     <img alt="" class="dawn__mountains" data-art="{{ base_path }}/assets/css/home-intro-mountains.svg">
@@ -9,12 +9,11 @@
     </span>
     <span class="dawn__light"></span>
   </span>
-  <span class="dawn__signature" aria-hidden="true">
+  <span class="dawn__signature">
     <span class="dawn__name" lang="zh-CN">林坚满</span>
     <span class="dawn__roman" lang="en">Jianman Lin</span>
   </span>
-  <span class="dawn__skip">{% if page.lang == 'zh' %}跳过{% else %}Skip{% endif %} <span aria-hidden="true">⟶</span></span>
-</button>
+</div>
 <script>
 (function () {
   const intro = document.getElementById("home-intro");
@@ -28,7 +27,7 @@
   } catch (_) {
     if (!replay) return intro.remove();
   }
-  const events = ["keydown", "wheel", "touchmove", "pagehide", "scroll"];
+  const events = ["keydown", "wheel", "pagehide", "scroll"];
   function dismiss() {
     intro.remove();
     clearTimeout(timer);
@@ -37,7 +36,6 @@
     motion.removeEventListener("change", dismiss);
   }
   let timer = setTimeout(dismiss, 850);
-  intro.onclick = dismiss;
   const scene = intro.querySelector(".dawn__scene");
   intro.onanimationstart = event => {
     if (event.target !== scene || event.animationName !== "dawn-dissolve") return;
