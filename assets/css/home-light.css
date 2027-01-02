@@ -13,6 +13,21 @@
     --global-accent-color-soft: #7199df;
     --card-wash: #eaf1fd;
   }
+  /* Keep the blue wash at the edges, even on the long publications page. */
+  html:not([data-theme="dark"]) body {
+    isolation: isolate;
+  }
+  html:not([data-theme="dark"]) body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 64% 88% at 0% 0%, #d2ebff, transparent 94%),
+      radial-gradient(ellipse 53% 82% at 100% 100%, #d5e5ff, transparent 95%),
+      linear-gradient(115deg, #edf6ff, #fcfdff 48%, #eff7ff);
+  }
   html[data-theme="dark"] {
     --global-link-color: #a6c7ff;
     --global-link-color-visited: #adbcfa;
