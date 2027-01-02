@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 72">
-  <rect x="1" y="1" width="38" height="70" rx="6" fill="#c43622"/>
-  <g fill="none" stroke="#ffedbf" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="4" y="4" width="32" height="64" rx="4" stroke-width="1.7"/>
-    <path stroke-width="3.1" d="M11 14Q22 13 28 10 M20 13V31M9 22H31M11 31H29
-      M15 38L10 47M14 42H29 M9 53H31 M20 43V62"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>壬午</title>
+  <path fill="#bc3927" d="M5 1 28 1.5 49 1 60 1.6Q63 2 63 6L62.5 29 63 48 62.5 60Q62 63 58 63L37 62.5 9 63 4 62.5Q1 62 1 58L1.6 33 1 6Q1 1 5 1Z"/>
+  <g fill="none" stroke="#fff6e5" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="2.4" d="M8 5.5 55 5Q59 5 58.6 9L59 54Q59 59 54 58.5L9 59Q5 59 5.5 54L5 10Q5 5 8 5.5Z"/>
+    <!-- Two vertical characters in traditional right-to-left order. -->
+    <path stroke-width="4" d="M36 15Q45 15 52 11M44 14V50M35 32H53M36 51H52
+      M16 11Q16 21 11 26M16 18H28M21 19V53M10.5 34H30"/>
   </g>
 </svg>

@@ -19,7 +19,7 @@
     <div class="author__content">
       <h3 class="author__name">{{ author_ui.author_name | default: author.name }}</h3>
       {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
-      {% if author.bio %}<p class="author__bio">{{ author_ui.author_bio | default: author.bio }}</p>{% endif %}
+      {% if author.bio and page.homepage != true %}<p class="author__bio">{{ author_ui.author_bio | default: author.bio }}</p>{% endif %}
     </div>
 
     <div class="author__urls-wrapper">
@@ -40,17 +40,18 @@
       {% if author.cv and author.cv_zh %}
         {% assign cv_keys = "cv,cv_zh" | split: "," %}
         {% if page.lang == "zh" %}{% assign cv_keys = cv_keys | reverse %}{% endif %}
-        <li class="author__cvs">
-          <i class="fas fa-fw fa-file-lines icon-pad-right" aria-hidden="true"></i>
-          {% for key in cv_keys %}
-            {% unless forloop.first %}<span aria-hidden="true">·</span>{% endunless %}
-            {% if key == "cv_zh" %}
-              <a lang="zh-CN" hreflang="zh-CN" href="{{ author.cv_zh | relative_url }}">中文简历</a>
-            {% else %}
-              <a lang="en" hreflang="en" href="{{ author.cv | relative_url }}">English CV</a>
-            {% endif %}
-          {% endfor %}
-        </li>
+        {% for key in cv_keys %}
+          {% if key == "cv_zh" %}
+            {% assign cv_lang = "zh-CN" %}
+            {% assign cv_label = "中文简历" %}
+          {% else %}
+            {% assign cv_lang = "en" %}
+            {% assign cv_label = "English CV" %}
+          {% endif %}
+          <li class="author__cvs">
+            <a lang="{{ cv_lang }}" hreflang="{{ cv_lang }}" href="{{ author[key] | relative_url }}"><i class="fas fa-fw fa-file-lines icon-pad-right" aria-hidden="true"></i>{{ cv_label }}</a>
+          </li>
+        {% endfor %}
       {% elsif author.cv %}
         <li><a href="{{ author.cv | relative_url }}"><i class="fas fa-fw fa-file-lines icon-pad-right" aria-hidden="true"></i>{{ author_ui.cv | default: "CV/Resume" }}</a></li>
       {% endif %}
@@ -98,7 +99,7 @@
         <li><a href="https://dribbble.com/{{ author.dribbble }}"><i class="fab fa-fw fa-dribbble icon-pad-right" aria-hidden="true"></i>Dribbble</a></li>
       {% endif %}      
       {% if author.github %}
-        <li><a href="https://github.com/{{ author.github }}"><i class="fab fa-fw fa-github icon-pad-right" aria-hidden="true"></i>GitHub</a></li>
+        <li><a lang="en" href="https://github.com/{{ author.github }}"><i class="fab fa-fw fa-github icon-pad-right" aria-hidden="true"></i>GitHub</a></li>
       {% endif %}
       {% if author.kaggle %}
         <li><a href="https://kaggle.com/{{ author.kaggle }}"><i class="fab fa-fw fa-kaggle icon-pad-right" aria-hidden="true"></i>Kaggle</a></li>
