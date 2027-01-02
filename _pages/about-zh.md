@@ -98,7 +98,6 @@ redirect_from:
   <li class="resume-entry">
     <p class="resume-entry__heading"><strong>广东工业大学（GDUT）</strong>，<em>2020 年 9 月—2024 年 6 月</em></p>
     <p class="resume-entry__line"><em>工业工程 · 工学学士</em></p>
-    <p class="resume-entry__line">本科团队项目　<a href="{{ site.baseurl }}/operations/dispatch/">院内配送动态调度 ↗</a> · <a href="{{ site.baseurl }}/operations/fleet/">航班机型分配 ↗</a></p>
   </li>
 </ul>
 
