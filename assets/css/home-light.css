@@ -338,3 +338,88 @@
   36% { transform: scale(.78); opacity: .95; }
   100% { transform: translateY(12%) scale(1.12); opacity: 0; }
 }
+
+/* The contact row belongs to the homepages, not to the downloadable CVs. */
+.page__content .home-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem 1.3rem;
+  margin: 0 0 1rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--global-border-color);
+  font-size: .9rem;
+  font-style: normal;
+  line-height: 1.45;
+  scroll-margin-top: 6rem;
+}
+.page__content .home-contact a,
+.home-contact__wechat {
+  display: inline-flex;
+  align-items: center;
+  gap: .42em;
+  min-height: 2rem;
+  max-width: 100%;
+  color: var(--global-link-color);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.home-contact i { font-size: .95em; }
+.home-contact a:is(:hover, :focus-visible) span { text-decoration: underline; }
+.home-contact__wechat { position: relative; }
+#wechat-id { user-select: all; -webkit-user-select: all; }
+#copy-wechat {
+  padding: 0;
+  margin-left: -.4em;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: .4rem;
+  font: inherit;
+}
+#copy-wechat:is(:hover, :focus-visible) { background: var(--card-wash); }
+.home-contact :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.home-contact__status:not(:empty) {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  color: var(--global-bg-color);
+  background: var(--global-text-color);
+  padding: .2em .6em;
+  border-radius: .35rem;
+  font-size: .84em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+@media (max-width: 1299px) and (min-width: 1024px), (max-width: 800px) {
+  .page__content .home-contact {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: .1rem 1.4rem;
+  }
+}
+@media (max-width: 510px) {
+  .page__content .home-contact {
+    display: flex;
+    gap: .1rem .75rem;
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  }
+  .page__content .home-contact a, .home-contact__wechat { gap: .35em; }
+  .home-contact__email { flex: 1 0 54%; }
+  .home-contact__phone { flex: 1 0 36%; white-space: nowrap; }
+  #copy-wechat { width: 1.8rem; }
+  .home-contact__linkedin { order: 1; }
+  .home-contact__phone { order: 2; }
+  .home-contact__wechat { order: 3; }
+}
+@media (max-width: 365px) {
+  .page__content .home-contact { column-gap: .55rem; }
+  .home-contact__phone { flex-basis: 100%; }
+  .home-contact__email { flex-basis: 100%; }
+  .home-contact__linkedin { order: 4; }
+}
+@media print { #copy-wechat, .home-contact__status { display: none; } }

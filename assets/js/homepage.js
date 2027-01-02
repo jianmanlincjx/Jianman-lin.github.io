@@ -11,6 +11,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (languageSwitch) languageSwitch.hash = window.location.hash;
   });
 
+  const copyWeChat = document.getElementById("copy-wechat");
+  if (copyWeChat) {
+    const id = document.getElementById("wechat-id");
+    const status = copyWeChat.nextElementSibling;
+    let reset;
+    copyWeChat.hidden = false;
+    copyWeChat.title = copyWeChat.getAttribute("aria-label");
+    copyWeChat.addEventListener("click", async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(id.textContent.trim());
+        status.textContent = copyWeChat.dataset.done;
+      } catch {
+        // In-app browsers may disallow clipboard access. Select just the ID.
+        const selection = window.getSelection();
+        selection?.selectAllChildren(id);
+        status.textContent = copyWeChat.dataset.manual;
+      }
+      reset = setTimeout(() => { status.textContent = ""; }, 2400);
+    });
+  }
+
   const demos = new Map();
   for (const id of ["packaging-demo", "packaging-recovery", "sorting-demo"]) {
     const panel = document.getElementById(id);

@@ -1,0 +1,26 @@
+{% assign contact_zh = false %}
+{% if page.lang == 'zh' %}{% assign contact_zh = true %}{% endif %}
+{% assign contact_phone = "+86 150 8950 4491" %}
+{% assign contact_wechat = "lingjianman" %}
+<address class="home-contact" id="contact" aria-label="{% if contact_zh %}联系方式{% else %}Contact details{% endif %}">
+  <a class="home-contact__email" href="mailto:{{ site.author.email | escape }}" dir="ltr">
+    <i class="fas fa-envelope" aria-hidden="true"></i><span>{{ site.author.email | escape }}</span>
+  </a>
+  <a class="home-contact__phone" href="tel:{{ contact_phone | remove: ' ' }}" dir="ltr">
+    <i class="fas fa-phone" aria-hidden="true"></i><span>{{ contact_phone }}</span>
+  </a>
+  <span class="home-contact__wechat">
+    <i class="fab fa-weixin" aria-hidden="true"></i>
+    <span>{% if contact_zh %}微信{% else %}WeChat{% endif %} <bdi id="wechat-id">{{ contact_wechat }}</bdi></span>
+    <button type="button" id="copy-wechat" hidden
+            aria-label="{% if contact_zh %}复制微信号{% else %}Copy WeChat ID{% endif %}"
+            data-done="{% if contact_zh %}已复制{% else %}Copied{% endif %}"
+            data-manual="{% if contact_zh %}请手动复制{% else %}Copy manually{% endif %}">
+      <i class="fas fa-copy" aria-hidden="true"></i>
+    </button>
+    <span class="home-contact__status" role="status"></span>
+  </span>
+  <a class="home-contact__linkedin" href="https://www.linkedin.com/in/{{ site.author.linkedin | escape }}">
+    <i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span>
+  </a>
+</address>

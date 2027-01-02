@@ -1,6 +1,7 @@
 # Shared interface copy; publication metadata and assets remain language-independent.
 en:
   about: About
+  author_location: Singapore
   nav:
     news: News
     publications: Publications
@@ -44,7 +45,7 @@ zh:
   switch_path: /en/
   author_name: 林坚满
   author_bio: 电子信息硕士研究生<br>华南理工大学
-  author_location: 中国 · 广州
+  author_location: 新加坡
   email: 邮箱
   cv: 个人简历
   scholar: 谷歌学术

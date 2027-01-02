@@ -9,7 +9,9 @@ author_profile: true
 
 <div id="about" aria-hidden="true"></div>
 
-<span id="handwave">👋🏻</span> Hi! I'm **Jianman Lin** (林坚满), a Master's student at [South China University of Technology (SCUT)](https://www.scut.edu.cn/en/), advised by Prof. [Chunmei Qing](https://scholar.google.com/citations?user=soX8e10AAAAJ&hl=en) and Prof. [Tianshui Chen](https://scholar.google.com/citations?user=aNvkklMAAAAJ&hl=en). I am currently a **Visiting Student** at the [MAGIC Lab](https://magiclab-nus.github.io/), **National University of Singapore (NUS)**, supervised by Prof. [Jiafei Duan](https://jiafei1224.github.io/).
+{% include home/contact.html %}
+
+<span id="handwave">👋🏻</span> Hi! I'm **Jianman Lin** (林坚满), an M.Eng. candidate in Electronic Information at [South China University of Technology (SCUT)](https://www.scut.edu.cn/en/). I expect to graduate in **June 2027**. My advisors are Prof. [Chunmei Qing](https://scholar.google.com/citations?user=soX8e10AAAAJ&hl=en) and Prof. [Tianshui Chen](https://scholar.google.com/citations?user=aNvkklMAAAAJ&hl=en). I am currently a **Visiting Student** at the [MAGIC Lab](https://magiclab-nus.github.io/), **National University of Singapore (NUS)**, supervised by Prof. [Jiafei Duan](https://jiafei1224.github.io/).
 
 My research focuses on **robot foundation models**, with the goal of enabling robots to **generalize across diverse tasks and environments**. I study how bimanual robots learn new tasks from limited demonstrations and recover from mistakes in the real world.
 
