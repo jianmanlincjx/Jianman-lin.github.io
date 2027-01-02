@@ -11,7 +11,6 @@ redirect_from:
   - /about.html
   - /cv/
   - /cv.html
-  - /resume
   - /linjianman
   - /linjianman/
 ---
