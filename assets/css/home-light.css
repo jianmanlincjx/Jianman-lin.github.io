@@ -38,6 +38,27 @@
   }
   .greedy-nav .visible-links a::before { background: var(--global-accent-color); }
   .sidebar .author__bio { white-space: normal; text-wrap: balance; }
+  /* Original 壬午 seal beside the name on both homepages. */
+  .author__name::after {
+    content: "";
+    display: inline-block;
+    width: 17px;
+    height: 30px;
+    margin-left: .6rem;
+    vertical-align: middle;
+    background: url("home-light-seal.svg") center / contain no-repeat;
+    transform: rotate(5deg);
+  }
+  @media (max-width: 1023px) {
+    .author__name::after { width: 15px; height: 26px; margin-left: .4rem; }
+  }
+  @media (max-width: 350px) {
+    html:lang(en) .sidebar .author__name { font-size: 6vw; }
+  }
+  @media (max-width: 300px) {
+    html[lang="zh-CN"] .author__name { font-size: min(2.1rem, 11.25vw); }
+    .author__name::after { margin-left: .18rem; }
+  }
   #handwave { animation: none; }
   /* #about is just below the heading. Keep its archer clear of the sticky nav. */
   #about { scroll-margin-top: 12rem; }
@@ -102,7 +123,7 @@
   }
 }
 @media print, (forced-colors: active) {
-  .zodiac-archer, .zodiac-flight { display: none; }
+  .zodiac-archer, .zodiac-flight, .author__name::after { display: none; }
 }
 @keyframes breeze { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
 @keyframes twinkle {
