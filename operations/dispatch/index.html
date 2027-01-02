@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>院内配送动态调度 · Jianman Lin</title>
+<script>if (new URLSearchParams(location.search).get("lang")==="en") document.documentElement.lang="en"</script>
+<link rel="icon" href="../../images/favicon.svg">
+<link rel="stylesheet" href="../study.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css">
+<script src="../study.js" defer></script>
+</head>
+<body class="dispatch">
+<header>
+  <a class="brand zh" href="../../#education"><i>←</i>林坚满</a>
+  <a class="brand en" href="../../en/#education"><i>←</i>Jianman Lin</a>
+  <nav><a href="../dispatch/" data-study="../dispatch/" aria-current="page"><span class="zh">01　院内配送</span><span class="en">01　Dispatch</span></a><a href="../fleet/" data-study="../fleet/"><span class="zh">02　机型分配</span><span class="en">02　Fleet</span></a></nav>
+  <a class="lang zh" href="?lang=en" hreflang="en">English</a><a class="lang en" href="./" hreflang="zh-CN">中文</a>
+</header>
+<main>
+  <section class="lead">
+    <div>
+      <div class="eyebrow">OPERATIONS RESEARCH　01<span class="zh">本科团队项目</span><span class="en">Undergraduate team project</span></div>
+      <h1><span class="zh">院内配送动态调度</span><span class="en">Dynamic hospital dispatch</span></h1>
+      <p><span class="zh">计划任务与临时需求交错到达。配送员的位置和空闲时间不断变化，多久重新排一次任务，才能减少超时并兼顾工作量均衡？</span><span class="en">Planned deliveries and urgent requests compete for staff whose locations and availability keep changing. How often should assignments be revised to reduce delays and balance workloads?</span></p>
+    </div>
+    <svg viewBox="0 0 306 164" class="hero" aria-hidden="true" fill="none"><g stroke="#d3ccef" stroke-width="1.5"><path d="M30 29H113V132H275M30 132V76H275V29H191V132M30 29V132H191M113 29H191"/></g>
+   <path d="M30 132V76H113V29H191V76H275" stroke-width="3" stroke="#6650c7"/>
+   <path d="M30 29H69V132H191V76H275" stroke-width="2.5" stroke-dasharray="5 5" stroke="#c0714c"/>
+   <g fill="white" stroke="#6750bf" stroke-width="2"><circle cx="30" cy="29" r="5"/><circle cx="30" cy="132" r="5"/><circle cx="113" cy="76" r="5"/><circle cx="113" cy="29" r="5"/><circle cx="191" cy="29" r="5"/><circle cx="191" cy="76" r="5"/><circle cx="275" cy="76" r="5"/><circle cx="191" cy="132" r="5"/></g>
+   <rect x="126" y="58" width="52" height="45" rx="10" fill="#634ac4" stroke="#f4f1ff" stroke-width="4"/>
+   <path d="M152 68v25M140 80.5h24" stroke="white" stroke-width="6"/></svg>
+  </section>
+  <section class="panel" id="analysis" hidden>
+    <figure class="plot">
+      <div class="plothead">
+        <h2><span class="zh">调度周期对比</span><span class="en">Dispatch intervals</span></h2>
+        <div class="filters"><button type="button"><span class="zh">超时任务</span><span class="en">Over 2 h</span></button><button type="button"><span class="zh">拖期权重</span><span class="en">Late weight</span></button><button type="button"><span class="zh">工作量差</span><span class="en">Workload gap</span></button></div>
+      </div>
+      <p class="small" id="definition"></p>
+      <div id="bars" class="bars"></div>
+      <figcaption><span class="zh">选择指标和调度周期查看仿真结果。各方案均以人工调度规则为比较基线。</span><span class="en">Select a metric and an interval to inspect the simulated outcomes. Each interval is compared with the same manual dispatch rule.</span></figcaption>
+    </figure>
+    <aside aria-live="polite" aria-atomic="true">
+      <h2 id="focus-title"></h2><p id="result"></p><p id="reading"></p>
+      <dl class="facts"></dl>
+
+    </aside>
+  </section>
+  <section class="notes">
+    <article><h2><span class="zh">新任务到达后如何重排？</span><span class="en">How are tasks reassigned?</span></h2><p><span class="zh">将任务时间窗、紧急程度、配送员位置与可用时间纳入多目标混合整数规划。用 Gurobi 在小规模算例上对照求解，再将模拟退火算法接入离散事件仿真系统。每轮保留执行中的任务，重新分配尚未开始的任务并调整顺序。</span><span class="en">A multi-objective mixed-integer program models time windows, priorities, staff locations and availability. We benchmarked simulated annealing against Gurobi on small instances, then linked the heuristic to a discrete-event simulation. At each update, tasks in progress stay fixed while pending tasks are reassigned and resequenced.</span></p></article>
+    <article><h2><span class="zh">时效与负载均衡如何取舍？</span><span class="en">Which interval works best?</span></h2><p><span class="zh">在这组仿真中，每分钟调度一次，超时任务从 31 件降至 24 件，拖期任务的权重之和从 760 降至 677。若优先缩小配送员的工作量差，2 分钟周期表现最好，差值为 44 分 22 秒。</span><span class="en">In this simulation, replanning every minute reduced tasks over two hours from 31 to 24 and the sum of late-task weights from 760 to 677. The two-minute interval instead produced the smallest workload gap, at 44 minutes and 22 seconds.</span></p></article>
+  </section>
+</main>
+<footer><span class="small"><span class="zh">离散事件仿真 · 结果仅对应所示算例</span><span class="en">Discrete-event simulation · Results specific to the modeled scenario</span></span><a class="zh" href="../../#education">返回个人主页 ↗</a><a class="en" href="../../en/#education">Back to profile ↗</a></footer>
+</body>
+</html>

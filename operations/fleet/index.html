@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>航班机型分配 · Jianman Lin</title>
+<script>if (new URLSearchParams(location.search).get("lang")==="en") document.documentElement.lang="en"</script>
+<link rel="icon" href="../../images/favicon.svg">
+<link rel="stylesheet" href="../study.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css">
+<script src="../study.js" defer></script>
+</head>
+<body class="fleet">
+<header>
+  <a class="brand zh" href="../../#education"><i>←</i>林坚满</a>
+  <a class="brand en" href="../../en/#education"><i>←</i>Jianman Lin</a>
+  <nav><a href="../dispatch/" data-study="../dispatch/"><span class="zh">01　院内配送</span><span class="en">01　Dispatch</span></a><a href="../fleet/" data-study="../fleet/" aria-current="page"><span class="zh">02　机型分配</span><span class="en">02　Fleet</span></a></nav>
+  <a class="lang zh" href="?lang=en" hreflang="en">English</a><a class="lang en" href="./" hreflang="zh-CN">中文</a>
+</header>
+<main>
+  <section class="lead">
+    <div>
+      <div class="eyebrow">OPERATIONS RESEARCH　02<span class="zh">本科团队项目</span><span class="en">Undergraduate team project</span></div>
+      <h1><span class="zh">航班机型分配</span><span class="en">Airline fleet assignment</span></h1>
+      <p><span class="zh">单日 815 个航班，9 种机型，211 架飞机。如何在满足机场运力平衡与最短过站时间的前提下，为每个航班选定机型，使总利润最大？</span><span class="en">How should an airline assign 211 aircraft across nine types to 815 daily flights to maximize profit while respecting aircraft balance and minimum turnaround times?</span></p>
+    </div>
+    <svg viewBox="0 0 306 164" class="hero" aria-hidden="true" fill="none"><g stroke="#cdc5ef" stroke-dasharray="4 5"><path d="M36 22V149M153 22V149M271 22V149"/></g>
+  <path d="M36 27L153 70V90L271 138M271 27L36 112V138" stroke="#6852c6" stroke-width="2.2"/>
+  <path d="M153 25L271 73V93L153 138" stroke="#ad9ced" stroke-width="2.2"/>
+  <path d="M153 70V90" stroke="#dc8258" stroke-width="4"/>
+  <g fill="white" stroke="#634fbd" stroke-width="2"><circle cx="36" cy="27" r="4.5"/><circle cx="153" cy="70" r="4.5"/><circle cx="153" cy="90" r="4.5"/><circle cx="271" cy="138" r="4.5"/><circle cx="271" cy="27" r="4.5"/><circle cx="36" cy="112" r="4.5"/><circle cx="36" cy="138" r="4.5"/><circle cx="153" cy="25" r="4.5"/><circle cx="271" cy="73" r="4.5"/><circle cx="271" cy="93" r="4.5"/><circle cx="153" cy="138" r="4.5"/></g>
+  <g transform="translate(206,113) rotate(22) scale(.82)" fill="#523ca8" stroke="#f6f3ff" stroke-width="1.5"><path d="M-15-3L-21-10L-25-10L-23 0L-25 10L-21 10L-15 3L-4 3L-13 23L-7 23L6 3H20Q30 0 20-3H6L-7-23H-13L-4-3Z"/></g></svg>
+  </section>
+  <section class="panel" id="analysis" hidden>
+    <figure class="plot">
+      <div class="plothead">
+        <h2><span class="zh">各机型的调用情况</span><span class="en">Aircraft by type</span></h2>
+        <div class="filters"><button type="button"><span class="zh">调用 / 可用</span><span class="en">Assigned / available</span></button><button type="button"><span class="zh">调用比例</span><span class="en">Share assigned</span></button></div>
+      </div>
+      <div class="legend"><span><i></i><span class="zh">调用架数</span><span class="en">Assigned</span></span><span><i class="light"></i><span class="zh">未调用架数</span><span class="en">Unassigned</span></span></div>
+      <div id="bars" class="bars"></div>
+      <figcaption><span class="zh">选择机型查看配置。调用比例为参与执飞的飞机数占该机型可用架数的比例。</span><span class="en">Select a type to inspect its assignment. The share measures aircraft assigned at least once, independent of flight hours.</span></figcaption>
+    </figure>
+    <aside aria-live="polite" aria-atomic="true">
+      <h2 id="focus-title"></h2><p id="result"></p><p id="reading"></p>
+      <dl class="facts"></dl>
+      <button type="button" id="reset" hidden><span class="zh">查看全部机型</span><span class="en">View all types</span></button>
+    </aside>
+  </section>
+  <section class="notes">
+    <article><h2><span class="zh">如何表示飞机的流转？</span><span class="en">How does the network track aircraft?</span></h2><p><span class="zh">以机场和到离港时刻构建时空网络，按机型跟踪可用飞机数量。每个航班只分配一种机型，经停航段保持机型一致，过站时间至少 40 分钟。模型以售票收入减去飞行成本为目标，联合优化机型和各舱位售票量。</span><span class="en">The time–space network tracks aircraft at each airport and event time. Each flight gets one aircraft type. Through flights share a type across legs, and turnarounds require at least 40 minutes. The integer program optimizes fleet assignments and ticket quantities by cabin to maximize ticket revenue minus flight costs.</span></p></article>
+    <article><h2><span class="zh">哪些机型用得最充分？</span><span class="en">Where is capacity tight?</span></h2><p><span class="zh">Gurobi 用 31.92 秒求得该算例的最优解，报告的最优性间隙为 0%。方案调用 151 架飞机。其中 5 种机型全部投入使用，另有一种机型的 39 架飞机均未调用。若要据此调整机队规模，还需考虑备份运力与需求波动。</span><span class="en">Gurobi solved this instance in 31.92 seconds with a reported optimality gap of 0%. The solution used 151 aircraft, exhausting five types while leaving all 39 aircraft of one type idle. Decisions about fleet size would also need to account for reserve capacity and demand uncertainty.</span></p></article>
+  </section>
+</main>
+<footer><span class="small"><span class="zh">单日算例 · 机队配置与求解结果</span><span class="en">One-day model instance · Fleet assignment and solver results</span></span><a class="zh" href="../../#education">返回个人主页 ↗</a><a class="en" href="../../en/#education">Back to profile ↗</a></footer>
+</body>
+</html>

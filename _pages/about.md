@@ -95,6 +95,7 @@ I am also a Research Intern (AI & Robotics) at [X-Era AI](https://www.x-era.ai/)
   <li class="resume-entry">
     <p class="resume-entry__heading"><strong>Guangdong University of Technology (GDUT)</strong>, <em>Sep. 2020 – Jun. 2024</em></p>
     <p class="resume-entry__line"><em>B.Eng. in Industrial Engineering</em></p>
+    <p class="resume-entry__line">Team projects　<a href="{{ site.baseurl }}/operations/dispatch/?lang=en">Hospital dispatch ↗</a> · <a href="{{ site.baseurl }}/operations/fleet/?lang=en">Airline fleet assignment ↗</a></p>
   </li>
 </ul>
 
