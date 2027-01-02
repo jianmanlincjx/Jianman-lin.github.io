@@ -1,4 +1,10 @@
 /* Keep the original type and layout, with a quiet blue accent. */
+.home-signature {
+  font: 400 1.32em/1 "Zhi Mang Xing", "LXGW WenKai", "Kaiti SC", STKaiti, cursive;
+  vertical-align: -.07em;
+  white-space: nowrap;
+}
+
 @media screen {
   :root {
     --global-bg-color: #fbfcff;
