@@ -37,16 +37,32 @@
     --card-wash: #202c41;
   }
   .greedy-nav .visible-links a::before { background: var(--global-accent-color); }
-  /* Square 壬午 seal, set beside the signature in either language. */
+  /* Pair the résumé's 林 seal with the original vertical 壬午 year mark. */
+  .author__name {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .author__name::before,
   .author__name::after {
     content: "";
-    display: inline-block;
-    width: 1.36rem;
-    aspect-ratio: 1;
-    margin-left: .48rem;
-    vertical-align: middle;
-    background: url("home-light-seal.svg?v=2") center / contain no-repeat;
-    transform: rotate(-4deg);
+    order: 1;
+    flex: none;
+  }
+  .author__name::before {
+    width: 21px;
+    height: 21px;
+    margin-left: .52rem;
+    border-radius: 9%;
+    background: url("../../resume/seal.jpg") center / cover no-repeat;
+    transform: translateY(3px) rotate(-4deg);
+  }
+  .author__name::after {
+    width: 17px;
+    height: 30px;
+    margin-left: 4px;
+    background: url("home-light-seal.svg?v=3") center / contain no-repeat;
+    transform: rotate(5deg);
   }
   .sidebar .author__urls :is(li, a):lang(zh) {
     font-family: "LXGW WenKai", "Kaiti SC", STKaiti, "Songti SC", serif;
@@ -86,7 +102,8 @@
     }
   }
   @media (max-width: 1023px) {
-    .author__name::after { width: 1.15rem; margin-left: .35rem; }
+    .author__name::before { width: 18px; height: 18px; margin-left: .35rem; }
+    .author__name::after { width: 15px; height: 26px; margin-left: 3px; }
     .sidebar .author__details { gap: .45rem; }
     .sidebar .author__urls li:not(.author__cvs) a { font-size: 0; }
     .sidebar .author__urls .author__cvs a {
@@ -100,12 +117,9 @@
       font-size: .8rem;
     }
   }
-  @media (max-width: 365px) {
-    html:lang(en) .sidebar .author__name { font-size: 5.8vw; }
-  }
-  @media (max-width: 300px) {
-    html[lang="zh-CN"] .author__name { font-size: min(2.1rem, 11.25vw); }
-    .author__name::after { margin-left: .18rem; }
+  @media (max-width: 375px) {
+    html:lang(en) .sidebar .author__name { font-size: min(1.25rem, 10vw - 16px); }
+    html:lang(zh) .sidebar .author__name { font-size: min(2.1rem, 20vw - 34px); }
   }
   #handwave { animation: none; }
   /* #about is just below the heading. Keep its archer clear of the sticky nav. */
@@ -171,7 +185,8 @@
   }
 }
 @media print, (forced-colors: active) {
-  .zodiac-archer, .zodiac-flight, .author__name::after { display: none; }
+  .zodiac-archer, .zodiac-flight,
+  .author__name::before, .author__name::after { display: none; }
 }
 @keyframes breeze { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
 @keyframes twinkle {
