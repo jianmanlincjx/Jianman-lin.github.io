@@ -13,7 +13,6 @@ layout: compress
 
   <body>
 
-    {% if page.homepage %}{% include home/zodiac.html %}{% endif %}
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
@@ -26,6 +25,9 @@ layout: compress
       </footer>
     </div>
 
+    {% if page.homepage %}
+      {% include home/whale.html %}
+    {% endif %}
     {% include scripts.html %}
 
   </body>

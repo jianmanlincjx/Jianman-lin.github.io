@@ -3,9 +3,6 @@
   const archer = document.querySelector(".zodiac-archer");
   if (!archer) return;
   const header = archer.parentElement;
-  const sunrise = document.querySelector(".zodiac__sunrise");
-  const horse = sunrise?.querySelector(".zodiac__horse");
-  if (!horse) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const canvas = document.createElement("canvas");
   canvas.className = "zodiac-flight";
@@ -19,62 +16,6 @@
   const night = ["#ff6a38", "#ffd572", "#ff9770", "#ffb72f", "#fff5ae"];
   let frame;
   let resetTimer;
-  let crossing;
-
-  // The background sits below the links. Only the stationary silhouette gets a hit target.
-  const runButton = document.createElement("button");
-  runButton.type = "button";
-  runButton.className = "zodiac-run";
-  runButton.setAttribute("aria-label", document.documentElement.lang.startsWith("zh")
-    ? "让赤金马跑过屏幕" : "Let the horse gallop across the screen");
-  document.body.append(runButton);
-
-  function gallop() {
-    if (crossing || still.matches || !horse.animate) return;
-    const atHome = horse.offsetWidth > 0;
-    sunrise.classList.add("is-running");
-    const width = horse.offsetWidth;
-    const viewport = document.documentElement.clientWidth;
-    if (!width || !viewport) {
-      sunrise.classList.remove("is-running");
-      return;
-    }
-    const size = atHome ? Math.min(width, Math.max(158, viewport * .14)) : width;
-    const scale = size / width;
-    const start = atHome ? 0 : -size;
-    const end = viewport + size;
-    const distance = end - start;
-    const content = header.getBoundingClientRect();
-    const ink = document.documentElement.dataset.theme === "dark" ? .34 : .46;
-    const clamp = n => Math.max(0, Math.min(1, n));
-    const path = [];
-    // Follow a low ridge. Restore full colour in the margins outside the text.
-    // One 520 ms leg cycle covers roughly 1.25 body lengths.
-    for (let i = 0; i <= 60; i++) {
-      const p = i / 60;
-      const x = start + p * distance;
-      const depart = Math.max(0, 1 - p * 5);
-      const zoom = scale + (1 - scale) * depart ** 2;
-      const center = x + width * zoom / 2;
-      const ridge = Math.sin(Math.PI * clamp(center / viewport)) ** 2;
-      const y = -size * (.06 + .38 * ridge + .08 * Math.sin(p * Math.PI * 3) ** 2);
-      const edge = Math.max(content.left - center, center - content.right);
-      const opacity = viewport < 1024 ? .78 : ink + (1 - ink) * clamp(edge / (size * .72));
-      path.push({
-        transform: `translate(${x}px, ${y * (1 - depart)}px) scale(${zoom})`,
-        opacity,
-      });
-    }
-    const run = horse.animate(path, {duration: distance / size * 520 / 1.25, fill: "both"});
-    crossing = run;
-    run.onfinish = () => {
-      if (crossing !== run) return;
-      sunrise.classList.remove("is-running");
-      run.cancel();
-      crossing = null;
-      if (atHome) horse.animate([{opacity: 0}, {opacity: 1}], 600);
-    };
-  }
 
   function glint(x, y, radius, color) {
     ctx.save();
@@ -172,7 +113,7 @@
     const heading = document.createRange();
     heading.selectNodeContents(header.querySelector("h1"));
     const titleEdge = heading.getBoundingClientRect().right - box.left;
-    // The archer floats by a few pixels. Sample the actual SVG tip at release.
+    // Sample the SVG tip at release so the shot scales with the heading.
     const head = archer.querySelector(".arrowhead");
     const tip = head.getPointAtLength(0).matrixTransform(head.getScreenCTM());
     const start = { x: tip.x - box.left, y: tip.y - box.top };
@@ -195,7 +136,6 @@
 
     archer.classList.add("is-firing");
     const release = performance.now();
-    let landed = false;
     function paint(now) {
       const elapsed = Math.max(0, now - release);
       const age = elapsed - duration;
@@ -204,10 +144,6 @@
       if (age < 0) {
         flight(start, end, elapsed / duration);
       } else {
-        if (!landed) {
-          landed = true;
-          gallop();
-        }
         burst(end.x, end.y, radius, age / 1230, colors);
         if (room > 155) {
           burst(end.x + 1.36 * radius, end.y - 11, radius * .56, (age - 145) / 980, colors);
@@ -220,19 +156,11 @@
   }
 
   archer.disabled = false;
-  for (const [button, action] of [[archer, shoot], [runButton, gallop]]) {
-    button.addEventListener("pointerenter", event => {
-      if (event.pointerType === "mouse" && !still.matches) action();
-    });
-    button.addEventListener("click", action);
-  }
-  function reset() {
-    clear();
-    crossing?.cancel();
-    crossing = null;
-    sunrise.classList.remove("is-running");
-  }
-  window.addEventListener("resize", reset);
-  window.addEventListener("pagehide", reset);
-  still.addEventListener("change", reset);
+  archer.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse" && !still.matches) shoot();
+  });
+  archer.addEventListener("click", shoot);
+  window.addEventListener("resize", clear);
+  window.addEventListener("pagehide", clear);
+  still.addEventListener("change", clear);
 })();

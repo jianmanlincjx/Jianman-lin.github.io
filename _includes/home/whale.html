@@ -1,0 +1,33 @@
+<!-- Artwork © 2026 MeteorNOX (MIT). See assets/whale/CREDITS.txt. -->
+<div class="whale-pet" aria-hidden="true">
+  <svg viewBox="0 0 610 610" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <image id="whale-classic" xlink:href="{{ base_path }}/assets/whale/whale-classic.png" width="610" height="610"/>
+      <linearGradient id="whale-skin" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="#feece9"/><stop offset=".62" stop-color="#feeeea"/><stop offset="1" stop-color="#fdeaE8"/>
+      </linearGradient>
+      <!-- Keep the original bangs, lids and blush in front of the moving irises. -->
+      <clipPath id="whale-left-lid">
+        <path d="M165 366 Q195 359 246 361 L266 418 Q229 455 184 436 L165 421 Q156 401 165 366Z"/>
+      </clipPath>
+      <clipPath id="whale-right-lid">
+        <path d="M316 367 Q363 374 403 395 Q401 477 326 451 Q271 428 293 364Z"/>
+      </clipPath>
+      <clipPath id="whale-left-iris">
+        <path d="M178 358 L235 355 C258 395 236 444 191 436 C160 433 158 386 178 358Z"/>
+      </clipPath>
+      <clipPath id="whale-right-iris">
+        <path d="M322 360 Q367 369 398 385 C411 434 371 466 331 446 C301 433 304 394 322 360Z"/>
+      </clipPath>
+    </defs>
+    <use xlink:href="#whale-classic"/>
+    <g clip-path="url(#whale-left-lid)">
+      <rect x="162" y="355" width="96" height="83" fill="url(#whale-skin)"/>
+      <g class="whale-eye"><use xlink:href="#whale-classic" clip-path="url(#whale-left-iris)"/></g>
+    </g>
+    <g clip-path="url(#whale-right-lid)">
+      <rect x="300" y="360" width="103" height="94" fill="url(#whale-skin)"/>
+      <g class="whale-eye"><use xlink:href="#whale-classic" clip-path="url(#whale-right-iris)"/></g>
+    </g>
+  </svg>
+</div>
