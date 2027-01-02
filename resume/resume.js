@@ -1,4 +1,5 @@
 (() => {
+  const english = document.documentElement.lang === 'en';
   const player = document.querySelector('#player');
   const share = document.querySelector('#share');
   const notice = document.querySelector('.notice');
@@ -23,10 +24,10 @@
     try {
       await navigator.clipboard.writeText(url);
       if (share.open) share.close();
-      tell('已复制简历链接');
+      tell(english ? 'Résumé link copied' : '已复制简历链接');
     } catch {
       if (share.showModal) {pop(share);field.focus();field.select()}
-      else window.prompt('复制简历链接',url);
+      else window.prompt(english ? 'Copy résumé link' : '复制简历链接',url);
     }
   });
   [player, share].forEach(dialog => {
@@ -54,7 +55,8 @@
     video.setAttribute('aria-label',film.dataset.label);
     chapters.replaceChildren();
     for (const cue of film.dataset.chapters.split('|')) {
-      const [sec, label] = cue.split(' ');
+      const [sec, ...words] = cue.split(' ');
+      const label = words.join(' ');
       const b = document.createElement('button');
       const t = document.createElement('time');
       t.textContent = stamp(+sec);
@@ -64,7 +66,7 @@
     }
     const direct = document.createElement('a');
     direct.href = film.href;
-    direct.textContent = '单独打开 ↗';
+    direct.textContent = english ? 'Open video ↗' : '单独打开 ↗';
     direct.target = '_blank';
     direct.rel = 'noopener';
     chapters.append(direct);

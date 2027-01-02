@@ -177,3 +177,22 @@ video{width:100%;max-height:calc(90vh - 140px);max-height:calc(90dvh - 140px);ba
  h4,.side h3,.record h3,.record h4,.story h4,.awards h3,.publications span{font-size:11pt}
  .role,time,.publications small{font-size:9pt}.record p,.story dd{line-height:1.5}
 }
+
+/* Shared language switch */
+.bar a,.bar button{white-space:nowrap}
+@media(max-width:428px){
+ :lang(zh-CN) .bar{gap:6px}
+ :lang(zh-CN) .actions{gap:5px}
+ :lang(zh-CN) .actions .copy,:lang(zh-CN) .actions .pdf{padding-inline:8px}
+}
+@media(max-width:409px){
+ :lang(zh-CN) .bar .home svg,:lang(zh-CN) .actions .copy svg{display:none}
+}
+@media(max-width:374px){
+ :lang(zh-CN) .bar .actions .pdf svg{display:none}
+ :lang(zh-CN) .actions .qr-open{padding-inline:2px}
+}
+.actions .lang{padding:0 4px;font-size:13px;font-weight:600}
+@media(max-width:910px){nav{display:none}}
+@media(max-width:389px){.bar .actions{gap:5px}.actions .copy,.actions .pdf{padding-inline:8px}}
+@media(max-width:359px){.bar .qr-open,.actions .copy svg,.home svg{display:none}}
